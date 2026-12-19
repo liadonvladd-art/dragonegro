@@ -1,11 +1,11 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#11141b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="Mesa virtual de RPG para celular e PC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2311141b%22/%3E%3Cpath d=%22M16 4l11 6v12l-11 6-11-6V10z%22 fill=%22none%22 stroke=%22%23d9a64e%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M16 10l6 3.5v7L16 24l-6-3.5v-7z%22 fill=%22%23d9a64e%22/%3E%3C/svg%3E">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>Tabuleiro Arcano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Barlow:wght@400;500;600;700&family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Pirata+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Barlow:wght@400;500;600;700&family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Pirata+One&display=swap" media="print" onload="this.media='all'" data-ta-fonts><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Barlow:wght@400;500;600;700&family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Pirata+One&display=swap"></noscript>
 <style>
 /* Layout: the map is the table — a full-bleed canvas. Tool rail on the left (bottom bar on phones),
    dock with dice, combat, sheets and scene on the right (a bottom sheet on phones). Dark-first, brass accent. */
@@ -401,7 +401,7 @@ pre.code{margin:0;padding:10px 12px;border-radius:10px;background:var(--bg);bord
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- Phones ---------- */
-@media (max-width:760px){
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){
   :root{--top-h:48px}
   #app,#app.dock-closed{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--top-h) minmax(0,1fr) var(--rail-h);grid-template-areas:"top" "stage" "rail"}
   #top{padding:0 8px;gap:4px}
@@ -483,6 +483,8 @@ button.opout:hover{border-color:var(--brass-line)}
 .opstat input.tmp{width:60px;font-size:13px}
 .opstat input.mx,.res input[data-rmx]{font-weight:800}
 .opstat input.mx.ovr,.res input[data-rmx].ovr{border-color:var(--brass);color:var(--brass);box-shadow:0 0 0 1px var(--brass-line)}
+[data-calc].gmo{color:var(--brass);text-decoration:underline dotted var(--brass);text-underline-offset:3px}
+#dlg input.ovr{border-color:var(--brass);color:var(--brass)}
 .opstat i{color:var(--faint);font-style:normal}
 .opstat b{font:700 15px var(--font-mono);min-width:22px;text-align:center}
 .opstat .osc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);min-width:58px;font:inherit;color:inherit}
@@ -491,7 +493,7 @@ button.opout:hover{border-color:var(--brass-line)}
 .opstat .osc.roll{cursor:pointer}.opstat .osc.roll:hover{border-color:var(--brass)}
 .opstat .osc select{height:24px;padding:0 4px;font:700 13px var(--font-mono);width:auto}
 .opstat .os-chips{display:contents}
-@media (max-width:760px){.opstat .os-chips{display:flex;gap:5px;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.opstat .os-chips>*{flex:none}.opstat{padding:6px 10px;gap:5px}.opstat .osr{padding:3px 6px}.opstat input{width:46px;height:28px;font-size:14px}.opstat input.tmp{width:42px}.opstat .osc{min-width:50px;padding:2px 7px}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){.opstat .os-chips{display:flex;gap:5px;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.opstat .os-chips>*{flex:none}.opstat{padding:6px 10px;gap:5px}.opstat .osr{padding:3px 6px}.opstat input{width:46px;height:28px;font-size:14px}.opstat input.tmp{width:42px}.opstat .osc{min-width:50px;padding:2px 7px}}
 .opbar{display:grid;grid-template-columns:52px 64px 10px minmax(36px,auto) 64px;gap:6px;align-items:center;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2)}
 .opbar>span:first-child{font:800 12px var(--font-ui);letter-spacing:.06em}
 .opbar.pv>span:first-child{color:#e3655d}.opbar.pp>span:first-child{color:#70aaea}.opbar.esc>span:first-child{color:#c9a227}.opbar.dv>span:first-child{color:#a58be0}
@@ -547,7 +549,7 @@ html.alone body{overflow:auto}
 #opAlone .mcard.opsheet{height:auto;max-height:none;overflow:visible}
 #opAlone .mbody{overflow:visible}
 .opalone-top{width:min(1040px,100%);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-@media (max-width:760px){
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){
   .opatk{grid-template-columns:1fr 1fr 1fr;}
   .opatk input.wide{grid-column:1/-1}
   .opwanted{font-size:36px}
@@ -635,7 +637,7 @@ html.alone body{overflow:auto}
 #turnbar.fold{gap:8px;padding:6px 8px}
 #turnbar.fold .av{width:30px;height:30px}
 body.aiming #turnbar{display:none}
-@media (max-width:760px){#turnbar{bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-width:none;left:10px;right:76px;transform:none;flex-wrap:nowrap}#turnbar.enter{animation:tbinm .5s ease both}@keyframes tbinm{0%{transform:translateY(24px);opacity:0}100%{transform:none;opacity:1}}#turnbar .tb-name small{display:none}#turnbar .tb-move{min-width:90px}#turnbar .act-chip.sm span{display:none}#turnbar .act-chip.sm{padding:2px 5px;min-height:30px}#turnbar .tb-fold{display:none}#turnbar{gap:8px}#turnbar .tb-acts{flex-wrap:nowrap}#turnbar .btn.primary{padding:0 10px;font-size:12px}#turnbar .av{width:32px;height:32px}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){#turnbar{bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-width:none;left:10px;right:76px;transform:none;flex-wrap:nowrap}#turnbar.enter{animation:tbinm .5s ease both}@keyframes tbinm{0%{transform:translateY(24px);opacity:0}100%{transform:none;opacity:1}}#turnbar .tb-name small{display:none}#turnbar .tb-move{min-width:90px}#turnbar .act-chip.sm span{display:none}#turnbar .act-chip.sm{padding:2px 5px;min-height:30px}#turnbar .tb-fold{display:none}#turnbar{gap:8px}#turnbar .tb-acts{flex-wrap:nowrap}#turnbar .btn.primary{padding:0 10px;font-size:12px}#turnbar .av{width:32px;height:32px}}
 /* ---- o que já foi gasto fica apagado ---- */
 .eco-off{opacity:.42;filter:grayscale(.85)}
 button.eco-off{text-decoration:line-through;text-decoration-thickness:1.5px}
@@ -644,7 +646,7 @@ button.eco-off{text-decoration:line-through;text-decoration-thickness:1.5px}
 .tec-meta{display:flex;align-items:center;gap:8px;min-height:20px}
 .tec-why{font:600 11px var(--font-ui);color:var(--bad);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (min-width:761px){body.has-tb #toasts{bottom:calc(104px + env(safe-area-inset-bottom,0px))}}
-@media (max-width:760px){#opts:not([hidden]) ~ #turnbar{bottom:74px}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){#opts:not([hidden]) ~ #turnbar{bottom:74px}}
 .tec-act{--c:var(--brass);flex:none;align-self:center;font:700 10.5px var(--font-ui);padding:3px 8px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);white-space:nowrap}
 /* ---- técnicas: efeitos automáticos ---- */
 .tecfx{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;border:1px dashed var(--line-2);background:color-mix(in srgb,var(--brass) 5%,transparent)}
@@ -895,7 +897,7 @@ body.aiming #modal, body.aiming #thud{visibility:hidden;pointer-events:none}
 .wb.off em{background:#6c7383}
 .wb.low small{color:#ff8a80}
 .wb.grp::after{content:"";position:absolute;top:9px;right:13px;width:6px;height:6px;border-top:2px solid var(--c);border-right:2px solid var(--c);transform:rotate(45deg);opacity:.8}
-@media (max-width:760px){.wb{width:74px;height:74px;margin:-37px 0 0 -37px}.wb b{font-size:10.5px;max-width:66px}.wb small{font-size:9px;max-width:64px}.wh-core{width:96px;height:96px;margin:-48px 0 0 -48px}.wh-av{width:32px;height:32px}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){.wb{width:74px;height:74px;margin:-37px 0 0 -37px}.wb b{font-size:10.5px;max-width:66px}.wb small{font-size:9px;max-width:64px}.wh-core{width:96px;height:96px;margin:-48px 0 0 -48px}.wh-av{width:32px;height:32px}}
 @media (prefers-reduced-motion:reduce){.wheel.sw .wb,.wheel.out .wb{animation:none}}
 
 /* ---------- Dados 3D ---------- */
@@ -987,7 +989,7 @@ body.wheel-open #thud{opacity:0;pointer-events:none;transition:opacity .15s}
 .tr-pickst .tn-opt{border-left:3px solid var(--sty)}
 @keyframes trpulse{50%{opacity:.55}}
 @keyframes trglow{50%{box-shadow:0 0 0 6px rgba(217,166,78,0),0 0 18px rgba(217,166,78,.55)}}
-@media (max-width:760px){.tlv{grid-template-columns:38px minmax(0,1fr);gap:8px}.tlv::before{left:18px}.tl-n span{width:38px;height:26px;font-size:11.5px}.tl-items{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){.tlv{grid-template-columns:38px minmax(0,1fr);gap:8px}.tlv::before{left:18px}.tl-n span{width:38px;height:26px;font-size:11.5px}.tl-items{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Subir de nível ---------- */
 .lu{display:flex;flex-direction:column;gap:10px}
@@ -1211,7 +1213,7 @@ input.svb{width:44px;height:24px;text-align:center;font:600 11.5px var(--font-mo
 .ord-atk{display:grid;grid-template-columns:minmax(120px,1.6fr) 56px 64px minmax(90px,1fr) minmax(80px,.8fr) 54px 54px auto auto;gap:6px;align-items:end;padding:7px 9px;border-radius:10px;border:1px solid var(--line);border-left:3px solid #c0605a;background:var(--surface-2)}
 .ord-atk label{display:flex;flex-direction:column;gap:2px;font:700 10px var(--font-ui);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);min-width:0}
 .ord-atk input,.ord-atk select{height:30px;font-size:12.5px;padding:0 6px;min-width:0}
-@media (max-width:760px){
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){
   .ord-head{grid-template-columns:84px minmax(0,1fr);gap:10px}.ord-photo{width:84px;height:106px}
   .ord-attrs{height:250px}.ord-attr{width:80px}.ord-attr input{width:50px;height:50px;font-size:22px}
   .ord-sks{grid-template-columns:minmax(0,1fr)}.ord-sk{grid-template-columns:48px minmax(0,1fr) 46px auto;gap:6px;padding:4px 4px}
@@ -1315,10 +1317,10 @@ input.svb{width:44px;height:24px;text-align:center;font:600 11.5px var(--font-mo
 .atm-q{display:flex;align-items:center;gap:6px}.atm-q>div{flex:1;min-width:0;display:flex;flex-direction:column}.atm-q small{color:var(--muted);font-size:12px}
 .atf-row select{width:100%}.atf-det{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.atf-det input[type=text]{flex:1;min-width:140px}
 .ajr small.bad{color:var(--bad)}
-@media (max-width:760px){.atc-bar{max-width:calc(100% - 20px)}.atc-b span{max-width:90px}}
-@media (max-width:760px){.ajr{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));max-height:72vh}.ajr-form{grid-template-columns:1fr}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){.atc-bar{max-width:calc(100% - 20px)}.atc-b span{max-width:90px}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){.ajr{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));max-height:72vh}.ajr-form{grid-template-columns:1fr}}
 .gm-sec{font-weight:700}
-@media (max-width:760px){.snd-now,.sec-now{max-width:150px;padding:0 8px;font-size:11px}.sec-now span{display:none}.yt-audio.show{bottom:140px}.yt-hint{bottom:282px}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){.snd-now,.sec-now{max-width:150px;padding:0 8px;font-size:11px}.sec-now span{display:none}.yt-audio.show{bottom:140px}.yt-hint{bottom:282px}}
 @media (prefers-reduced-motion:reduce){.snd-now .eq b,.snd-now.blk{animation:none}}
 
 /* ---------- Ordem: compêndio ---------- */
@@ -1518,6 +1520,176 @@ input.bl-n{border-bottom:1px dashed var(--line-2);border-radius:0;height:32px}
 .atcx-det{border:1px solid var(--line);border-radius:8px;padding:6px 10px}.atcx-det>summary{cursor:pointer;padding:2px 0}.atcx-det[open]>summary{margin-bottom:4px}
 .atcx-cats{flex-wrap:wrap}
 @media (max-width:640px){.mcard.atapp-card{width:100vw;height:100dvh;border-radius:0}.atapp-card .mhead{padding:8px 10px;gap:4px}.atapp-card .mhead .pill,.atapp-card .mhead .spacer{display:none}.atapp-card .mhead h2{flex:1 1 auto;min-width:4.5em;font-size:17px}.atapp-card .mhead .btn.sm{padding-inline:8px}}
+/* ---------- Celular: correções de diagramação (retrato e deitado) ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow:hidden}
+@supports (height:100dvh){body,#app{height:100dvh}}
+/* barra de cima em qualquer largura: nada empurra a página para fora; o que não couber rola de lado */
+#top{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#top::-webkit-scrollbar{display:none}
+#top>*{flex-shrink:0}
+#top>.scene-pick{flex-shrink:1;min-width:64px}
+@media (max-width:1100px){#top .jor-now{padding:0 7px;gap:4px}#top .jor-now>span{display:none}}
+/* tablet e PC estreito: o nome do site e o texto de "Visão do jogador" saem da barra (os botões ficam) */
+@media (max-width:1100px){#top .brand>span{display:none}#bPV>span{display:none}}
+/* quando a barra de cima tem mais coisa à direita, a borda esmaece para mostrar que dá para arrastar */
+#top.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+html{touch-action:manipulation}
+#board{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+button,.btn,.tool,.tab,.chip,.scene-pick,summary{touch-action:manipulation}
+#dtray{width:100%;height:100%}
+@supports (height:100dvh){.mcard.atapp-card{height:min(94dvh,1400px)}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  /* a barra de cima nunca alarga a página: o que não couber rola de lado dentro dela */
+  #top{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding-top:env(safe-area-inset-top,0px)}
+  #top::-webkit-scrollbar{display:none}
+  #top>*{flex-shrink:0}
+  #top>.scene-pick{flex:1 0 88px;min-width:88px}
+  #top .jor-now,#top .snd-now,#top .sec-now{margin-left:2px}
+  #top .snd-now.blk{max-width:150px}
+  #app,#app.dock-closed{grid-template-rows:calc(var(--top-h) + env(safe-area-inset-top,0px)) minmax(0,1fr) calc(var(--rail-h) + env(safe-area-inset-bottom,0px))}
+  #rail{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  /* botão Painel sempre à vista na barra de ferramentas */
+  #rPanel{position:sticky;right:0;z-index:2;background:var(--surface);box-shadow:-10px 0 12px var(--surface)}
+  /* barra dos relógios desce para não bater no zoom e na régua de coordenadas */
+  .atc-bar{top:56px}
+  /* painéis da Jornada e dos Relógios ficam acima da barra de ferramentas */
+  .ajr{bottom:calc(var(--rail-h) + 8px + env(safe-area-inset-bottom,0px));max-height:calc(100% - var(--top-h) - var(--rail-h) - 24px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}
+  /* opções da ferramenta não cobrem o botão de dados */
+  #opts{left:8px;transform:none;max-width:calc(100% - 86px);justify-content:flex-start}
+  body.has-tb #toasts{bottom:auto}
+  /* barra de turno: o chip de Reação não fica embaixo do "Próximo" */
+  #turnbar .tb-acts{flex-wrap:wrap;row-gap:4px;min-width:0}
+  #turnbar .act-pips>span{display:none}
+  #turnbar .act-pips{gap:5px;padding:4px 8px}
+  #turnbar>.btn.primary{flex:none;margin-left:auto}
+  /* linhas de campos lado a lado (ex.: Controle do mestre) quebram em vez de vazar */
+  .mbody .row.nowrap:has(>label.fld){flex-wrap:wrap}
+}
+@media (max-width:760px) and (max-height:640px){#dock{height:min(58%,600px)}}
+/* alvos de toque maiores no celular e no tablet */
+@media (pointer:coarse){
+  .btn.sm{min-height:34px}
+  .btn.xs{min-height:30px}
+  #zoombar .btn{width:40px;height:40px}
+  .act-chip.sm{min-width:36px;min-height:36px}
+  input[type=checkbox]{width:20px;height:20px}
+}
+@media (max-width:440px){
+  #top .jor-now{padding:0 7px;gap:4px}
+  #top .jor-now>span{display:none}
+  #top .snd-now{max-width:112px}
+  #bNet>span:not(.ndot){display:none}
+  #bNet{padding:0 9px}
+  #top .btn.icon{width:32px}
+}
+/* celular deitado: ferramentas na lateral e painel por cima do mapa, à direita */
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  :root{--top-h:44px;--rail-w:54px}
+  #app,#app.dock-closed{grid-template-columns:calc(var(--rail-w) + env(safe-area-inset-left,0px)) minmax(0,1fr);grid-template-rows:var(--top-h) minmax(0,1fr);grid-template-areas:"top top" "rail stage";padding-right:env(safe-area-inset-right,0px)}
+  #top{padding:0 8px 0 max(8px,env(safe-area-inset-left,0px))}
+  #rail{flex-direction:column;justify-content:flex-start;gap:2px;padding:4px 0 calc(4px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px);border-top:0;border-right:1px solid var(--line);overflow-y:auto;overflow-x:hidden}
+  .tool{width:46px;min-width:0;min-height:40px;padding:3px 0}
+  .tool span{display:none}
+  .rail-sep{width:28px;height:1px;margin:3px 0}
+  #rPanel{bottom:0;right:auto;box-shadow:0 -10px 12px var(--surface)}
+  #dock{left:auto;right:env(safe-area-inset-right,0px);top:var(--top-h);bottom:0;width:min(400px,52vw);height:auto;border:1px solid var(--line);border-right:0;border-bottom:0;border-radius:16px 0 0 0;box-shadow:-10px 0 30px rgba(0,0,0,.35)}
+  #app.dock-closed #dock{transform:translateX(calc(100% + 40px))}
+  #app.dock-full #dock{width:calc(100% - var(--rail-w) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:auto}
+  .grip{height:16px}
+  .grip::before{top:6px}
+  #thud{left:auto!important;right:8px;top:8px!important;bottom:auto;width:min(340px,48%);max-height:calc(100% - 16px)}
+  #tplpop{left:auto!important;right:8px;width:min(340px,48%)}
+  .ajr{left:auto;right:calc(8px + env(safe-area-inset-right,0px));top:calc(var(--top-h) + 8px);bottom:8px;width:min(392px,60vw);max-height:none}
+  #opts{max-width:calc(100% - 140px)}
+  #turnbar{right:80px}
+  .mcard.narrow.sheetlike,.mcard.mid.sheetlike{max-height:100%}
+  .mcard.atapp-card{width:100%;height:100%;border-radius:0}
+}
+.lvfx{overflow:hidden}
+/* ===== reações automáticas (aplicar-reacoes) ===== */
+/* ---------- reações automáticas: cartão estilo BG3 ---------- */
+.rxc{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:55;width:min(430px,calc(100% - 24px));background:var(--surface);border:1px solid var(--brass-line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 3px var(--brass-soft);padding:12px 12px 0;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;overflow:hidden}
+.rxc.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.rxc-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rxc-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brass);color:var(--brass-ink);animation:rxpulse 1.4s ease-in-out infinite}
+.rxc-ic .ic{width:18px;height:18px}
+.rxc-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.rxc-t b{font-size:15px}
+.rxc-t span{font-size:13px;color:var(--muted,#a0a7b2);overflow:hidden;text-overflow:ellipsis}
+.rxc-o{display:flex;flex-direction:column;gap:6px}
+.rxc-b{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;width:100%;min-height:48px;padding:9px 12px;border-radius:10px;border:1px solid var(--brass-line);background:var(--brass-soft);color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+.rxc-b:hover,.rxc-b:focus-visible{background:var(--brass);color:var(--brass-ink);outline:none}
+.rxc-b b{font-size:14px}
+.rxc-b small{font-size:12px;opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rxc-b:disabled{opacity:.5;cursor:default}
+.rxc-f{display:flex;justify-content:space-between;gap:8px;padding:8px 0 10px}
+.rxc-f .btn{min-height:40px}
+.rxc-bar{height:3px;margin:0 -12px;background:var(--surface-3)}
+.rxc-bar i{display:block;height:100%;background:var(--brass);transform-origin:left;animation:rxtime linear forwards}
+.rxmsg .rxbtns{margin-top:6px;flex-wrap:wrap}
+@keyframes rxtime{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes rxpulse{0%,100%{box-shadow:0 0 0 0 var(--brass-line)}50%{box-shadow:0 0 0 7px transparent}}
+@media (min-width:761px){body.has-tb .rxc{bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:760px){.rxc{top:calc(var(--top-h,56px) + 8px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-16px)}.rxc.show{transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.rxc,.rxc-ic,.rxc-bar i{animation:none;transition:none}}
+/* ===== ajustes do celular para o cartão de reação ===== */
+@media (max-width:760px){#rxcard.rxc{max-height:calc(100dvh - var(--top-h,56px) - env(safe-area-inset-top,0px) - 96px);overflow-y:auto;overscroll-behavior:contain}}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  #rxcard.rxc{top:calc(var(--top-h,44px) + 6px);bottom:auto;left:calc(var(--rail-w,54px) + env(safe-area-inset-left,0px) + 8px);transform:translateY(-12px);width:min(400px,calc(100% - var(--rail-w,54px) - env(safe-area-inset-left,0px) - 24px));max-height:calc(100dvh - var(--top-h,44px) - 14px);overflow-y:auto;overscroll-behavior:contain}
+  #rxcard.rxc.show{transform:none}
+  #rxcard .rxc-b{min-height:44px;padding:7px 12px}
+}
+/* revisão 3 da assistente: o cartão para acima da barra de turno, rodapé sempre à vista, acima do aviso de turno */
+@media (max-width:760px){#rxcard.rxc{max-height:calc(100dvh - var(--top-h,56px) - 8px - 200px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#rxcard.rxc{max-height:calc(100dvh - var(--top-h,44px) - 6px - 104px - env(safe-area-inset-bottom,0px))}}
+#rxcard .rxc-f{position:sticky;bottom:0;z-index:1;background:var(--surface);margin:0 -12px;padding:8px 12px 10px}
+#rxcard .rxc-bar{position:sticky;bottom:0;z-index:1}
+#rxcard.rxc{z-index:91}
+@media (max-width:360px){.mhead [data-atapp=simple]{font-size:0;padding:0 8px}.mhead [data-atapp=simple]::after{content:"Simples";font-size:13px}}
+
+</style>
+<style id="ta-visual">
+/* ---------- acabamento v2 (só cor, sombra, brilho e transição: nenhum tamanho ou posição muda) ---------- */
+::selection{background:color-mix(in srgb,var(--brass) 38%,transparent);color:var(--fg)}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 22%,transparent) transparent}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--fg) 18%,transparent);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--brass) 55%,transparent)}
+.btn,.chip,.seg button,.tab,.icb,.sba,.cpn,.lrow,.tool{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .2s ease,filter .16s ease,transform .1s ease}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 1px 2px rgba(0,0,0,.18)}
+.btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 10px -4px rgba(0,0,0,.45)}
+.btn.ghost,.btn.ghost:hover{box-shadow:none}
+.btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--brass) 88%,#fff 12%),var(--brass) 55%,color-mix(in srgb,var(--brass) 86%,#000 14%));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 12px -4px var(--brass)}
+.btn.primary:hover{filter:brightness(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 4px 18px -5px var(--brass)}
+.btn.danger.solid{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 12px -5px var(--bad)}
+.chip:hover{border-color:var(--line-2);color:var(--fg)}
+.chip[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--brass-line),0 0 12px -6px var(--brass)}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed="true"]{box-shadow:inset 0 -2px 0 var(--brass),inset 0 0 14px -8px var(--brass)}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--brass);text-shadow:0 0 14px color-mix(in srgb,var(--brass) 45%,transparent)}
+.tab[aria-selected="true"] .ic{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--brass) 55%,transparent))}
+.card,.msg{background:linear-gradient(180deg,color-mix(in srgb,var(--surface-2) 94%,#fff 6%),var(--surface-2) 38%);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 1px 3px rgba(0,0,0,.16)}
+.msg:hover{border-color:var(--line-2)}
+.msg.sys{box-shadow:none}
+.icb:hover,.sba:hover{box-shadow:0 0 0 1px var(--brass-line),0 4px 14px -8px var(--brass)}
+.lrow.on{box-shadow:inset 0 0 0 1px var(--brass-line),0 0 16px -10px var(--brass)}
+input[type=text],input[type=number],input[type=search],select,textarea,.in{transition:border-color .16s ease,box-shadow .18s ease,background-color .16s ease}
+input[type=text]:hover,input[type=number]:hover,input[type=search]:hover,select:hover,textarea:hover{border-color:var(--line-2)}
+.mhead{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 90%,var(--brass) 10%),transparent)}
+.mhead h2{color:var(--fg);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.toast{background:linear-gradient(180deg,color-mix(in srgb,var(--surface-3) 92%,#fff 8%),var(--surface-3));box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.06)}
+.toast.ok{box-shadow:var(--shadow),0 0 0 1px var(--ok-soft),0 0 22px -10px var(--ok)}
+.toast.bad{box-shadow:var(--shadow),0 0 0 1px var(--bad-soft),0 0 22px -10px var(--bad)}
+.pill.brass{box-shadow:inset 0 0 0 1px var(--brass-line)}
+.brand svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--brass) 40%,transparent))}
+#dock{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 94%,#000 6%))}
+#rail{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 94%,#000 6%))}
+/* fundo do diálogo desfocado só em PC (no celular o desfoque pesa) */
+@media (hover:hover) and (pointer:fine){.modal{-webkit-backdrop-filter:blur(3px) saturate(1.1);backdrop-filter:blur(3px) saturate(1.1)}}
+/* quem pediu menos movimento no sistema: sem transições novas */
+@media (prefers-reduced-motion: reduce){.btn,.chip,.seg button,.tab,.icb,.sba,.cpn,.lrow,.tool,input,select,textarea{transition:none!important}}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1705,8 +1877,11 @@ const num = (v, d = 0) => { const n = typeof v === 'number' ? v : parseFloat(Str
 const fmtMod = n => (n >= 0 ? '+' + n : '−' + Math.abs(n));
 const fmtNum = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('pt-BR');
 const icon = (id, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const PHONE_MQ = window.matchMedia('(max-width: 760px)');
+const PHONE_MQ = window.matchMedia('(max-width: 760px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)');
 const isPhone = () => PHONE_MQ.matches;
+/* ao virar celular (girar ou encolher a janela), o painel começa fechado, como no retrato */
+(() => { let q = 0; const f = () => { q = 0; const t = document.getElementById('top'); if (t) t.classList.toggle('ovf', t.scrollWidth - t.clientWidth - t.scrollLeft > 4); }; const k = () => { if (!q) q = requestAnimationFrame(f); }; const go = () => { const t = document.getElementById('top'); if (!t) return; t.addEventListener('scroll', k, { passive: true }); addEventListener('resize', k); try { new MutationObserver(k).observe(t, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] }); } catch (e) { /* sem observador */ } k(); }; if (document.getElementById('top')) go(); else document.addEventListener('DOMContentLoaded', go); })();
+try { PHONE_MQ.addEventListener('change', e => { if (!e.matches) return; const a = document.getElementById('app'); if (a) { a.classList.add('dock-closed'); a.classList.remove('dock-full'); } }); } catch (e) { /* navegador antigo */ }
 const isTyping = el => !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
 const timeStr = ts => new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 const initials = name => {
@@ -2248,6 +2423,9 @@ const Systems = (() => {
         else if (def) v = def(g, ch, ov);
         else if (ch.f && name in ch.f) v = num(ch.f[name]);
         else if (name === 'level' || name === 'nivel') v = g('lvl');
+        /* o mestre fixou ou somou este valor na ficha (Controle do mestre) */
+        const gmo = ch.gmo && Object.prototype.hasOwnProperty.call(ch.gmo, name) ? ch.gmo[name] : null;
+        if (gmo && typeof gmo === 'object') v = gmo.m === 'add' ? num(v) + num(gmo.v) : num(gmo.v);
       } catch { v = 0; }
       stack.delete(name); cache.set(name, v); return v;
     };
@@ -4673,7 +4851,7 @@ const tok = id => S.scene && S.scene.tokens.find(t => t.id === id);
 const chr = id => S.camp && S.camp.chars.find(c => c.id === id);
 
 const Model = {
-  settings() { return { names: 'hover', bars: 'allies', anim: true, follow: true, autoDamage: true, autoApply: true, ecoLock: true, turnBar: true, autoInit: true, skipDead: true, sound: false, units: 'mft', wheel: true }; },
+  settings() { return { names: 'hover', bars: 'allies', anim: true, follow: true, autoDamage: true, autoApply: true, rxAuto: true, ecoLock: true, turnBar: true, autoInit: true, skipDead: true, sound: false, units: 'mft', wheel: true }; },
   campaign(name, sysId) {
     return { id: uid('c'), v: 1, name, system: sysId, created: Date.now(), updated: Date.now(), scenes: [], active: null, chars: [], log: [], macros: [], journal: [], show: null, amb: null, settings: this.settings() };
   },
@@ -7463,6 +7641,7 @@ const UI = {
           <button class="btn sm" data-th="dup">${icon('copy', 'sm')} Duplicar</button>
           <button class="btn sm" data-th="front">${icon('up', 'sm')} À frente</button>
           ${ch ? `<button class="btn sm" data-th="link">${icon('link', 'sm')} ${tk.link ? 'PV próprios' : 'Usar PV da ficha'}</button>` : `<button class="btn sm" data-th="mksheet">${icon('sheet', 'sm')} Criar ficha</button>`}
+          ${ch ? `<button class="btn sm" data-th="gmctl">${icon('sliders', 'sm')} Controle do mestre</button>` : ''}
           <button class="btn sm danger" data-th="del">${icon('trash', 'sm')} Excluir</button>
         </div></div>`;
     }
@@ -7494,7 +7673,7 @@ const UI = {
     if (S.sys.ui && S.sys.ui.hudClick) { const tk0 = S.sel.size === 1 ? tok([...S.sel][0]) : null; if (tk0 && S.sys.ui.hudClick(b, tk0)) return; }
     const a = b.dataset.th, list = Sel.list(), ids = list.map(t => t.id), tk = list[0]; if (!tk) return;
     const amt = () => { const i = $('#thAmt'); const v = Math.floor(num(i && i.value, 0)); return v; };
-    if (Net.player && ['hide', 'unhide', 'lock', 'dead', 'dup', 'front', 'link', 'mksheet', 'del', 'init'].includes(a)) return;
+    if (Net.player && ['hide', 'unhide', 'lock', 'dead', 'dup', 'front', 'link', 'mksheet', 'del', 'init', 'gmctl'].includes(a)) return;
     if (Net.player && ['dmg', 'heal', 'temp', 'rmc', 'conds', 'img', 'icon'].includes(a) && !list.every(t => Net.canControl(t))) return;
     switch (a) {
       case 'close': this.hud(false); break;
@@ -7516,6 +7695,7 @@ const UI = {
       case 'front': Tokens.front(ids); break;
       case 'link': Tokens.patch(ids, t => { if (!t.char) return; if (t.link) { t.res = deep(Actor.ch(t).res || {}); t.link = false; } else t.link = true; }); break;
       case 'mksheet': Sheet.createFor(tk); break;
+      case 'gmctl': { const c = Actor.ch(tk); if (c) GmCtl.open(c, tk); break; }
       case 'img': TokArt.pick({ fac: tk.fac, shape: TokArt.shape(tk), ring: tk.ring || '', ringc: tk.ringc, title: `Imagem de ${tk.name}` }, r => { TokArt.apply(ids, r); setTimeout(() => this.hudRender(), 0); }); break;
       case 'crop': TokArt.recrop(tk).then(() => this.hudRender()); break;
       case 'ttest': Trig.fire(tk); break;
@@ -8301,7 +8481,7 @@ const Panes = {
       <div class="grid2"><label class="fld">Medidas<select data-set="units">${optHTML(UNITS, st.units || 'mft')}</select></label><label class="fld">Nomes dos tokens<select data-set="names">${optHTML([['hover', 'Ao apontar ou selecionar'], ['always', 'Sempre']], st.names)}</select></label>
         <label class="fld">PV na visão do jogador<select data-set="bars">${optHTML([['allies', 'Personagens e aliados'], ['all', 'Todos'], ['none', 'Nenhum']], st.bars)}</select></label>
         <label class="fld" title="Ao usar um ataque, técnica ou habilidade de alvo, o mapa mostra o alcance e o deslocamento; tocar no alvo anda até ele (se precisar) e rola.">Escolher o alvo no mapa<select data-set="aim">${optHTML(AIM_MODES, st.aim || 'combat')}</select></label></div>
-      <div class="stack">${[['autoDamage', 'Rolar dano sozinho quando o ataque acerta'], ['autoApply', 'Tirar os PV sozinho quando o ataque acerta (dá para desfazer no registro)'], ['ecoLock', 'Travar ações e deslocamento no combate (o que já foi gasto fica apagado)'], ['turnBar', 'Mostrar a barra do turno no mapa'], ['wheel', 'Roda de ações: no seu turno, tocar no seu token abre as ações em volta dele'], ['autoInit', 'Rolar iniciativa ao entrar no combate'], ['follow', 'Câmera vai até o token da vez'], ['skipDead', 'Pular derrotados na iniciativa'], ['anim', 'Animações'], ['sound', 'Som dos dados']].map(([k, l]) => `<label class="chk"><input type="checkbox" data-set="${k}" ${st[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div>
+      <div class="stack">${[['autoDamage', 'Rolar dano sozinho quando o ataque acerta'], ['autoApply', 'Tirar os PV sozinho quando o ataque acerta (dá para desfazer no registro)'], ['rxAuto', 'Avisar as reações na hora: quem pode reagir recebe um cartão para usar (ser atingido, sair do alcance, aliado atingido…)'], ['ecoLock', 'Travar ações e deslocamento no combate (o que já foi gasto fica apagado)'], ['turnBar', 'Mostrar a barra do turno no mapa'], ['wheel', 'Roda de ações: no seu turno, tocar no seu token abre as ações em volta dele'], ['autoInit', 'Rolar iniciativa ao entrar no combate'], ['follow', 'Câmera vai até o token da vez'], ['skipDead', 'Pular derrotados na iniciativa'], ['anim', 'Animações'], ['sound', 'Som dos dados']].map(([k, l]) => `<label class="chk"><input type="checkbox" data-set="${k}" ${st[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div>
       <p class="hint" style="margin:0">Tudo fica salvo neste navegador, sozinho. Para levar a campanha para outro aparelho, use Exportar e depois Importar lá.</p>`;
   },
   sceneClick(e) {
@@ -8504,6 +8684,136 @@ document.addEventListener('input', e => {
 /* ============================================================
    Ficha de personagem gerada a partir do módulo do sistema
    ============================================================ */
+/* ============================================================
+   Controle do mestre: o mestre mexe em qualquer ficha
+   (recursos, máximos, condições, valores calculados), sem tirar
+   nada do que a ficha já faz. Os ajustes ficam em ch.gmo e valem
+   para a ficha, o painel do token e as rolagens.
+   ============================================================ */
+const GmCtl = {
+  ch: null, tk: null, pushed: false,
+  can() { return !Net.player; },
+  AT: { patamar: 'Patamar', maestria: 'Maestria', grau: 'Grau de poder', def: 'Defesa', ini: 'Iniciativa', desl: 'Deslocamento', canaliz: 'Canalização', cdpoder: 'CD de poder', bloq: 'Bloqueio', ap_pv: 'PV máximos', ap_imp: 'Ímpeto máximo', ap_sat: 'Saturação máxima' },
+  /** Tudo o que pode ser ajustado nesta ficha, com nome e grupo. */
+  vars(ch) {
+    const sys = S.sys, L = new Map(), skip = new Set();
+    for (const r of sys.resources || []) { skip.add(r.id); skip.add(r.id + '_max'); }
+    const add = (k, l, grp) => { if (!k || L.has(k) || skip.has(k) || String(k).startsWith('cond_')) return; L.set(k, { l: l || k, grp }); };
+    if (sys.defense) add(sys.defense, sys.defenseLabel || 'Defesa', 'Principais');
+    add(sys.speed || 'speed', 'Deslocamento', 'Principais');
+    for (const a of sys.attributes || []) { add(a.id, a.label, 'Atributos'); add(a.id + '_mod', `${a.label} (modificador)`, 'Atributos'); }
+    for (const s of sys.saves || []) add('save_' + s.id, s.label, 'Resistências');
+    for (const s of sys.skills || []) add('skill_' + s.id, s.label, 'Perícias');
+    for (const s of sys.extra || []) add(s.id, s.label, 'Outros testes');
+    for (const f of sys.fields || []) if (f.type === 'number') add(f.id, f.label, 'Campos da ficha');
+    for (const x of sys.derived || []) add(x.id, x.label || x.id, 'Calculados');
+    if (ch && ch.vo) for (const k of Object.keys(ch.vo)) add(k, this.AT[k] || k, 'Ficha Ateneus');
+    for (const k of (sys._defs || new Map()).keys()) add(k, k, 'Outros');
+    for (const k of Object.keys((ch && ch.gmo) || {})) add(k, k, 'Outros');
+    return L;
+  },
+  tok(ch, tk) { return tk || S.scene.tokens.find(t => t.char === ch.id && t.link) || null; },
+  /** Token de apoio para mexer em condições de uma ficha sem token no mapa. */
+  ctk() { return this.tk || { id: '_gm_' + this.ch.id, char: this.ch.id, link: true, name: this.ch.name }; },
+  res() { return this.tk ? Actor.res(this.tk) : (this.ch.res ||= {}); },
+  g(noOv) {
+    const ch = noOv ? Object.assign({}, this.ch, { gmo: null }) : this.ch;
+    const ov = this.tk ? { res: Actor.res(this.tk), conds: Actor.conds(this.tk), tk: this.tk } : undefined;
+    return Systems.resolver(ch, S.sys, ov);
+  },
+  val(g, k) { let v = 0; try { v = g(k); } catch { v = 0; } return Math.round(num(v) * 100) / 100; },
+  open(ch, tk) {
+    if (!this.can() || !ch) return;
+    this.ch = ch; this.tk = this.tok(ch, tk); this.pushed = false;
+    UI.dialog({
+      title: `Controle do mestre — ${ch.name}`, body: this.body(), cls: 'mid', buttons: [{ label: 'Pronto', primary: true, value: null }],
+      onOpen: dlg => {
+        const mb = dlg.querySelector('.mbody');
+        mb.addEventListener('click', e => this.click(e, mb));
+        mb.addEventListener('change', e => this.change(e, mb));
+      }
+    }).then(() => { this.ch = null; this.tk = null; });
+  },
+  body() {
+    const ch = this.ch, sys = S.sys, R = this.res(), g = this.g(), g0 = this.g(true), V = this.vars(ch), gmo = ch.gmo || {};
+    const who = ch.owner ? (Net.who(ch.owner) || 'um jogador') : 'ninguém';
+    let h = `<p class="hint" style="margin:0">Ficha de ${esc(ch.name)} (${ch.kind === 'pc' ? 'personagem de jogador' : 'NPC'}, de ${esc(who)}). O que você muda aqui vale para a ficha, o token e as rolagens; só o mestre vê este painel.</p>`;
+    /* recursos */
+    h += `<h3 class="sec">Recursos</h3><div class="stack" style="gap:6px">`;
+    for (const r of sys.resources || []) {
+      const o = R[r.id] || {}, mx = mxOf(o) ?? mxOf((ch.res || {})[r.id]), auto = this.val(g, r.id + '_max');
+      h += `<div class="row nowrap" style="gap:6px;align-items:end"><b style="flex:1;min-width:0;color:${esc(r.color || 'inherit')}">${esc(r.label)}</b>
+        <label class="fld" style="width:84px">Atual<input type="number" data-gv="${esc(r.id)}" value="${num(o.v)}"></label>
+        <label class="fld" style="width:110px">Máximo${mx != null ? ' (fixo)' : ''}<input type="number" data-gx="${esc(r.id)}" value="${mx != null ? mx : ''}" placeholder="${auto} (auto)" class="${mx != null ? 'ovr' : ''}"></label>
+        ${r.id === sys.hp.res && sys.hp.temp ? `<label class="fld" style="width:72px">Temp.<input type="number" data-gt="${esc(r.id)}" value="${num(o.t) || ''}" min="0"></label>` : ''}
+        <button class="btn sm" data-gfull="${esc(r.id)}" title="Encher até o máximo">Encher</button></div>`;
+    }
+    if (!(sys.resources || []).length) h += `<div class="hint">Este sistema não tem recursos.</div>`;
+    h += `<p class="hint" style="margin:0">Máximo em branco volta ao cálculo da ficha.</p></div>`;
+    /* condições */
+    const tk = this.ctk(), L = Actor.conds(tk), cs = (sys.conditions || []).filter(c => !c.auto);
+    h += `<h3 class="sec">Condições</h3><div class="stack" style="gap:6px">`;
+    h += L.length ? L.map(c => { const d = Conds.def(c.id, c); return `<div class="row nowrap" style="gap:6px"><span class="cchip" style="flex:1">${Icons.condSvg(c.id, d.color)}${esc(d.label)}${c.r ? ` · ${c.r} rodada${c.r > 1 ? 's' : ''}` : ''}</span>${d.valued ? `<button class="btn xs" data-gcv="-1" data-c="${esc(c.id)}" aria-label="Diminuir">−</button><b class="tabnum">${c.v || 1}</b><button class="btn xs" data-gcv="1" data-c="${esc(c.id)}" aria-label="Aumentar">+</button>` : ''}<button class="btn xs danger" data-gcrm="${esc(c.id)}">Tirar</button></div>`; }).join('') : `<div class="hint">Sem condições.</div>`;
+    if (cs.length) h += `<div class="row nowrap" style="gap:6px;align-items:end"><label class="fld" style="flex:1">Dar condição<select id="gmCond">${optHTML(cs.map(c => [c.id, c.label]), '')}</select></label><label class="fld" style="width:70px">Valor<input type="number" id="gmCondV" min="1" placeholder="1"></label><label class="fld" style="width:80px">Rodadas<input type="number" id="gmCondR" min="0" placeholder="—"></label><button class="btn sm primary" data-gcadd>Dar</button></div>`;
+    if (!this.tk) h += `<p class="hint" style="margin:0">Sem token no mapa: as condições ficam guardadas na ficha.</p>`;
+    h += `</div>`;
+    /* valores calculados */
+    const act = Object.keys(gmo).filter(k => gmo[k] && typeof gmo[k] === 'object');
+    h += `<h3 class="sec">Valores da ficha</h3><div class="stack" style="gap:6px">`;
+    h += act.length ? act.map(k => { const o = gmo[k], x = V.get(k); return `<div class="row nowrap" style="gap:6px"><span style="flex:1;min-width:0"><b>${esc(x ? x.l : k)}</b> ${o.m === 'add' ? `${num(o.v) >= 0 ? '+' : ''}${num(o.v)} no cálculo` : `fixo em ${num(o.v)}`} <span class="hint">(cálculo: ${this.val(g0, k)}, agora: ${this.val(g, k)})</span></span><button class="btn xs danger" data-gorm="${esc(k)}">Tirar</button></div>`; }).join('') : `<div class="hint">Nenhum valor mexido. Escolha um valor para fixar ou somar por cima do cálculo da ficha.</div>`;
+    const grp = new Map(); for (const [k, x] of V) { if (!grp.has(x.grp)) grp.set(x.grp, []); grp.get(x.grp).push([k, x.l]); }
+    const opts = [...grp].map(([n, l]) => `<optgroup label="${esc(n)}">${l.map(([k, lb]) => `<option value="${esc(k)}">${esc(lb)} (${this.val(g, k)})</option>`).join('')}</optgroup>`).join('');
+    h += `<div class="row" style="gap:6px;align-items:end"><label class="fld" style="flex:1 1 180px">Valor<select id="gmVar">${opts}</select></label><label class="fld" style="width:110px">Como<select id="gmMode">${optHTML([['set', 'Fixar em'], ['add', 'Somar']], 'set')}</select></label><label class="fld" style="width:80px">Número<input type="number" id="gmNum" step="any"></label><button class="btn sm primary" data-goadd>Aplicar</button></div>`;
+    if (act.length) h += `<div class="row"><button class="btn sm" data-goclr>Tirar todos os ajustes</button></div>`;
+    h += `</div>`;
+    /* atalhos */
+    h += `<h3 class="sec">Mais</h3><div class="row" style="gap:6px"><button class="btn sm" data-gsheet>${icon('sheet', 'sm')} Abrir a ficha</button><button class="btn sm" data-gbag>${icon('bag', 'sm')} Mochila e dinheiro</button>${Net.live ? `<label class="fld" style="flex:1 1 160px">Dono da ficha<select id="gmOwner">${optHTML(Sheet.ownerOpts(ch), ch.owner || '')}</select></label>` : ''}</div>`;
+    return h;
+  },
+  hist() { if (!this.pushed) { Hist.push(); this.pushed = true; } },
+  done(mb) {
+    const ch = this.ch; Store.mark(); R.req(); Bus.emit('chars'); Bus.emit('tokens');
+    if (typeof AtJor !== 'undefined' && AtJor.app && !this.tk) { try { AtJor.app(ch); } catch { /* ok */ } }
+    if (Sheet.ch === ch) { try { Sheet.refresh(); } catch { /* ok */ } }
+    if (typeof AtApp !== 'undefined' && AtApp.cur && AtApp.cur.ch === ch && AtApp.sync) { try { AtApp.sync(); } catch { /* ok */ } }
+    if (UI.hudOpen) UI.hudRender();
+    if (mb && mb.isConnected) { const s = mb.scrollTop; mb.innerHTML = this.body(); mb.scrollTop = s; }
+  },
+  click(e, mb) {
+    const b = e.target.closest('button'); if (!b || !this.ch) return;
+    const ch = this.ch, d = b.dataset;
+    if (d.gfull != null) { this.hist(); const R = this.res(), r = (R[d.gfull] ||= { v: 0, max: 0, t: 0 }); r.v = Math.round(this.val(this.g(), d.gfull + '_max')); return this.done(mb); }
+    if (d.gcrm != null) { this.hist(); Conds.remove(this.ctk(), d.gcrm); return this.done(mb); }
+    if (d.gcv != null) { this.hist(); const t = this.ctk(); Conds.set(t, d.c, Conds.val(t, d.c) + num(d.gcv)); return this.done(mb); }
+    if (d.gcadd != null) {
+      const id = $('#gmCond', mb).value; if (!id) return; this.hist();
+      const v = Math.round(num($('#gmCondV', mb).value, 0)), r = Math.round(num($('#gmCondR', mb).value, 0));
+      Conds.add(this.ctk(), id, v > 0 ? v : null, r > 0 ? r : null); return this.done(mb);
+    }
+    if (d.goadd != null) {
+      const k = $('#gmVar', mb).value, m = $('#gmMode', mb).value, raw = $('#gmNum', mb).value;
+      if (!k) return; if (String(raw).trim() === '' || !Number.isFinite(Number(raw))) { $('#gmNum', mb).focus(); return; }
+      this.hist(); (ch.gmo ||= {})[k] = { m: m === 'add' ? 'add' : 'set', v: Number(raw) }; return this.done(mb);
+    }
+    if (d.gorm != null) { this.hist(); if (ch.gmo) { delete ch.gmo[d.gorm]; if (!Object.keys(ch.gmo).length) delete ch.gmo; } return this.done(mb); }
+    if (d.goclr != null) { this.hist(); delete ch.gmo; return this.done(mb); }
+    if (d.gsheet != null) { const tk = this.tk; UI._dlgDone && UI._dlgDone(); Sheet.open(ch, tk); return; }
+    if (d.gbag != null) { UI._dlgDone && UI._dlgDone(); Bag.cid = ch.id; UI.tab('items'); if (UI.openDock) UI.openDock(); Bag.render('mochila'); return; }
+  },
+  change(e, mb) {
+    const el = e.target, ch = this.ch; if (!ch) return;
+    if (el.id === 'gmOwner') { this.hist(); ch.owner = el.value || null; Bus.emit('net'); return this.done(mb); }
+    const d = el.dataset, R = this.res();
+    if (d.gv != null) { this.hist(); const r = (R[d.gv] ||= { v: 0, max: 0, t: 0 }); r.v = Math.round(num(el.value, 0)); return this.done(mb); }
+    if (d.gt != null) { this.hist(); const r = (R[d.gt] ||= { v: 0, max: 0, t: 0 }); r.t = Math.max(0, Math.round(num(el.value, 0))); return this.done(mb); }
+    if (d.gx != null) {
+      this.hist(); const r = (R[d.gx] ||= { v: 0, max: 0, t: 0 }); delete r.mx;
+      if (String(el.value).trim() !== '') { r.mx = Math.max(0, Math.round(num(el.value, 0))); }
+      return this.done(mb);
+    }
+  }
+};
+
 const Sheet = {
   ch: null, tk: null,
   fmtV(v, kind) { const n = Math.round(num(v) * 100) / 100; return kind === 'mod' && S.sys.outcome !== 'under' ? fmtMod(n) : String(n); },
@@ -8619,10 +8929,22 @@ const Sheet = {
           <span class="spacer"></span>${sys.map && a.kind !== 'save' ? (sys.ladder ? [0, 1, 2, 3] : [0, 1, 2]).map(k => `<button class="btn sm ${k ? '' : 'primary'}" data-atk="${i}" data-map="${k}"><span data-atkb="${i}" data-mapv="${k}"></span>${k ? ` <small>${k + 1}º</small>` : ''}</button>`).join('') : `<button class="btn sm primary" data-atk="${i}">${icon(a.kind === 'save' ? 'bolt' : 'dice', 'sm')} ${a.kind === 'save' ? 'Usar' : 'Rolar'} <span data-atkb="${i}"></span></button>`}</div></div>`).join('');
   },
   ov() { return this.tk && !this.tk.link ? null : null; },
+  /** Mestre: botão do Controle do mestre no topo de qualquer ficha. */
+  gmBtn(m) {
+    if (Net.player || !this.ch || !m) return; const hd = m.querySelector('.mhead'); if (!hd || hd.querySelector('[data-gmctl]')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm ghost'; b.dataset.gmctl = '1';
+    b.title = 'Mexer em PV, recursos, condições e valores desta ficha'; b.innerHTML = `${icon('sliders', 'sm')}<span class="hide-m"> Mestre</span>`; b.setAttribute('aria-label', 'Controle do mestre');
+    const x = [...hd.children].find(c => c.matches('[data-sh="close"]')); hd.insertBefore(b, x || null);
+  },
   refresh() {
     const m = $('#modal'); if (!this.ch || m.hidden) return;
     const g = Systems.resolver(this.ch, S.sys);
-    $$('[data-calc]', m).forEach(el => { el.textContent = this.fmtV(g(el.dataset.calc), el.dataset.fmt); });
+    const gmo = this.ch.gmo || {};
+    $$('[data-calc]', m).forEach(el => {
+      el.textContent = this.fmtV(g(el.dataset.calc), el.dataset.fmt);
+      const o = gmo[el.dataset.calc]; el.classList.toggle('gmo', !!o);
+      if (o) { el.title = o.m === 'add' ? `O mestre somou ${num(o.v)} a este valor` : 'Valor fixado pelo mestre'; el.dataset.gmt = '1'; } else if (el.dataset.gmt) { el.removeAttribute('title'); delete el.dataset.gmt; }
+    });
     $$('[data-when]', m).forEach(el => { el.hidden = !(this.ch.f && this.ch.f[el.dataset.when]); });
     $$('[data-atkb]', m).forEach(el => {
       const a = this.ch.atk[+el.dataset.atkb]; if (!a) return; let b = 0; try { b = Dice.calc(a.bonus || '0', g); } catch { b = 0; }
@@ -8636,6 +8958,7 @@ const Sheet = {
       const v = el.dataset.rv ? num(o.v) : el.dataset.rm ? num(o.max) : (num(o.t) || ''); if (el.value !== String(v)) el.value = String(v);
     });
     $$('[data-rmx]', m).forEach(el => { const id = el.dataset.rmx, o = (this.ch.res || {})[id] || {}; el.classList.toggle('ovr', mxOf(o) != null); if (el === document.activeElement) return; let v = 0; try { v = Math.round(g(id + '_max')); } catch { v = 0; } if (el.value !== String(v)) el.value = String(v); });
+    this.gmBtn(m);
     if (S.sys.sheet && S.sys.sheet.refresh) S.sys.sheet.refresh(m, this.ch, g, this.tk);
     const vars = $('#shVars', m);
     if (vars) {
@@ -8654,9 +8977,9 @@ const Sheet = {
     const v = el.type === 'checkbox' ? el.checked : el.value;
     if (el.dataset.p) {
       const k = el.dataset.p;
-      if (k === 'name') { ch.name = String(v).slice(0, 60); $('#shTitle').textContent = ch.name || '—'; for (const t of S.scene.tokens) if (t.char === ch.id && t.link) { t.name = ch.name; Sprites.drop(t.id); } }
+      if (k === 'name') { ch.name = String(v).slice(0, 60); $('#shTitle').textContent = ch.name || '—'; for (const sc of S.camp.scenes) for (const t of sc.tokens) if (t.char === ch.id && t.link) { t.name = ch.name; Sprites.drop(t.id); } }
       else if (k === 'notes') ch.notes = v;
-      else if (k === 'color') { ch.color = v; for (const t of S.scene.tokens) if (t.char === ch.id) { t.color = v; Sprites.drop(t.id); } }
+      else if (k === 'color') { ch.color = v; for (const sc of S.camp.scenes) for (const t of sc.tokens) if (t.char === ch.id) { t.color = v; Sprites.drop(t.id); } }
       else return;
       return this.changed();
     }
@@ -8679,12 +9002,13 @@ const Sheet = {
     const el = e.target, ch = this.ch; if (!ch) return;
     if (S.sys.sheet && S.sys.sheet.change && S.sys.sheet.change(e, ch, this.tk)) return;
     if (el.dataset.p === 'owner') { ch.owner = el.value || null; this.changed(); Bus.emit('net'); return; }
-    if (el.dataset.p === 'kind') { ch.kind = el.value; for (const t of S.scene.tokens) if (t.char === ch.id) { t.fac = ch.kind === 'pc' ? 'pc' : t.fac === 'pc' ? 'hostile' : t.fac; t.link = ch.kind === 'pc'; Sprites.drop(t.id); } this.changed(); $('#modal').innerHTML = this.html(); this.refresh(); return; }
+    if (el.dataset.p === 'kind') { ch.kind = el.value; for (const sc of S.camp.scenes) for (const t of sc.tokens) if (t.char === ch.id) { t.fac = ch.kind === 'pc' ? 'pc' : t.fac === 'pc' ? 'hostile' : t.fac; t.link = ch.kind === 'pc'; Sprites.drop(t.id); } this.changed(); $('#modal').innerHTML = this.html(); this.refresh(); return; }
     if (el.dataset.f) { const f = S.sys.fields.find(x => x.id === el.dataset.f); if (f && f.type === 'select') this.changed(); }
     if (el.matches('select[data-k], input[type=checkbox][data-k], [data-rmx]')) this.input(e);
   },
   click(e) {
     const ch = this.ch; if (!ch) return;
+    if (!Net.player && e.target.closest('[data-gmctl]')) { GmCtl.open(ch, this.tk); return; }
     if (S.sys.sheet && S.sys.sheet.click && S.sys.sheet.click(e, ch, this.tk)) return;
     const roll = e.target.closest('[data-roll]');
     if (roll) { const [k, id] = roll.dataset.roll.split(':'); Rules.rollCheck(this.tk || ch, k, id); return; }
@@ -8704,9 +9028,9 @@ const Sheet = {
         (ch.atk ||= []).push(Object.assign({ name: 'Novo ataque', attr: sys.attributes[0]?.id, kind: 'melee' }, base)); this.changed(true); break;
       }
       case 'img': TokArt.pick({ fac: ch.kind === 'pc' ? 'pc' : 'hostile', title: `Retrato de ${ch.name}` }, r => { ch.img = r.img; ch.imgSrc = r.src; ch.crop = r.crop; ch.tokShape = r.shape; for (const sc of S.camp.scenes) for (const t of sc.tokens) if (t.char === ch.id) { t.img = r.img; t.imgSrc = r.src; t.crop = r.crop; t.shape = r.shape === 'square' ? 'square' : 'circle'; t.frame = r.shape !== 'free'; Sprites.drop(t.id); } Store.mark(); $('#modal').innerHTML = this.html(); this.refresh(); Bus.emit('chars'); Bus.emit('tokens'); R.req(); }); break;
-      case 'icon': Icons.picker(Icons.forChar(ch), `Ícone de ${ch.name}`).then(v => { if (v === null) return; ch.icon = v || null; for (const t of S.scene.tokens) if (t.char === ch.id) { t.icon = ch.icon; Sprites.drop(t.id); } Store.mark(); Bus.emit('chars'); Bus.emit('tokens'); R.req(); this.open(ch, this.tk); }); break;
+      case 'icon': Icons.picker(Icons.forChar(ch), `Ícone de ${ch.name}`).then(v => { if (v === null) return; ch.icon = v || null; for (const sc of S.camp.scenes) for (const t of sc.tokens) if (t.char === ch.id) { t.icon = ch.icon; Sprites.drop(t.id); } Store.mark(); Bus.emit('chars'); Bus.emit('tokens'); R.req(); this.open(ch, this.tk); }); break;
       case 'export': UI.exportChar(ch); break;
-      case 'dup': { const c = deep(ch); c.id = uid('ch'); c.name = ch.name + ' (cópia)'; S.camp.chars.push(c); Store.mark(); Bus.emit('chars'); this.open(c); UI.toast('Ficha duplicada'); break; }
+      case 'dup': { const c = deep(ch); c.id = uid('ch'); c.name = ch.name + ' (cópia)'; c.owner = null; if (c.atf) c.atf.id = 'g' + c.id; S.camp.chars.push(c); Store.mark(); Bus.emit('chars'); this.open(c); UI.toast('Ficha duplicada'); break; }
       case 'del': UI.confirm(`Excluir a ficha “${ch.name}”? Os tokens no mapa continuam, sem ficha.`, 'Excluir').then(ok => {
         if (!ok) return;
         for (const sc of S.camp.scenes) for (const t of sc.tokens) if (t.char === ch.id) { if (t.link) t.res = deep(ch.res || {}); t.char = null; t.link = false; }
@@ -9554,7 +9878,7 @@ const Net = {
       Hist.touch('tok', t.id); return;
     }
     if (kind === 'chr') {
-      const ch = chr(id); if (!ch || !u || ch.owner !== u || ['id', 'owner', 'kind', 'sys'].includes(op.k)) return;
+      const ch = chr(id); if (!ch || !u || ch.owner !== u || ['id', 'owner', 'kind', 'sys', 'gmo'].includes(op.k)) return;
       if (op.k === 'img' && op.v != null && !/^db:[\w-]{3,60}$/.test(String(op.v))) return;
       if (op.sub != null) {
         const sk = String(op.sub); if (!SUB_KEYS.has(op.k) || /^(__proto__|constructor|prototype)$/.test(sk)) return;
@@ -9980,7 +10304,7 @@ const Explore = {
     this.ensure();
     const vs = this.viewers(); if (!vs.length) return;
     const c = document.createElement('canvas'); c.width = this.w; c.height = this.h;
-    const x = c.getContext('2d'); x.setTransform(1 / this.res, 0, 0, 1 / this.res, 0, 0); x.fillStyle = '#fff';
+    const x = c.getContext('2d', { willReadFrequently: true }); x.setTransform(1 / this.res, 0, 0, 1 / this.res, 0, 0); x.fillStyle = '#fff';
     const man = !S.scene.fog.vision, need = !man && Light.need(), srcs = need ? Light.sources() : [];
     for (const v of vs) {
       if (man) {
@@ -11894,7 +12218,10 @@ const AtUI = {
     if (!w) { UI.toast(`${tg.name} não tem ataque corpo a corpo na ficha.`, 'bad'); return; }
     if (!Net.player && !this.useReaction(tg)) return;
     const prev = new Set(S.targets); S.targets.clear(); S.targets.add(att.id);
-    try { Rules.rollAttack(tg, w, { adv: -1 }); } finally { S.targets.clear(); prev.forEach(x => S.targets.add(x)); }
+    /* a reação já foi gasta acima: o golpe do contra-ataque não passa pela trava de ações */
+    const E = typeof Eco !== 'undefined' && !Net.player ? Eco : null, was = E && E.cur;
+    if (E && !was) E.cur = { g: { ok: true }, o: { label: 'Contra-atacar' } };
+    try { Rules.rollAttack(tg, w, { adv: -1 }); } finally { if (E && !was) E.cur = null; S.targets.clear(); prev.forEach(x => S.targets.add(x)); }
     r.ctr = true; Log.upd(m);
   },
   run(op) {
@@ -15180,6 +15507,7 @@ const Look = {
       ${!Net.player && S.scene ? GridLook.html() : ''}
       <div class="fld"><span>Desempenho neste aparelho</span><div class="seg wide" role="group">${[['auto', 'Automático'], ['lite', 'Leve'], ['max', 'Máximo']].map(([v, l]) => `<button type="button" data-pf="${v}" aria-pressed="${Perf.mode() === v}">${l}</button>`).join('')}</div>
         <p class="hint" style="margin:4px 0 0">${Perf.mode() === 'lite' ? 'Leve: tela em resolução normal (sem nitidez extra), neblina, nuvens, chuva e chamas com menos quadros. Para celulares e PCs mais fracos.' : Perf.mode() === 'max' ? 'Máximo: tudo no capricho, até no celular. Pode esquentar e gastar bateria.' : `Automático: ajusta os efeitos ao aparelho e liga o modo leve sozinho se o mapa começar a travar.${Perf.autoLite ? ' <b>Modo leve ligado agora.</b>' : ''}`}</p></div>
+      ${typeof CastFX !== 'undefined' ? CastFX.prefHTML() : ''}
       <div class="fld"><span>Roda do mouse no mapa</span><div class="seg wide" role="group">${[['zoom', 'Aproxima e afasta'], ['pan', 'Move o mapa']].map(([v, l]) => `<button type="button" data-wh="mode" data-v="${v}" aria-pressed="${Input.wheelPref().mode === v}">${l}</button>`).join('')}</div></div>
       <div class="grid2"><label class="fld">Velocidade da roda<select data-wh="speed">${optHTML([[0.5, 'Devagar'], [1, 'Normal'], [1.6, 'Rápida'], [2.4, 'Muito rápida']], Input.wheelPref().speed)}</select></label>
         <label class="chk" style="align-self:end"><input type="checkbox" data-wh="invert" ${Input.wheelPref().invert ? 'checked' : ''}> Inverter a direção</label></div>
@@ -27902,6 +28230,8 @@ const AtApp = {
   };
 })();<\/script>`;
     const post = `<style>.cab-acoes .troca, .cab-acoes [data-a="novo"], #st-nuvem { display: none !important } html, body { overscroll-behavior: contain }
+@media (max-height:500px) { .hud { position: static; gap: 6px; padding: 10px 0 12px } }
+@media (max-width:620px) { .cab-nome .nome { font-size: clamp(1.25rem, 6.2vw, 1.9rem); text-overflow: ellipsis } }
 .atg-res { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 60; width: min(420px, calc(100vw - 24px)); background: #16161b; color: #e2e3e6; border: 1px solid #3a3c44; border-radius: 12px; padding: 10px 12px; box-shadow: 0 10px 30px #0008; font-size: 14px; line-height: 1.35 }
 .atg-res b.t { font-size: 22px; font-variant-numeric: tabular-nums } .atg-res .g { font-weight: 700 } .atg-res .ok { color: #6fe08a } .atg-res .bad { color: #e3343c } .atg-res .warn { color: #e3b54b } .atg-res .x { float: right; background: none; border: 0; color: inherit; font-size: 18px; cursor: pointer } .atg-res small { opacity: .75; display: block; margin-top: 2px }</style>
 <script>(function () {
@@ -28030,9 +28360,9 @@ const AtApp = {
   push(ch, f, isNew) {
     const tk = this.tok(ch), e = f.estado || {}, res = tk ? Actor.res(tk) : (ch.res ||= {});
     const vo = ch.vo || {};
-    const hp = (res.hp ||= { v: 0, max: 0, t: 0 }); hp.max = num(vo.ap_pv, hp.max); hp.v = e.pv == null ? hp.max : num(e.pv); hp.t = num(e.pvTemp, 0);
-    const im = (res.imp ||= { v: 0, max: 0, t: 0 }); im.max = num(vo.ap_imp, im.max); im.v = e.imp == null ? im.max : num(e.imp); im.t = num(e.impBat, 0);
-    const sa = (res.sat ||= { v: 0, max: 0 }); sa.max = num(vo.ap_sat, sa.max); sa.v = num(e.sat, 0);
+    const hp = (res.hp ||= { v: 0, max: 0, t: 0 }); hp.max = this.mx(ch, tk, 'hp', num(vo.ap_pv, hp.max)); hp.v = e.pv == null ? hp.max : num(e.pv); hp.t = num(e.pvTemp, 0);
+    const im = (res.imp ||= { v: 0, max: 0, t: 0 }); im.max = this.mx(ch, tk, 'imp', num(vo.ap_imp, im.max)); im.v = e.imp == null ? im.max : num(e.imp); im.t = num(e.impBat, 0);
+    const sa = (res.sat ||= { v: 0, max: 0 }); sa.max = this.mx(ch, tk, 'sat', num(vo.ap_sat, sa.max)); sa.v = num(e.sat, 0);
     if (!tk) return;
     /* condições do app ↔ do grid (as que existem nos dois) */
     const D = this.D || {}, names = (D.condicoes || []).map(c => c.nome), want = new Set((e.condicoes || []).map(n => this.condId(n)).filter(Boolean));
@@ -28051,14 +28381,18 @@ const AtApp = {
     }
   },
   condId(nome) { const n = this.norm(nome); const c = (S.sys.conditions || []).find(x => this.norm(x.label) === n || x.id === n); return c ? c.id : null; },
+  /** Máximo que vale na mesa (o do app, mais o ajuste da ficha simples e o do mestre). */
+  mx(ch, tk, id, raw) {
+    try { const g = Systems.resolver(ch, S.sys, tk ? { res: Actor.res(tk), conds: Actor.conds(tk), tk } : undefined), v = Math.round(num(g(id + '_max'))); return v > 0 ? v : num(raw); } catch { return num(raw); }
+  },
 
   /* ---------- grid → app ---------- */
   /** Os valores da mesa entram na ficha do app (PV, Ímpeto, Saturação, condições, Exaustão, ações). */
   pull(ch, f) {
     const tk = this.tok(ch), res = tk ? Actor.res(tk) : (ch.res || {}), e = (f.estado ||= {});
     const hp = res.hp, im = res.imp, sa = res.sat;
-    if (hp && num(hp.max) > 0) { e.pv = num(hp.v) >= num(hp.max) && !num(hp.t) ? null : num(hp.v); e.pvTemp = num(hp.t); }
-    if (im && (num(im.max) > 0 || num(im.v) > 0)) { e.imp = num(im.v) >= num(im.max) ? null : num(im.v); e.impBat = num(im.t); }
+    if (hp && num(hp.max) > 0) { e.pv = num(hp.v) >= this.mx(ch, tk, 'hp', hp.max) && !num(hp.t) ? null : num(hp.v); e.pvTemp = num(hp.t); }
+    if (im && (num(im.max) > 0 || num(im.v) > 0)) { e.imp = num(im.v) >= this.mx(ch, tk, 'imp', im.max) ? null : num(im.v); e.impBat = num(im.t); }
     if (sa) e.sat = num(sa.v);
     if (!tk) return f;
     const D = this.D || {}, keep = new Set((e.condicoes || []).filter(n => !this.condId(n)));
@@ -28750,7 +29084,7 @@ const AtJor = {
       this.chip.className = 'jor-now' + (act ? ' on' : '') + (act && J.seg >= J.size ? ' done' : '');
       this.chip.innerHTML = act ? `${this.ring(J, 16)}<span>Jornada · ${J.seg >= J.size ? 'chegaram' : `etapa ${J.et}`}</span>` : `${icon('map', 'sm')}<span class="hide-m">Jornada</span>`;
       this.chip.title = act ? `${J.name || 'Jornada'}: ${Math.min(J.seg, J.size)} de ${J.size} segmentos` : 'Abrir uma jornada (Livro de Regras, cap. 18)';
-      this.chip.setAttribute('aria-pressed', String(this.open));
+      this.chip.setAttribute('aria-pressed', String(this.open)); this.chip.setAttribute('aria-label', act ? `Jornada · ${J.seg >= J.size ? 'chegaram' : `etapa ${J.et}`}` : 'Jornada');
     }
     if (!on || !this.open) { this.el.hidden = true; return; }
     const keep = this.el.scrollTop;
@@ -29091,8 +29425,8 @@ const AtJor = {
     const e = (ch.atf.estado ||= {}), res = ch.res || {}, tk = S.scene && S.scene.tokens.find(t => t.char === ch.id && t.link);
     if (tk) return; /* com token no mapa, o app já lê a mesa sozinho */
     const hp = res.hp, im = res.imp, sa = res.sat;
-    if (hp && num(hp.max) > 0) { e.pv = num(hp.v) >= num(hp.max) && !num(hp.t) ? null : num(hp.v); e.pvTemp = num(hp.t); }
-    if (im && num(im.max) > 0) { e.imp = num(im.v) >= num(im.max) ? null : num(im.v); e.impBat = num(im.t); }
+    if (hp && num(hp.max) > 0) { e.pv = num(hp.v) >= AtApp.mx(ch, null, 'hp', hp.max) && !num(hp.t) ? null : num(hp.v); e.pvTemp = num(hp.t); }
+    if (im && num(im.max) > 0) { e.imp = num(im.v) >= AtApp.mx(ch, null, 'imp', im.max) ? null : num(im.v); e.impBat = num(im.t); }
     if (sa) e.sat = num(sa.v);
     const ex = (ch.conds || []).find(c => c.id === 'exaustao'); e.exaustao = ex ? (ex.v || 1) : 0;
   },
@@ -29293,6 +29627,7 @@ const AtMesa = {
     if (!this.chip.hidden) {
       this.chip.className = 'jor-now atm-now' + (vis.length || fol ? ' on' : '') + (pend ? ' ask' : '');
       this.chip.innerHTML = `${icon('clock', 'sm')}<span>${fol ? `Folga · dia ${M.folga.day}/${M.folga.days}` : vis.length ? `Relógios · ${vis.length}` : 'Relógios e Crenças'}</span>${pend ? `<b class="atm-dot" title="Pedidos de Crença">${pend}</b>` : ''}`;
+      { const lb = (fol ? `Folga · dia ${M.folga.day}/${M.folga.days}` : vis.length ? `Relógios · ${vis.length}` : 'Relógios e Crenças') + (pend ? ` · ${pend} pedido(s) de Crença` : ''); this.chip.title = lb; this.chip.setAttribute('aria-label', lb); }
       this.chip.setAttribute('aria-pressed', String(this.open));
     }
     this.renderBar(on, M);
@@ -30321,6 +30656,920 @@ const AtWheel = {
 };
 window.AtFx = AtFx; window.AtSync = AtSync; window.AtWheel = AtWheel;
 AtFx.init();
+
+/* ===== CastFX (pacote visual) ===== */
+/* ============================================================
+   CastFX: animações de ataques e poderes no mapa.
+   - Vem do registro (que a mesa toda recebe): cada tela desenha
+     o mesmo efeito, com a mesma semente, sem mensagem nova na rede.
+   - O projétil sai de quem atacou e chega junto com o d20 (HitFX);
+     o impacto tem a cor e o jeito do tipo de dano ou da afinidade.
+   - Leve no celular: partículas calculadas na hora (nada guardado
+     por quadro), brilho por sprite pronto, nada de shadowBlur.
+   - Aparência → "Efeitos de ataques e poderes": Completos, Leves
+     ou Desligados (fica salvo neste aparelho). Com "Animações"
+     desligadas na campanha ou movimento reduzido no sistema, nada
+     se mexe além do que já existia.
+   ============================================================ */
+const CastFX = {
+  /* st: jeito do projétil · im: jeito do impacto */
+  EL: {
+    fire: { c: '#ff7a2e', c2: '#ffd27a', st: 'orb', im: 'burst', tr: 'ember' },
+    ice: { c: '#62c6ff', c2: '#e8f8ff', st: 'shard', im: 'shards', tr: 'frost' },
+    elec: { c: '#ffe14d', c2: '#ffffff', st: 'bolt', im: 'spark', tr: 'spark' },
+    acid: { c: '#9be04a', c2: '#e8ffb8', st: 'orb', im: 'splash', tr: 'drip' },
+    poison: { c: '#5fcf7a', c2: '#c9a8ff', st: 'orb', im: 'cloud', tr: 'drip' },
+    thunder: { c: '#8aa2ff', c2: '#e4eaff', st: 'wave', im: 'rings', tr: 'none' },
+    psychic: { c: '#ff6fc0', c2: '#ffd2ee', st: 'wave', im: 'rings', tr: 'none' },
+    spirit: { c: '#a6c4ff', c2: '#f2f6ff', st: 'orb', im: 'rings', tr: 'mote' },
+    light: { c: '#ffe27a', c2: '#fffbe8', st: 'beam', im: 'rays', tr: 'mote' },
+    shadow: { c: '#9a6cff', c2: '#2a1846', st: 'orb', im: 'wisps', tr: 'wisp' },
+    rad: { c: '#9cff5a', c2: '#f4ffd8', st: 'orb', im: 'burst', tr: 'mote' },
+    arcane: { c: '#c48aff', c2: '#f3e4ff', st: 'orb', im: 'runes', tr: 'mote' },
+    slash: { c: '#f3ead8', c2: '#ffffff', st: 'blade', im: 'slash', tr: 'none' },
+    pierce: { c: '#e9e2d2', c2: '#ffffff', st: 'arrow', im: 'thrust', tr: 'none' },
+    blunt: { c: '#d9c7a6', c2: '#fff4dc', st: 'rock', im: 'smash', tr: 'none' },
+    heal: { c: '#6ee09a', c2: '#fff6c8', st: 'orb', im: 'heal', tr: 'mote' },
+    buff: { c: '#e8c27a', c2: '#fff3d0', st: 'orb', im: 'aura', tr: 'mote' }
+  },
+  /* palavras (sem acento, minúsculas) → elemento; a primeira que bater vence */
+  WORDS: [
+    ['fire', /\b(fogo|fire|chama|chamas|brasa|incendi|igne|inferno|combust|plasma|queima|labared|flame)/],
+    ['ice', /\b(gelo|frio|cold|ice|geada|congel|glacia|nevasca|neve|zero absoluto|frost)/],
+    ['elec', /\b(eletric|lightning|relampag|raio eletr|voltai|fulmin|tempestade|choque|trovoada)/],
+    ['thunder', /\b(trov|thunder|estrondo|sonic|onda de choque)/],
+    ['acid', /\b(acid|corros|derret|dissolu)/],
+    ['poison', /\b(veneno|poison|toxin|praga|pestil|peconh)/],
+    ['psychic', /\b(psiqu|psychic|mental|delirio|loucura|mente)/],
+    ['light', /\b(radiant|luz|sagrad|celest|divin|solar|holy|radiance)/],
+    ['shadow', /\b(necrot|sombr|treva|morte|noite|vazio|abismo|shadow|necro|umbr)/],
+    ['rad', /\b(radiac|ioniz|fiss|fusao)/],
+    ['spirit', /\b(espirit|alma|cerne|transcend)/],
+    ['arcane', /\b(arcan|energia|force|forca arcana|mana|fluxo|estrofe|missil magico|misseis magicos|magic)/],
+    ['slash', /\b(cortant|slash|corte|dilacer|estracal|carnific|bestial|espada|lamina|machado|cimitarra|garra)/],
+    ['pierce', /\b(perfur|pierc|cirurg|precis|transfix|flecha|arco|lanca|azagaia|virote|besta|adaga|dardo)/],
+    ['blunt', /\b(concuss|contund|bludg|brutal|impacto|esmag|demoli|maca|martelo|clava|bordao|soco|punho)/]
+  ],
+  HEALW: /\b(cura|curar|cure|heal|recupera|regenera|restaura|sopro|costura)/,
+  BUFFW: /\b(defesa|guarda|escudo|protec|protege|bencao|bless|abencoa|inspira|fortalec|bonus|vantagem|resistencia a|barreira|aura)/,
+  AFF: { fogo: 'fire', gelo: 'ice', eletrico: 'elec', acido: 'acid', veneno: 'poison', trovao: 'thunder', brutal: 'blunt', cirurgico: 'pierce', bestial: 'slash', psiquico: 'psychic', espirito: 'spirit', luz: 'light', sombra: 'shadow', radiacao: 'rad', arcano: 'arcane' },
+  seen: new Set(), spr: new Map(), _rm: null,
+
+  /* ---------- preferências ---------- */
+  pref() { const v = Prefs.get('castfx', 'full'); return v === 'lite' || v === 'off' ? v : 'full'; },
+  reduced() { try { this._rm ||= matchMedia('(prefers-reduced-motion: reduce)'); return this._rm.matches; } catch { return false; } },
+  on() { return !!(S.camp && S.scene) && FX.animOn() && this.pref() !== 'off'; },
+  /** Quantas partículas (1 = capricho). */
+  q() { if (this.pref() === 'lite' || this.reduced() || Perf.lite()) return 0.45; return isPhone() && !Perf.max() ? 0.7 : 1; },
+  prefHTML() {
+    const v = this.pref(), opt = [['full', 'Completos'], ['lite', 'Leves'], ['off', 'Desligados']];
+    const hint = v === 'off' ? 'Desligados: só o d20, o número e a barra de PV, como antes.' : v === 'lite' ? 'Leves: menos partículas e brilho, para celulares mais fracos.' : 'Completos: magia, flecha, corte e impacto com a cor do tipo de dano. A mesa toda vê.';
+    return `<div class="fld" data-cfx-box><span>Efeitos de ataques e poderes</span><div class="seg wide" role="group">${opt.map(([k, l]) => `<button type="button" data-cfx="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div><p class="hint" style="margin:4px 0 0">${hint}</p></div>`;
+  },
+
+  /* ---------- utilidades ---------- */
+  norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); },
+  hash(s) { let h = 2166136261; s = String(s || ''); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; },
+  /** Número pseudoaleatório fixo para (semente, índice): todas as telas veem o mesmo desenho. */
+  rn(seed, i) { let t = (seed + Math.imul(i + 1, 0x9E3779B1)) >>> 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; },
+  elem(m, extra) {
+    if (m.aff && this.AFF[m.aff]) return this.AFF[m.aff];
+    const look = [m.dmgType, m.label, m.title, m.sub, extra].map(s => this.norm(s));
+    for (const s of look) { if (!s) continue; if (this.AFF[s]) return this.AFF[s]; for (const [k, re] of this.WORDS) if (re.test(s)) return k; }
+    return null;
+  },
+  /** Brilho redondo pronto (sprite) por cor: desenhar com drawImage é bem mais barato que gradiente por quadro. */
+  glow(color) {
+    let c = this.spr.get(color); if (c) return c;
+    c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.18, hexA(color, 0.95)); g.addColorStop(0.5, hexA(color, 0.35)); g.addColorStop(1, hexA(color, 0));
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    if (this.spr.size > 40) this.spr.clear();
+    this.spr.set(color, c); return c;
+  },
+  blob(x, color, cx, cy, r, a) { if (r <= 0 || a <= 0) return; x.globalAlpha = Math.min(1, a); x.drawImage(this.glow(color), cx - r, cy - r, r * 2, r * 2); },
+  tokR(t) { return t.s * S.scene.grid.size / 2; },
+  seeTok(t) { return !!t && HitFX.seeNow(t); },
+  /** Quem lançou um cartão/salvaguarda: pelo id, ou pelo nome (o da vez no combate primeiro). */
+  byName(name) {
+    if (!name || !S.scene) return null;
+    const L = S.scene.tokens.filter(t => t.name === name); if (!L.length) return null;
+    try { const c = Combat.current && Combat.current(); if (c) { const t = L.find(t => t.id === c.tid || t.id === c.id); if (t) return t; } } catch { /* sem combate */ }
+    return L.find(t => S.sel && S.sel.has && S.sel.has(t.id)) || L[0];
+  },
+
+  /* ---------- registro → efeitos ---------- */
+  onLog(m) {
+    try {
+      if (!m || !m.id || !this.on() || this.seen.has(m.id)) return;
+      if (!['attack', 'save', 'card'].includes(m.kind)) return;
+      this.seen.add(m.id); if (this.seen.size > 400) this.seen.delete(this.seen.values().next().value);
+      if (Date.now() - num(m.ts, Date.now()) > 30000) return;
+      if (S.pv && m.secret) return;
+      if (m.kind === 'attack') this.attack(m);
+      else if (m.kind === 'save') this.save(m);
+      else this.card(m);
+    } catch (e) { console.warn('efeito de ataque', e); }
+  },
+  attack(m) {
+    const src0 = m.src ? tok(m.src) : null, src = src0 && this.seeTok(src0) ? src0 : null;
+    if (S.pv && src0 && src0.hidden) return;
+    const gs = S.scene.grid.size, now = performance.now(), seed = this.hash(m.id);
+    const el = this.elem(m) || 'slash'; let played = 0;
+    (m.rows || []).forEach((r, i) => {
+      const tg = r.tid ? tok(r.tid) : null; if (!tg || tg === src0 || !this.seeTok(tg)) return;
+      const land = HitFX.landAt(m.id, tg.id) || now + HitFX.FLY + i * HitFX.GAP;
+      const hit = !r.out || r.out.hit !== false, crit = !!(r.out && r.out.crit) || (r.nat === 20 && hit);
+      const far = src ? Math.hypot(tg.x - src.x, tg.y - src.y) > (this.tokR(src) + this.tokR(tg)) + gs * 0.75 : false;
+      this.shot(src, tg, el, { land, hit, crit, far, seed: seed + i * 7 });
+      played++;
+    });
+    if (played && src) this.windup(src, el, now, seed, true);
+    if (played) { if (S.camp.settings.sound) this.sfx(el, !!src); R.req(); }
+  },
+  save(m) {
+    const seed = this.hash(m.id), now = performance.now(), el = this.elem(m) || 'arcane';
+    const caster0 = m.src ? tok(m.src) : this.byName(m.who), caster = caster0 && this.seeTok(caster0) ? caster0 : null;
+    const tgs = (m.rows || []).map(r => r.tid && tok(r.tid)).filter(t => t && t !== caster0);
+    const vis = tgs.filter(t => this.seeTok(t));
+    if (!vis.length && !tgs.length) return;
+    const tpl = this.area(tgs), t0 = now + 80;
+    if (tpl) {
+      const land = t0 + (caster && tpl.t === 'circle' ? 560 : 260);
+      if (caster && tpl.t === 'circle') { this.windup(caster, el, now, seed, false); R.fx.push({ k: 'cfx-shot', draw: drawCastShot, el, sx: caster.x, sy: caster.y, src: caster.id, tx: tpl.x, ty: tpl.y, hit: true, crit: false, far: true, seed, t0, dur: land - t0 + 30 }); }
+      R.fx.push({ k: 'cfx-area', draw: drawCastArea, el, tpl: tpl.id, t: tpl.t, x: tpl.x, y: tpl.y, r: tpl.r, a: tpl.a || 0, ang: tpl.ang, w: tpl.w, x2: tpl.x2, y2: tpl.y2, seed, t0: land, dur: 1100 });
+      vis.forEach((t, i) => R.fx.push({ k: 'cfx-imp', draw: drawCastImpact, el, tid: t.id, hit: true, crit: false, melee: false, seed: seed + i * 13, t0: land + 120 + i * 40, dur: 820, small: true }));
+    } else {
+      if (caster) this.windup(caster, el, now, seed, false);
+      vis.forEach((t, i) => {
+        const land = t0 + 420 + i * HitFX.GAP;
+        if (caster) R.fx.push({ k: 'cfx-shot', draw: drawCastShot, el, sx: caster.x, sy: caster.y, src: caster.id, tid: t.id, hit: true, crit: false, far: true, seed: seed + i * 7, t0: land - 420, dur: 450 });
+        R.fx.push({ k: 'cfx-imp', draw: drawCastImpact, el, tid: t.id, hit: true, crit: false, melee: false, seed: seed + i * 13, t0: land, dur: 900 });
+      });
+    }
+    if (S.camp.settings.sound) this.sfx(el, !!caster);
+    R.req();
+  },
+  card(m) {
+    const t0 = m.src ? tok(m.src) : this.byName(m.who); if (!t0 || !this.seeTok(t0)) return;
+    const txt = this.norm([m.title, m.sub, m.text].join(' ')).slice(0, 900);
+    /* só cartão de poder, técnica ou magia: precisa do nome de um tipo, de cura ou de bônus */
+    let el = this.elem(m, txt);
+    const heal = this.HEALW.test(txt) && !/\bdano\b/.test(this.norm(m.title)), buff = !heal && this.BUFFW.test(txt);
+    if (heal) el = 'heal'; else if (buff && (!el || el === 'slash' || el === 'pierce' || el === 'blunt')) el = 'buff';
+    if (!el) return;
+    const now = performance.now(), seed = this.hash(m.id);
+    this.windup(t0, el, now, seed, false);
+    if (heal || buff || el === 'buff') R.fx.push({ k: 'cfx-imp', draw: drawCastImpact, el: heal ? 'heal' : 'buff', tid: t0.id, hit: true, crit: false, melee: false, seed, t0: now + 260, dur: 1300 });
+    R.req();
+  },
+  /** Área marcada no mapa que cobre mais alvos (a bola de fogo cai nela). */
+  area(tgs) {
+    const L = (S.scene && S.scene.tpls) || []; if (!L.length || !tgs.length) return null;
+    const gs = S.scene.grid.size; let best = null, bn = 0;
+    for (const t of L) {
+      let cells; try { cells = tplCells(t); } catch { continue; }
+      let n = 0;
+      for (const tk of tgs) { for (let i = 0; i < cells.length; i += 2) if (Math.abs(cells[i] - tk.x) <= gs * 0.6 && Math.abs(cells[i + 1] - tk.y) <= gs * 0.6) { n++; break; } }
+      if (n > bn) { bn = n; best = t; }
+    }
+    return best;
+  },
+  windup(t, el, now, seed, atk) { R.fx.push({ k: 'cfx-cast', draw: drawCastWindup, el, tid: t.id, atk: !!atk, seed, t0: now, dur: atk ? 520 : 760 }); },
+  shot(src, tg, el, o) {
+    const E = this.EL[el] || this.EL.arcane, melee = !o.far && !!src;
+    if (src && o.far) {
+      const fly = E.st === 'bolt' || E.st === 'beam' ? 180 : Math.min(560, 300 + Math.hypot(tg.x - src.x, tg.y - src.y) * 0.35);
+      R.fx.push({ k: 'cfx-shot', draw: drawCastShot, el, sx: src.x, sy: src.y, src: src.id, tid: tg.id, hit: o.hit, crit: o.crit, far: true, seed: o.seed, t0: o.land - fly, dur: fly + (E.st === 'bolt' || E.st === 'beam' ? 220 : 40) });
+    }
+    if (melee) R.fx.push({ k: 'cfx-swing', draw: drawCastSwing, el, src: src.id, tid: tg.id, hit: o.hit, crit: o.crit, seed: o.seed, t0: o.land - 170, dur: 420 });
+    R.fx.push({ k: 'cfx-imp', draw: drawCastImpact, el, tid: tg.id, src: src ? src.id : null, hit: o.hit, crit: o.crit, melee, seed: o.seed, t0: o.land, dur: o.crit ? 1050 : 820 });
+  },
+
+  /* ---------- som curto (só com o som da campanha ligado) ---------- */
+  sfx(el, cast) {
+    try {
+      if (!cast) return;
+      Sfx.ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+      const c = Sfx.ctx, t = c.currentTime + 0.02, len = 0.34;
+      const buf = c.createBuffer(1, Math.floor(c.sampleRate * len), c.sampleRate), d = buf.getChannelData(0);
+      for (let k = 0; k < d.length; k++) { const q = k / d.length; d[k] = (Math.random() * 2 - 1) * Math.sin(Math.PI * q) * (1 - q); }
+      const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      const hi = { fire: 900, ice: 3200, elec: 4200, light: 2600, arcane: 1800, shadow: 500, psychic: 2200, thunder: 300, heal: 2400, buff: 1500 }[el] || 1200;
+      f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(hi * 0.4, t); f.frequency.exponentialRampToValueAtTime(hi, t + len * 0.8);
+      g.gain.value = 0.16; src.buffer = buf; src.connect(f); f.connect(g); g.connect(c.destination); src.start(t);
+    } catch { /* sem áudio */ }
+  },
+
+  init() {
+    if (this._init) return; this._init = true;
+    /* depois do d20 (HitFX já marcou quando ele cai) */
+    const fx0 = Log.fx;
+    Log.fx = function (m) { const r = fx0.call(this, m); CastFX.onLog(m); return r; };
+    /* cura que entra por qualquer caminho: brilho verde subindo no token (todas as telas) */
+    const dmg0 = FX.dmg;
+    FX.dmg = function (tk, o = {}) {
+      const r = dmg0.call(this, tk, o);
+      try {
+        if (tk && o && num(o.heal) > 0 && CastFX.on() && !R.fx.some(f => f.k === 'cfx-imp' && f.tid === tk.id && f.el === 'heal' && performance.now() - f.t0 < 1200)) {
+          const at = Math.max(performance.now(), num(o.at, 0));
+          R.fx.push({ k: 'cfx-imp', draw: drawCastImpact, el: 'heal', tid: tk.id, hit: true, crit: false, melee: false, seed: CastFX.hash(tk.id + ':' + Math.round(at)), t0: at, dur: 1300 });
+        }
+      } catch { /* só enfeite */ }
+      return r;
+    };
+    /* opção em Aparência */
+    document.addEventListener('click', e => {
+      const b = e.target && e.target.closest && e.target.closest('button[data-cfx]'); if (!b) return;
+      Prefs.set('castfx', b.dataset.cfx);
+      const box = b.closest('[data-cfx-box]'); if (box) box.outerHTML = CastFX.prefHTML();
+      if (b.dataset.cfx !== 'off') CastFX.demo();
+    });
+  },
+  /** Prévia ao escolher a opção: um raio arcano no token selecionado (só nesta tela). */
+  demo() {
+    try {
+      if (!this.on() || !S.scene) return;
+      const L = S.scene.tokens.filter(t => this.seeTok(t)); if (!L.length) return;
+      const a = L.find(t => S.sel && S.sel.has && S.sel.has(t.id)) || L[0], b = L.find(t => t !== a && Math.hypot(t.x - a.x, t.y - a.y) > S.scene.grid.size * 2) || null;
+      const now = performance.now(), seed = (Math.random() * 1e9) >>> 0;
+      if (b) { this.windup(a, 'arcane', now, seed, true); this.shot(a, b, 'arcane', { land: now + 520, hit: true, crit: false, far: true, seed }); }
+      else R.fx.push({ k: 'cfx-imp', draw: drawCastImpact, el: 'buff', tid: a.id, hit: true, crit: false, melee: false, seed, t0: now, dur: 1300 });
+      R.req();
+    } catch { /* prévia */ }
+  }
+};
+
+/* ---------- desenho ---------- */
+function castPos(id) { const t = id && tok(id); return t ? { x: t.x, y: t.y, r: t.s * S.scene.grid.size / 2, t } : null; }
+function castSee(id) { const t = id && tok(id); return !t || HitFX.vis(t); }
+const castEase = k => 1 - Math.pow(1 - k, 3);
+
+/** Preparo no lançador: círculo de runas (magia) ou brilho na arma (ataque). */
+function drawCastWindup(x, f, k, z, now) {
+  const P = castPos(f.tid); if (!P || !castSee(f.tid)) return;
+  const E = CastFX.EL[f.el] || CastFX.EL.arcane, gs = S.scene.grid.size, q = CastFX.q(), phys = f.el === 'slash' || f.el === 'pierce' || f.el === 'blunt';
+  const a = k < 0.25 ? k / 0.25 : 1 - (k - 0.25) / 0.75, rr = P.r * (1.05 + 0.25 * castEase(k));
+  x.save(); x.globalCompositeOperation = 'lighter';
+  CastFX.blob(x, E.c, P.x, P.y, rr * 1.5, 0.5 * a);
+  if (!phys) {
+    x.globalAlpha = 0.85 * a; x.strokeStyle = E.c; x.lineWidth = gs * 0.035;
+    x.beginPath(); x.arc(P.x, P.y, rr, 0, TAU); x.stroke();
+    x.lineWidth = gs * 0.02; x.setLineDash([gs * 0.08, gs * 0.06]); x.lineDashOffset = -now * 0.02;
+    x.beginPath(); x.arc(P.x, P.y, rr * 0.82, 0, TAU); x.stroke(); x.setLineDash([]);
+    const n = Math.max(4, Math.round(8 * q)), rot = now * 0.0016 + f.seed % 7;
+    x.fillStyle = E.c2;
+    for (let i = 0; i < n; i++) { const an = rot + i * TAU / n, px = P.x + Math.cos(an) * rr, py = P.y + Math.sin(an) * rr, s = gs * 0.045; x.beginPath(); x.moveTo(px, py - s); x.lineTo(px + s * 0.6, py); x.lineTo(px, py + s); x.lineTo(px - s * 0.6, py); x.closePath(); x.fill(); }
+  } else {
+    /* brilho que corre pela borda do token */
+    const an = -Math.PI / 2 + castEase(k) * TAU * 0.9;
+    x.globalAlpha = 0.9 * a; x.strokeStyle = E.c2; x.lineWidth = gs * 0.05; x.lineCap = 'round';
+    x.beginPath(); x.arc(P.x, P.y, P.r * 1.08, an - 0.9, an); x.stroke();
+    CastFX.blob(x, E.c2, P.x + Math.cos(an) * P.r * 1.08, P.y + Math.sin(an) * P.r * 1.08, gs * 0.22, a);
+  }
+  x.restore();
+}
+
+/** Projétil (ou raio) do lançador até o alvo. Errou: passa do lado e some. */
+function drawCastShot(x, f, k, z, now) {
+  const E = CastFX.EL[f.el] || CastFX.EL.arcane, gs = S.scene.grid.size, q = CastFX.q();
+  const S0 = f.src ? castPos(f.src) : null, T0 = f.tid ? castPos(f.tid) : null;
+  if (f.tid && !castSee(f.tid)) return;
+  let sx = S0 ? S0.x : f.sx, sy = S0 ? S0.y : f.sy, tx = T0 ? T0.x : f.tx, ty = T0 ? T0.y : f.ty;
+  const dx = tx - sx, dy = ty - sy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  sx += ux * (S0 ? S0.r * 0.9 : 0); sy += uy * (S0 ? S0.r * 0.9 : 0);
+  if (!f.hit) { const side = CastFX.rn(f.seed, 3) < 0.5 ? -1 : 1, off = (T0 ? T0.r : gs * 0.5) * 1.5; tx += -uy * off * side + ux * gs * 0.8; ty += ux * off * side + uy * gs * 0.8; }
+  const el = now - f.t0;
+  x.save(); x.globalCompositeOperation = 'lighter'; x.lineCap = 'round'; x.lineJoin = 'round';
+  if (E.st === 'bolt' || E.st === 'beam') {
+    /* raio: aparece inteiro e tremula; luz: feixe que engrossa e some */
+    const a = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85;
+    if (E.st === 'beam') {
+      x.globalAlpha = 0.5 * a; x.strokeStyle = E.c; x.lineWidth = gs * (0.28 + 0.1 * Math.sin(el * 0.03));
+      x.beginPath(); x.moveTo(sx, sy); x.lineTo(tx, ty); x.stroke();
+      x.globalAlpha = 0.95 * a; x.strokeStyle = E.c2; x.lineWidth = gs * 0.08; x.stroke();
+      CastFX.blob(x, E.c, tx, ty, gs * 0.7, a);
+    } else {
+      const seg = Math.max(5, Math.round(L / (gs * 0.45))), flick = Math.floor(el / 55);
+      for (let pass = 0; pass < (q < 0.6 ? 1 : 2); pass++) {
+        x.beginPath(); x.moveTo(sx, sy);
+        for (let i = 1; i < seg; i++) { const t = i / seg, j = (CastFX.rn(f.seed + flick * 31 + pass * 97, i) - 0.5) * gs * 0.55 * Math.sin(Math.PI * t); x.lineTo(sx + dx * t - uy * j, sy + dy * t + ux * j); }
+        x.lineTo(tx, ty);
+        x.globalAlpha = (pass ? 0.45 : 0.6) * a; x.strokeStyle = E.c; x.lineWidth = gs * (pass ? 0.16 : 0.12); x.stroke();
+        x.globalAlpha = a; x.strokeStyle = E.c2; x.lineWidth = gs * 0.035; x.stroke();
+      }
+      CastFX.blob(x, E.c, sx, sy, gs * 0.4, a * 0.8); CastFX.blob(x, E.c, tx, ty, gs * 0.6, a);
+    }
+    x.restore(); return;
+  }
+  const fly = Math.max(1, f.dur - 40), e = Math.min(1, el / fly), ee = E.st === 'wave' ? e : e * e * (3 - 2 * e);
+  const A = E.st === 'arrow' || E.st === 'rock' ? Math.min(gs * 1.2, L * 0.12) : 0, arc = Math.sin(Math.PI * e) * A;
+  const cx = sx + (tx - sx) * ee, cy = sy + (ty - sy) * ee - arc;
+  const fade = f.hit ? 1 : (e > 0.7 ? 1 - (e - 0.7) / 0.3 : 1);
+  const de = E.st === 'wave' ? 1 : Math.max(0.05, 6 * e * (1 - e)), ang = Math.atan2((ty - sy) * de - A * Math.PI * Math.cos(Math.PI * e), (tx - sx) * de);
+  if (E.st === 'arrow') {
+    const len = gs * 0.75;
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = fade;
+    x.strokeStyle = 'rgba(20,14,8,.85)'; x.lineWidth = gs * 0.07; x.beginPath(); x.moveTo(cx - Math.cos(ang) * len, cy - Math.sin(ang) * len); x.lineTo(cx, cy); x.stroke();
+    x.strokeStyle = E.c; x.lineWidth = gs * 0.035; x.stroke();
+    x.fillStyle = E.c2; x.beginPath(); x.moveTo(cx + Math.cos(ang) * gs * 0.12, cy + Math.sin(ang) * gs * 0.12); x.lineTo(cx + Math.cos(ang + 2.5) * gs * 0.1, cy + Math.sin(ang + 2.5) * gs * 0.1); x.lineTo(cx + Math.cos(ang - 2.5) * gs * 0.1, cy + Math.sin(ang - 2.5) * gs * 0.1); x.closePath(); x.fill();
+    x.globalCompositeOperation = 'lighter'; x.globalAlpha = 0.35 * fade; x.strokeStyle = E.c2; x.lineWidth = gs * 0.025;
+    x.beginPath(); x.moveTo(cx - Math.cos(ang) * len * 2.2, cy - Math.sin(ang) * len * 2.2); x.lineTo(cx - Math.cos(ang) * len, cy - Math.sin(ang) * len); x.stroke();
+  } else if (E.st === 'blade' || E.st === 'rock') {
+    const spin = el * (E.st === 'blade' ? 0.03 : 0.012), s = gs * (E.st === 'blade' ? 0.32 : 0.22);
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = fade; x.save(); x.translate(cx, cy); x.rotate(spin);
+    if (E.st === 'blade') { x.fillStyle = E.c; x.beginPath(); x.moveTo(-s, 0); x.quadraticCurveTo(0, -s * 0.5, s, 0); x.quadraticCurveTo(0, -s * 0.15, -s, 0); x.fill(); x.rotate(Math.PI); x.beginPath(); x.moveTo(-s, 0); x.quadraticCurveTo(0, -s * 0.5, s, 0); x.quadraticCurveTo(0, -s * 0.15, -s, 0); x.fill(); }
+    else { x.fillStyle = '#6d6252'; x.beginPath(); for (let i = 0; i < 7; i++) { const an = i * TAU / 7, rr = s * (0.75 + 0.3 * CastFX.rn(f.seed, i)); x.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } x.closePath(); x.fill(); x.strokeStyle = E.c; x.lineWidth = gs * 0.02; x.stroke(); }
+    x.restore();
+    x.globalCompositeOperation = 'lighter'; x.globalAlpha = 0.3 * fade; x.strokeStyle = E.c2; x.lineWidth = s * 0.5;
+    x.beginPath(); x.moveTo(cx - ux * s * 2.2, cy - uy * s * 2.2); x.lineTo(cx, cy); x.stroke();
+  } else if (E.st === 'wave') {
+    /* onda: três arcos que avançam juntos */
+    for (let j = 0; j < 3; j++) {
+      const ej = Math.max(0, Math.min(1, e - j * 0.12)), px = sx + (tx - sx) * ej, py = sy + (ty - sy) * ej, w = gs * (0.35 + j * 0.12), an = Math.atan2(dy, dx);
+      x.globalAlpha = (0.9 - j * 0.25) * fade; x.strokeStyle = j ? E.c : E.c2; x.lineWidth = gs * (0.07 - j * 0.015);
+      x.beginPath(); x.arc(px - ux * w, py - uy * w, w, an - 0.9, an + 0.9); x.stroke();
+    }
+  } else {
+    /* esfera com rastro */
+    const n = Math.max(3, Math.round(9 * q)), size = gs * (f.crit ? 0.32 : 0.26) * (E.st === 'shard' ? 0.85 : 1);
+    for (let i = n; i >= 1; i--) {
+      const lag = i * 0.045; if (e - lag <= 0) continue;
+      const el2 = e - lag, px = sx + (tx - sx) * el2 + (CastFX.rn(f.seed, i) - 0.5) * gs * 0.18, py = sy + (ty - sy) * el2 + (CastFX.rn(f.seed, i + 40) - 0.5) * gs * 0.18 + (E.tr === 'drip' || E.tr === 'ember' ? i * gs * 0.015 : E.tr === 'wisp' ? -i * gs * 0.012 : 0);
+      CastFX.blob(x, i % 2 ? E.c : E.c2, px, py, size * (1 - i / (n + 1)) * 1.2, 0.55 * (1 - i / (n + 1)) * fade);
+    }
+    if (E.st === 'shard') {
+      const s = gs * 0.34; x.save(); x.translate(cx, cy); x.rotate(Math.atan2(dy, dx)); x.globalAlpha = 0.95 * fade; x.fillStyle = E.c2;
+      x.beginPath(); x.moveTo(s, 0); x.lineTo(0, -s * 0.22); x.lineTo(-s * 0.7, 0); x.lineTo(0, s * 0.22); x.closePath(); x.fill(); x.restore();
+      CastFX.blob(x, E.c, cx, cy, size * 1.6, 0.7 * fade);
+    } else {
+      CastFX.blob(x, E.c, cx, cy, size * 2.1, 0.85 * fade); CastFX.blob(x, E.c2, cx, cy, size * 0.9, fade);
+      if (f.el === 'arcane' || f.el === 'spirit') { x.fillStyle = E.c2; for (let i = 0; i < 3; i++) { const an = el * 0.012 + i * TAU / 3; x.globalAlpha = 0.9 * fade; x.beginPath(); x.arc(cx + Math.cos(an) * size * 1.3, cy + Math.sin(an) * size * 1.3, gs * 0.03, 0, TAU); x.fill(); } }
+    }
+  }
+  x.restore();
+}
+
+/** Golpe de perto: arco de corte, estocada ou pancada passando pelo alvo. */
+function drawCastSwing(x, f, k, z, now) {
+  const A = castPos(f.src), T = castPos(f.tid); if (!T || !castSee(f.tid)) return;
+  const E = CastFX.EL[f.el] || CastFX.EL.slash, gs = S.scene.grid.size;
+  const an = A ? Math.atan2(T.y - A.y, T.x - A.x) : -Math.PI / 4, e = castEase(Math.min(1, k / 0.55)), a = k < 0.55 ? 1 : 1 - (k - 0.55) / 0.45;
+  x.save(); x.lineCap = 'round';
+  if (f.el === 'pierce') {
+    const L0 = T.r * 1.6, p0 = -L0 + e * L0 * 1.6;
+    x.globalCompositeOperation = 'lighter'; x.globalAlpha = 0.8 * a; x.strokeStyle = E.c2; x.lineWidth = gs * 0.06;
+    x.beginPath(); x.moveTo(T.x + Math.cos(an) * (p0 - gs * 0.7), T.y + Math.sin(an) * (p0 - gs * 0.7)); x.lineTo(T.x + Math.cos(an) * p0, T.y + Math.sin(an) * p0); x.stroke();
+  } else if (f.el === 'blunt') {
+    x.globalCompositeOperation = 'lighter'; x.globalAlpha = 0.7 * a; x.strokeStyle = E.c2; x.lineWidth = gs * 0.08;
+    x.beginPath(); x.arc(T.x, T.y, T.r * (0.4 + e * 0.8), an - 0.6, an + 0.6); x.stroke();
+  } else {
+    /* crescente: começa de um lado do alvo e passa para o outro */
+    const dir = CastFX.rn(f.seed, 5) < 0.5 ? 1 : -1, sweep = 2.2, a0 = an - Math.PI / 2 - dir * sweep / 2, a1 = a0 + dir * sweep * e, rr = T.r * 1.25;
+    x.globalCompositeOperation = 'lighter';
+    for (let j = 0; j < 3; j++) {
+      x.globalAlpha = (0.85 - j * 0.25) * a; x.strokeStyle = j ? E.c : E.c2; x.lineWidth = gs * (0.1 - j * 0.025);
+      x.beginPath(); x.arc(T.x - Math.cos(an) * T.r * 0.35, T.y - Math.sin(an) * T.r * 0.35, rr * (1 - j * 0.08), Math.min(a0, a1) + (dir > 0 ? 0 : 0), Math.max(a0, a1)); x.stroke();
+    }
+    if (f.el !== 'slash') CastFX.blob(x, E.c, T.x, T.y, T.r * 1.4, 0.45 * a);
+  }
+  x.restore();
+}
+
+/** Impacto no alvo, com o jeito do elemento. Errou: um sopro pequeno de lado. */
+function drawCastImpact(x, f, k, z, now) {
+  const T = castPos(f.tid); if (!T || !castSee(f.tid)) return;
+  const E = CastFX.EL[f.el] || CastFX.EL.arcane, gs = S.scene.grid.size, q = CastFX.q(), el = now - f.t0;
+  const big = (f.crit ? 1.5 : 1) * (f.small ? 0.7 : 1), R0 = Math.max(T.r, gs * 0.45) * big;
+  const e = castEase(Math.min(1, k * 1.4)), a = k < 0.12 ? k / 0.12 : 1 - Math.pow((k - 0.12) / 0.88, 1.4);
+  let cx = T.x, cy = T.y;
+  if (!f.hit) {
+    const S0 = castPos(f.src), an = S0 ? Math.atan2(T.y - S0.y, T.x - S0.x) : 0, side = CastFX.rn(f.seed, 3) < 0.5 ? -1 : 1;
+    cx += -Math.sin(an) * T.r * 1.5 * side + Math.cos(an) * gs * 0.8; cy += Math.cos(an) * T.r * 1.5 * side + Math.sin(an) * gs * 0.8;
+    x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = 0.5 * a; x.strokeStyle = E.c; x.lineWidth = gs * 0.03;
+    x.beginPath(); x.arc(cx, cy, gs * (0.15 + e * 0.35), 0, TAU); x.stroke(); CastFX.blob(x, E.c, cx, cy, gs * 0.35, 0.35 * a); x.restore(); return;
+  }
+  const n = Math.max(5, Math.round((f.crit ? 22 : 15) * q));
+  x.save(); x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
+  /* clarão */
+  if (el < 260) CastFX.blob(x, E.c2, cx, cy, R0 * (1.2 + el / 260 * 0.8) * (f.crit ? 1.4 : 1), (1 - el / 260) * 0.9);
+  CastFX.blob(x, E.c, cx, cy, R0 * (1.1 + e * 0.9), 0.55 * a);
+  const im = E.im;
+  if (im === 'heal' || im === 'aura') {
+    /* pontinhos que sobem e um anel que respira */
+    const up = gs * 1.3;
+    for (let i = 0; i < n; i++) {
+      const r1 = CastFX.rn(f.seed, i), r2 = CastFX.rn(f.seed, i + 50), dl = r2 * 0.45; const kk = (k - dl) / (1 - dl); if (kk <= 0 || kk >= 1) continue;
+      const px = cx + (r1 - 0.5) * T.r * 2.1, py = cy + T.r * 0.6 - kk * up, s = gs * (0.06 + 0.06 * r2) * (1 - kk * 0.5);
+      if (im === 'heal' && i % 3 === 0) { x.globalAlpha = (1 - kk) * 0.95; x.fillStyle = E.c2; x.fillRect(px - s, py - s * 0.3, s * 2, s * 0.6); x.fillRect(px - s * 0.3, py - s, s * 0.6, s * 2); }
+      else CastFX.blob(x, i % 2 ? E.c : E.c2, px, py, s * 2.6, (1 - kk) * 0.9);
+    }
+    x.globalAlpha = 0.75 * a; x.strokeStyle = E.c; x.lineWidth = gs * 0.04;
+    x.beginPath(); x.ellipse(cx, cy + T.r * 0.55 - e * T.r * 0.9, T.r * (1.1 + 0.08 * Math.sin(el * 0.012)), T.r * 0.38, 0, 0, TAU); x.stroke();
+    if (im === 'aura') { x.globalAlpha = 0.5 * a; x.lineWidth = gs * 0.025; x.setLineDash([gs * 0.07, gs * 0.05]); x.lineDashOffset = -el * 0.02; x.beginPath(); x.arc(cx, cy, T.r * 1.3, 0, TAU); x.stroke(); x.setLineDash([]); }
+    x.restore(); return;
+  }
+  /* anel de choque */
+  const rings = im === 'rings' ? 3 : f.crit ? 2 : 1;
+  for (let j = 0; j < rings; j++) {
+    const kj = Math.max(0, Math.min(1, (k - j * 0.12) * 1.5)); if (kj <= 0 || kj >= 1) continue;
+    x.globalAlpha = (1 - kj) * 0.85; x.strokeStyle = j % 2 ? E.c2 : E.c; x.lineWidth = gs * (0.06 - j * 0.012) * (1 - kj * 0.6);
+    x.beginPath(); x.arc(cx, cy, R0 * (0.5 + castEase(kj) * (im === 'rings' ? 1.9 : 1.4)), 0, TAU); x.stroke();
+  }
+  if (im === 'slash') {
+    for (let j = 0; j < (f.crit ? 2 : 1); j++) {
+      const an = -0.7 + j * 1.2 + (CastFX.rn(f.seed, 9 + j) - 0.5) * 0.5, L = R0 * 1.25 * castEase(Math.min(1, k * 3));
+      x.globalAlpha = a; x.strokeStyle = E.c2; x.lineWidth = gs * 0.055;
+      x.beginPath(); x.moveTo(cx - Math.cos(an) * L, cy - Math.sin(an) * L); x.lineTo(cx + Math.cos(an) * L, cy + Math.sin(an) * L); x.stroke();
+      x.globalAlpha = 0.45 * a; x.strokeStyle = '#ff5a4a'; x.lineWidth = gs * 0.12; x.stroke();
+    }
+  } else if (im === 'thrust') {
+    const S0 = castPos(f.src), an = S0 ? Math.atan2(T.y - S0.y, T.x - S0.x) : 0;
+    for (let i = 0; i < Math.max(3, Math.round(6 * q)); i++) {
+      const sp = (CastFX.rn(f.seed, i) - 0.5) * 1.1, d0 = R0 * 0.2, d1 = R0 * (0.6 + e * 0.9) * (0.7 + 0.5 * CastFX.rn(f.seed, i + 9));
+      x.globalAlpha = a * 0.9; x.strokeStyle = E.c2; x.lineWidth = gs * 0.03;
+      x.beginPath(); x.moveTo(cx + Math.cos(an + sp) * d0, cy + Math.sin(an + sp) * d0); x.lineTo(cx + Math.cos(an + sp) * d1, cy + Math.sin(an + sp) * d1); x.stroke();
+    }
+  } else if (im === 'rays') {
+    const m = Math.max(6, Math.round(12 * q)), rot = f.seed % 10;
+    for (let i = 0; i < m; i++) { const an = rot + i * TAU / m, d1 = R0 * (0.8 + e * 1.3) * (i % 2 ? 0.7 : 1); x.globalAlpha = a * 0.8; x.strokeStyle = i % 2 ? E.c : E.c2; x.lineWidth = gs * 0.04; x.beginPath(); x.moveTo(cx + Math.cos(an) * R0 * 0.35, cy + Math.sin(an) * R0 * 0.35); x.lineTo(cx + Math.cos(an) * d1, cy + Math.sin(an) * d1); x.stroke(); }
+  } else if (im === 'runes') {
+    const m = Math.max(4, Math.round(6 * q)), rr = R0 * (0.7 + e * 0.6), rot = el * 0.0025;
+    x.globalAlpha = a * 0.9; x.strokeStyle = E.c2; x.lineWidth = gs * 0.025;
+    for (let i = 0; i < m; i++) { const an = rot + i * TAU / m, px = cx + Math.cos(an) * rr, py = cy + Math.sin(an) * rr, s = gs * 0.09; x.beginPath(); x.moveTo(px - s, py + s); x.lineTo(px, py - s); x.lineTo(px + s, py + s); x.moveTo(px - s * 0.6, py + s * 0.2); x.lineTo(px + s * 0.6, py + s * 0.2); x.stroke(); }
+  }
+  /* partículas: brasas, cacos, faíscas, gotas, fumaça, fiapos de sombra, poeira */
+  if (im !== 'rings' && im !== 'runes') {
+    for (let i = 0; i < n; i++) {
+      const r1 = CastFX.rn(f.seed, i), r2 = CastFX.rn(f.seed, i + 77), an = r1 * TAU, sp = 0.45 + r2 * 0.75;
+      let d = R0 * (0.25 + castEase(Math.min(1, k * 1.3)) * 1.5 * sp), px = cx + Math.cos(an) * d, py = cy + Math.sin(an) * d;
+      if (im === 'burst' || im === 'splash' || im === 'smash') py += k * k * gs * 0.6 * (im === 'burst' ? -0.6 : 1);
+      if (im === 'wisps' || im === 'cloud') { py -= k * gs * 0.7 * sp; px += Math.sin(el * 0.006 + i) * gs * 0.12; }
+      const pa = (1 - k) * (0.6 + 0.4 * r2);
+      if (im === 'shards' || im === 'spark') {
+        const L = gs * (im === 'spark' ? 0.16 : 0.13) * (1 - k * 0.6); x.globalAlpha = pa; x.strokeStyle = i % 2 ? E.c : E.c2; x.lineWidth = gs * (im === 'spark' ? 0.025 : 0.04);
+        x.beginPath(); x.moveTo(px - Math.cos(an) * L, py - Math.sin(an) * L); x.lineTo(px, py); x.stroke();
+      } else if (im === 'smash') {
+        x.globalCompositeOperation = 'source-over'; x.globalAlpha = pa; x.fillStyle = i % 2 ? '#7a6d5b' : E.c; const s = gs * (0.04 + 0.04 * r2); x.fillRect(px - s, py - s, s * 2, s * 2); x.globalCompositeOperation = 'lighter';
+      } else CastFX.blob(x, i % 3 === 0 ? E.c2 : E.c, px, py, gs * (im === 'cloud' || im === 'wisps' ? 0.28 : 0.13) * (0.6 + r2 * 0.8) * (im === 'cloud' ? 0.6 + k : 1), pa);
+    }
+  }
+  /* sombra/veneno: véu escuro por cima (sem 'lighter') */
+  if (im === 'wisps') { x.globalCompositeOperation = 'source-over'; CastFX.blob(x, '#1a0f2e', cx, cy, R0 * 1.4, 0.35 * a); }
+  x.restore();
+}
+
+/** Área: explosão no círculo, jato no cone, feixe na linha, preenchendo a forma. */
+function drawCastArea(x, f, k, z, now) {
+  const E = CastFX.EL[f.el] || CastFX.EL.arcane, gs = S.scene.grid.size, q = CastFX.q(), el = now - f.t0;
+  const a = k < 0.1 ? k / 0.1 : 1 - Math.pow((k - 0.1) / 0.9, 1.3), e = castEase(Math.min(1, k * 1.6));
+  x.save();
+  const shape = () => { const t = { t: f.t, x: f.x, y: f.y, r: f.r * (f.t === 'circle' ? 0.25 + 0.75 * e : 1), a: f.a, ang: f.ang, w: f.w, x2: f.x2, y2: f.y2 }; tplPath(x, t); };
+  /* recorta pela forma da área: o efeito não vaza */
+  shape(); x.clip();
+  x.globalCompositeOperation = 'lighter';
+  const n = Math.max(6, Math.round(26 * q));
+  if (f.t === 'circle') {
+    CastFX.blob(x, E.c2, f.x, f.y, f.r * (0.4 + e * 0.9), (el < 300 ? 1 - el / 300 : 0) * 0.9);
+    CastFX.blob(x, E.c, f.x, f.y, f.r * (0.6 + e * 0.8), 0.7 * a);
+    for (let i = 0; i < n; i++) { const r1 = CastFX.rn(f.seed, i), r2 = CastFX.rn(f.seed, i + 33), an = r1 * TAU, d = f.r * (0.15 + 0.9 * r2) * e; CastFX.blob(x, i % 3 ? E.c : E.c2, f.x + Math.cos(an) * d, f.y + Math.sin(an) * d - (E.im === 'burst' ? k * gs * 0.5 : 0), gs * (0.3 + 0.4 * r2), a * 0.7); }
+  } else if (f.t === 'cone' || f.t === 'line') {
+    const ux = Math.cos(f.a), uy = Math.sin(f.a), spread = f.t === 'cone' ? (f.ang || 53.13) * Math.PI / 360 : 0;
+    for (let i = 0; i < n; i++) {
+      const r1 = CastFX.rn(f.seed, i), r2 = CastFX.rn(f.seed, i + 33), dl = r1 * 0.35, kk = (k - dl) / 0.65; if (kk <= 0 || kk >= 1) continue;
+      const d = f.r * Math.min(1, kk * 1.3), side = (r2 - 0.5) * 2, an = f.a + side * spread;
+      const px = f.t === 'cone' ? f.x + Math.cos(an) * d : f.x + ux * d - uy * side * (f.w || gs) / 2, py = f.t === 'cone' ? f.y + Math.sin(an) * d : f.y + uy * d + ux * side * (f.w || gs) / 2;
+      CastFX.blob(x, i % 3 ? E.c : E.c2, px, py, gs * (0.3 + 0.5 * r2) * (0.5 + kk), (1 - kk) * 0.85);
+    }
+  } else {
+    const W = Math.abs(f.x2 - f.x), H = Math.abs(f.y2 - f.y), x0 = Math.min(f.x, f.x2), y0 = Math.min(f.y, f.y2);
+    for (let i = 0; i < n; i++) { const r1 = CastFX.rn(f.seed, i), r2 = CastFX.rn(f.seed, i + 33); CastFX.blob(x, i % 3 ? E.c : E.c2, x0 + r1 * W, y0 + r2 * H - k * gs * 0.3, gs * (0.35 + 0.4 * r2), a * 0.6); }
+  }
+  x.restore();
+  /* borda que acende */
+  x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = 0.8 * a; x.strokeStyle = E.c2; x.lineWidth = gs * 0.05; shape(); x.stroke(); x.restore();
+}
+window.CastFX = CastFX;
+CastFX.init();
+
+/* ===== reações automáticas (aplicar-reacoes) ===== */
+/* ============================================================
+   Reações automáticas (estilo Baldur's Gate 3)
+   O mestre (a tela que aplica o dano) percebe o gatilho de uma
+   reação que a ficha já tem — ser atingido, um ataque errar, sofrer
+   dano, alguém sair do alcance, um aliado ser atingido, falhar numa
+   salvaguarda — e avisa quem controla o personagem com um cartão.
+   "Usar" roda a mesma coisa que a ficha rodaria (magia, poder,
+   técnica, ataque), já com o alvo certo; "Deixar passar" fecha.
+   Só entra o que as regras do sistema já trazem no grid: nenhuma
+   regra nova. Desliga em Opções da mesa (S.camp.settings.rxAuto).
+   ============================================================ */
+const RX = {
+  WAIT: 45000,
+  pos: new Map(), _mvT: 0, _shown: '', _seen: new Set(), _busy: new Set(),
+  on() { return !!(S.camp && S.camp.settings.rxAuto !== false && S.scene && S.scene.combat && S.scene.combat.on); },
+  /** Quem percebe e anuncia: a mesma tela que aplica o dano (só um mestre). */
+  judge() { return (!Net.live || Net.gm) && AutoDmg.leader(); },
+  side(t) { return !t ? 'n' : t.fac === 'hostile' ? 'h' : (t.fac === 'pc' || t.fac === 'ally') ? 'p' : 'n'; },
+  foes(a, b) { const x = this.side(a), y = this.side(b); return x !== 'n' && y !== 'n' && x !== y; },
+  friends(a, b) { const x = this.side(a); return x !== 'n' && x === this.side(b); },
+  /** Pode reagir agora: no combate, de pé, com a reação ainda guardada nesta rodada. */
+  ready(tk) {
+    if (!tk || tk.dead || tk.hidden && Net.player) return false;
+    const e = Combat.entryOf(tk.id); if (!e) return false;
+    if (e.eco && e.eco.react === 0) return false;
+    if (typeof Eco !== 'undefined' && Eco.incap(tk)) return false;
+    if (Conds.has(tk, 'sonolento')) return false;
+    return true;
+  },
+  /** Distância em unidades da cena. */
+  dist(a, b) { return Grid.gap(a, b); },
+  /** Raio do gatilho escrito no texto ("a 1,5 m", "a 18 m", "within 5 feet"). */
+  radius(txt) {
+    const t = String(txt || ''), m = t.match(/\ba\s+(?:até\s+)?(\d+(?:[.,]\d+)?)\s*m\b/i) || t.match(/within (\d+) (?:feet|ft)/i);
+    if (!m) return null; const p = Aim.parse(m[0].replace(/^a\s+(até\s+)?/i, '').replace(/^within /i, ''));
+    return p && p.r ? p.r : null;
+  },
+  /* ---------- o gatilho no texto da regra ---------- */
+  trig(txt) {
+    const a = normTxt(txt);
+    if (/(alguem|aliado|outra criatura|uma criatura)[^.;:]{0,30} (a|a ate) \d[^.;:]{0,25}(e|for) atingid/.test(a)) return 'allyHit';
+    if (/(ataque corpo a corpo|um ataque) erra|misses (it|you)/.test(a)) return 'miss';
+    if (/(voce ou alguem|alguem|aliado)[^.;:]{0,30}falha(r)? (numa|em uma|na) salvaguarda|ao falhar (numa|em uma) salvaguarda|fails? a saving throw/.test(a)) return 'saveFail';
+    if (/(ao|quando|logo apos) (ser|for|e|voce e|voce for) atingid|reacao ao ser atingid|acerta(m)? voce|would hit (it|you)|when (you are|it is) hit|apos ser atingid/.test(a)) return 'hit';
+    if (/(ao|quando|logo apos) (sofrer|sofre|voce sofre) dano|reacao ao sofrer|zera um dano sofrido|reacao absorve|absorve .{0,30}dano|when (you take|it takes) damage/.test(a)) return 'dmg';
+    if (/ataque de oportunidade|opportunity attack|sai (de um espaco adjacente|do seu alcance)|leaves? (its|your) reach/.test(a) && !/sem (provocar )?ataques? de oportunidade/.test(a)) return 'leave';
+    return null;
+  },
+  /** Efeito que o grid ainda precisa completar depois da ação nativa: só CA contra o golpe que disparou. */
+  acOf(txt, fx) {
+    for (const e of fx || []) if (e && e.k === 'mod' && e.t === 'ac' && num(e.v) > 0) return num(e.v);
+    const a = normTxt(txt); let m = a.match(/adds? (\d+) to (its|your) ac/) || a.match(/\+(\d+) na ca\b/) || a.match(/\+(\d+) de ca\b/);
+    return m ? +m[1] : 0;
+  },
+  meleeOnly(txt) { return /corpo a corpo|melee/i.test(normTxt(txt)); },
+  /* ---------- o que cada personagem tem de reação (lido da ficha) ---------- */
+  list(tk) {
+    const ch = Actor.ch(tk), out = [], id = S.sys.id;
+    const add = o => {
+      if (!o.trig) return; o.key = o.key || o.n;
+      const a = normTxt(o.d);
+      o.foe = /agressor|atacante|o atacou|quem (te )?(atacou|acertou|causou)|contra ela|contra ele|attacker|the creature/.test(a);
+      const vs = a.match(/salvaguarda contra ([a-z ,ou]+?)(?:[:.;,]|$)/); if (o.trig === 'saveFail' && vs) o.vs = vs[1].split(/,| ou | e /).map(x => x.trim()).filter(x => x.length > 3);
+      if (!out.some(x => x.key === o.key)) out.push(o);
+    };
+    try {
+      if (id === 'dnd24' && ch && typeof D24P !== 'undefined') this.fromD24(tk, ch, add);
+      else if (id === 'dnd5e' || id === 'generic' || id === 'pf2e' || id === 'meu-sistema' || id === 'd100' || id === 'pbta') this.fromNotes(tk, ch, add, id === 'dnd5e');
+      if (id === 'ateneus' && typeof AtUI !== 'undefined') this.fromAt(tk, ch, add);
+      if (id === 'op-rpg' && ch) this.fromOP(tk, ch, add);
+      if (id === 'ordem' && ch && typeof ORS !== 'undefined') this.fromOrd(tk, ch, add);
+    } catch (e) { console.warn('reações da ficha', e); }
+    return out;
+  },
+  fromD24(tk, ch, add) {
+    const C = D24P.C(ch, tk);
+    /* Ataque de Oportunidade: regra básica do jogo, com arma corpo a corpo ou desarmado */
+    const W = D24P.weapons(ch, tk).find(w => !(w.I.props || []).includes('ranged')) || null;
+    if (W) add({ key: 'aoo', n: 'Ataque de Oportunidade', d: `Golpe com ${W.I.n} em quem sai do seu alcance.`, trig: 'leave', reach: (W.I.props || []).includes('reach') ? 2 : 1, run: (o) => this.with(o.other, () => D24P.attack(tk, ch, W.id, {})).then(r => r !== undefined && r !== null && r !== false) });
+    for (const a of C.acts || []) {
+      if (a.a !== 'r' || a.rider || !D24.when(a.when, C.X)) continue;
+      const txt = [a.d, a._src && a._src.d, a.n].filter(Boolean).join(' · '), trig = this.trig(txt); if (!trig) continue;
+      const r = a.cost && a.cost.r && C.res2[a.cost.r]; if (r && !(r.v > 0)) continue;
+      const ac = this.acOf(txt, a.fx);
+      add({ key: 'act:' + a.n, n: a.n, d: (a._src && a._src.d) || a.d || '', trig, rad: this.radius(txt), melee: this.meleeOnly(txt), ac, run: (o) => this.with(o.other, () => D24P.act(tk, ch, a)).then(v => v === true) });
+    }
+    for (const e of D24S.known(ch, C) || []) {
+      const S0 = e.S; if (!S0 || S0.t !== 'r') continue;
+      const trig = this.trig(S0.s); if (!trig) continue;
+      if (S0.l > 0 && !this.canCast(ch, C, e, S0)) continue;
+      add({ key: 'sp:' + S0.id, n: S0.n, d: S0.s, trig, rad: this.radius(S0.s), ac: S0.self ? this.acOf(S0.s, S0.fx) : 0, spell: true, run: (o) => this.with(S0.self ? null : o.other, () => D24S.cast(tk, ch, S0.id)).then(v => v === true) });
+    }
+  },
+  canCast(ch, C, e, S0) {
+    if (ch.kind !== 'pc' && e.e && (e.e.use === 'will' || e.e.use === 'day')) return true;
+    if (e.free && !D24.n(D24.O(ch).used['free:' + S0.id])) return true;
+    for (let l = S0.l; l <= 9; l++) if (D24.slotLeft(ch, l) > 0) return true;
+    return !!(C.pact && C.pact.l >= S0.l && D24.pactLeft(ch) > 0);
+  },
+  /** Ficha genérica e SRD: ataque corpo a corpo (Ataque de Oportunidade no D&D) e a seção "Reações" das notas. */
+  fromNotes(tk, ch, add, aoo) {
+    const melee = ch && (ch.atk || []).find(a => a.kind !== 'ranged' && a.kind !== 'save');
+    if (aoo && melee) add({ key: 'aoo', n: 'Ataque de Oportunidade', d: `Golpe com ${melee.name} em quem sai do seu alcance.`, trig: 'leave', reach: /\breach 10|alcance 3/i.test(String(melee.info || melee.props || melee.name || '')) ? 2 : 1, run: (o) => this.with(o.other, () => Rules.rollAttack(tk, melee)).then(v => !!v) });
+    const notes = String((ch && ch.notes) || ''), i = notes.search(/^Reações\s*$/m); if (i < 0) return;
+    for (const line of notes.slice(i).split('\n').slice(1)) {
+      if (!line.trim()) break; const m = line.match(/^•\s*([^.]+)\.\s*(.+)$/); if (!m) continue;
+      const trig = this.trig(m[2]); if (!trig) continue;
+      const ac = this.acOf(m[2]);
+      add({ key: 'nt:' + m[1], n: m[1], d: m[2], trig, rad: this.radius(m[2]), melee: this.meleeOnly(m[2]), ac, run: () => this.spendReact(tk, m[1]) });
+    }
+  },
+  /** Ateneus: Bloquear e Contra-atacar (regras do módulo) e poderes de reação com gatilho escrito. */
+  fromAt(tk, ch, add) {
+    if (AtUI.bloq(tk) > 0) add({ key: 'atblk', n: `Bloquear −${AtUI.bloq(tk)}`, d: 'Reduz o dano do golpe em Resistência + Bloquear do escudo.', trig: 'hit', needDmg: true, run: (o) => { AtUI.run({ k: 'atblk', mid: o.mid, ri: o.ri }); return Promise.resolve(true); } });
+    if (ch && (ch.atk || []).some(a => a.kind !== 'ranged' && a.kind !== 'save')) add({ key: 'atctr', n: 'Contra-atacar', d: 'Um ataque contra quem errou, com 1 desvantagem, fora dos ataques múltiplos.', trig: 'miss', melee: true, noPower: true, run: (o) => { const m = Log.find(o.mid); if (!m) return Promise.resolve(false); /* na tela do mestre o módulo já gasta a reação antes do golpe; a trava de ações não pode recusar o próprio golpe */ const E = typeof Eco !== 'undefined' && !Net.player ? Eco : null, was = E && E.cur; if (E && !was) E.cur = { g: { ok: true }, o: { label: 'Contra-atacar' } }; try { AtUI.counter(m, o.ri); } finally { if (E && !was) E.cur = null; } return Promise.resolve(!!(m.rows[o.ri] && m.rows[o.ri].ctr)); } });
+    (ch && ch.pw || []).forEach((p, pi) => {
+      if (p.acts !== 'reação') return;
+      const txt = Object.values(p).filter(v => typeof v === 'string').join(' · '), trig = this.trig(txt); if (!trig) return;
+      add({ key: 'pw:' + pi, n: p.n, d: p.e || p.txt || p.efeito || '', trig, rad: this.radius(txt), run: (o) => this.with(o.other, () => AT.usePower(tk, ch, pi)).then(v => v !== false && v !== null) });
+    });
+  },
+  /** One Piece RPG: técnicas de Reação e habilidades de reação com gatilho escrito. */
+  fromOP(tk, ch, add) {
+    for (const L of ['tec', 'aktec']) for (const t of (ch.op && ch.op[L]) || []) {
+      if (!/rea[cç][aã]o/i.test(t.acao || '')) continue;
+      const txt = [t.efeito, t.nome].join(' · '), trig = this.trig(txt); if (!trig) continue;
+      add({ key: 'tec:' + t.nome, n: t.nome, d: t.efeito || '', trig, rad: this.radius(txt), run: (o) => this.with(o.other, () => OPAct.useTec(tk, ch, t)).then(v => v !== false && v !== null) });
+    }
+    if (typeof OPT !== 'undefined') {
+      const C = OP.calc(ch, tk);
+      for (const u of OPT.uses(ch, C)) {
+        if (u.act !== 'react' || !(u.left > 0)) continue;
+        const f = (C.T && C.T.feats || []).find(x => x.n === u.from), txt = [f && (f.d || f.txt), u.lab, u.note].filter(Boolean).join(' · '), trig = this.trig(txt); if (!trig) continue;
+        add({ key: 'opu:' + u.id, n: u.lab, d: (f && (f.d || f.txt)) || u.note || '', trig, rad: this.radius(txt), melee: this.meleeOnly(txt), run: (o) => this.with(o.other, () => OPT.use(tk, ch, u.id)).then(v => v !== false && v !== null) });
+      }
+    }
+  },
+  /** Ordem Paranormal: poderes de reação (Ataque de Oportunidade, Revidar…) com gatilho escrito. */
+  fromOrd(tk, ch, add) {
+    const C = ORD.calc(ch, tk);
+    for (const u of (C.T && C.T.uses) || []) {
+      if (u.act !== 'reacao') continue;
+      const f = (C.T.feats || []).find(x => x.n === u.from || x.key === u.key), txt = [f && f.d, f && f[2], u.n].filter(Boolean).join(' · '), trig = this.trig(txt); if (!trig) continue;
+      const strike = trig === 'leave' || /\bataca\b|um ataque/i.test(normTxt(f && f.d || ''));
+      add({ key: 'ord:' + u.n, n: u.n, d: (f && f.d) || '', trig, rad: this.radius(txt), run: (o) => this.ordUse(tk, ch, u, strike ? o.other : null) });
+    }
+  },
+  async ordUse(tk, ch, u, other) {
+    if (!other) return this.with(null, () => ORS.use(tk, ch, u)).then(v => v !== false && v !== null);
+    const i = ORDX.weapons(ch).findIndex(w => w.t === 'cc');
+    if (!await ORDX.spend(tk, ch, u.pe, u.n, { min: u.pe })) return false;
+    if (i < 0) { Log.sys(`${tk.name}: ${u.n}.`); return this.spendReact(tk, u.n); }
+    const r = await this.with(other, () => ORDX.attack(tk, ch, i));
+    return r !== null && r !== false;
+  },
+  /** Gasta só a reação (para o que é só texto, como Aparar do SRD). */
+  spendReact(tk, label) {
+    const go = () => { Log.sys(`${tk.name} reage: ${label}.`); return true; };
+    if (typeof Eco !== 'undefined' && Eco.on()) return Promise.resolve(Eco.run(tk, Eco.parse('Reação'), { label }, go) === true);
+    const e = Combat.entryOf(tk.id); if (e) { (e.eco ||= {}).react = 0; Bus.emit('combat'); }
+    return Promise.resolve(go());
+  },
+  /** Roda com o alvo certo marcado (o atacante, quem saiu do alcance) e devolve os alvos de antes. */
+  with(other, fn) {
+    const prev = new Set(S.targets), o = other && tok(other);
+    if (o) { S.targets.clear(); S.targets.add(o.id); }
+    let r; try { r = fn(); } catch (e) { console.warn('reação', e); r = false; }
+    const back = () => { if (o) { S.targets.clear(); prev.forEach(x => S.targets.add(x)); Bus.emit('sel'); } };
+    return Promise.resolve(r).then(v => { back(); return v; }, e => { back(); console.warn('reação', e); return false; });
+  },
+  /* ---------- perceber os gatilhos (só a tela que julga) ---------- */
+  hash(t) { let a = 5381, b = 52711; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a, 33) ^ c; b = Math.imul(b, 31) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); },
+  offer(reactor, opts, trig) {
+    if (!opts.length) return;
+    const cur = Combat.current(), id = 'rx' + this.hash(reactor.id + '|' + (trig.mid || trig.mv || ''));
+    const old = Log.find(id);
+    const pack = opts.map(o => ({ key: o.key, n: o.n, d: String(o.d || '').slice(0, 240), ac: o.ac || 0, t: o.trig }));
+    if (old) {
+      if (old.done) return;
+      for (const p of pack) if (!old.opts.some(x => x.key === p.key)) old.opts.push(p);
+      Log.upd(old); return;
+    }
+    const ch = Actor.ch(reactor), npc = !(ch && ch.owner) && reactor.fac !== 'pc';
+    Log.post({ id, kind: 'rx', tid: reactor.id, who: reactor.name, opts: pack, trig, eid: cur ? cur.id : null, until: Date.now() + this.WAIT, done: null, secret: npc && !!Net.live && Net.gm ? true : undefined });
+  },
+  scanAttack(m) {
+    if (!this.on() || !this.judge() || !m || m.kind !== 'attack' || this._seen.has(m.id)) return;
+    this._seen.add(m.id); if (this._seen.size > 300) this._seen.delete(this._seen.values().next().value);
+    if (Date.now() - num(m.ts, 0) > 20000) return;
+    const att = tok(m.src), melee = m.melee === true || m.rxm === 1;
+    (m.rows || []).forEach((r, ri) => {
+      const tg = r.tid && tok(r.tid); if (!tg || !r.out) return;
+      const base = { k: '', mid: m.id, ri, src: m.src || null, tgt: tg.id, label: m.label || 'Ataque' };
+      if (tg !== att && this.ready(tg)) {
+        const L = this.list(tg).filter(o => {
+          if (o.melee && !melee) return false;
+          if (o.trig === 'hit') return r.out.hit && (!o.needDmg || (r.dmg && num(r.dmg.total) > 0)) && !(o.ac && r.out.crit) && (!o.ac || (r.out.dc != null && r.total < r.out.dc + o.ac));
+          if (o.trig === 'miss') return r.out.hit === false && !!att && !(o.noPower && m.power);
+          return false;
+        });
+        this.offer(tg, L, Object.assign({}, base, { k: r.out.hit ? 'hit' : 'miss', other: m.src || null }));
+      }
+      if (r.out.hit) for (const al of S.scene.tokens) {
+        if (al === tg || al === att || !this.friends(al, tg) || !this.ready(al)) continue;
+        const L = this.list(al).filter(o => o.trig === 'allyHit' && (!o.melee || melee) && (o.rad == null || this.dist(al, tg) <= o.rad + 1e-6));
+        this.offer(al, L, Object.assign({}, base, { k: 'allyHit', other: m.src || null }));
+      }
+    });
+  },
+  scanSave(m) {
+    if (!this.on() || !this.judge() || !m || m.kind !== 'save' || this._seen.has(m.id)) return;
+    this._seen.add(m.id); if (Date.now() - num(m.ts, 0) > 20000) return;
+    (m.rows || []).forEach((r, ri) => {
+      const tg = r.tid && tok(r.tid); if (!tg || !r.out || r.out.hit !== false) return;
+      for (const al of S.scene.tokens) {
+        if (!(al === tg || this.friends(al, tg)) || !this.ready(al)) continue;
+        const what = normTxt([m.label, m.cn, m.spec, m.text].filter(Boolean).join(' '));
+        const L = this.list(al).filter(o => o.trig === 'saveFail' && (al === tg || (o.rad != null && this.dist(al, tg) <= o.rad + 1e-6)) && (!o.vs || o.vs.some(w => what.includes(w.slice(0, 6)))));
+        this.offer(al, L, { k: 'saveFail', mid: m.id, ri, src: m.src || null, tgt: tg.id, label: m.label || 'Salvaguarda', other: null });
+      }
+    });
+  },
+  afterDamage(tid, amt, o) {
+    if (!this.on() || !this.judge() || !(amt > 0)) return;
+    const tk = tok(tid); if (!tk || tk.dead || !this.ready(tk)) return;
+    const src = o && o.src && tok(o.src);
+    const L = this.list(tk).filter(x => x.trig === 'dmg' && (!x.foe || (src && src !== tk)) && (x.rad == null || !src || this.dist(tk, src) <= x.rad + 1e-6)); if (!L.length) return;
+    const m = S.camp.log.slice(-6).reverse().find(x => (x.kind === 'attack' || x.kind === 'save') && x.src === (o && o.src) && Date.now() - num(x.ts, 0) < 15000);
+    this.offer(tk, L, { k: 'dmg', mid: m ? m.id : 'd' + Date.now().toString(36), ri: m ? (m.rows || []).findIndex(r => r.tid === tid) : -1, src: src ? src.id : null, tgt: tk.id, label: (o && o.label) || (m && m.label) || 'dano', amt, other: src && src !== tk ? src.id : null });
+  },
+  /** Deslocamento: quem está na vez sai do alcance corpo a corpo de um inimigo. */
+  moves() {
+    if (!this.on() || !this.judge()) { this.snapPos(); return; }
+    const cur = Combat.current(), tk = cur && tok(cur.tid), prev = tk && this.pos.get(tk.id);
+    if (tk && prev && prev.eid === cur.id && (prev.x !== tk.x || prev.y !== tk.y) && !prev.free && !tk.dead) {
+      const dis = (cur.ul || []).some(u => /desengaj|disengag|recuar|retirada/i.test(String(u[1] || '')));
+      if (!dis) {
+        const from = { x: prev.x, y: prev.y, s: tk.s || 1 }, step = S.scene.grid.step;
+        for (const R0 of S.scene.tokens) {
+          if (R0 === tk || !this.foes(R0, tk) || !this.ready(R0)) continue;
+          const L = this.list(R0).filter(o => o.trig === 'leave'); if (!L.length) continue;
+          const reach = Math.max(...L.map(o => (o.reach || 1))) * step + 1e-6;
+          if (this.dist(R0, from) <= reach && this.dist(R0, tk) > reach) this.offer(R0, L, { k: 'leave', mv: tk.id + '-' + S.scene.combat.round + '-' + Math.round(prev.x) + '-' + Math.round(prev.y), src: tk.id, tgt: R0.id, label: 'saiu do alcance', other: tk.id });
+        }
+      }
+    }
+    this.snapPos();
+  },
+  snapPos(free) {
+    const cur = Combat.current();
+    if (!S.scene) return;
+    for (const t of S.scene.tokens) this.pos.set(t.id, { x: t.x, y: t.y, eid: cur ? cur.id : null, free: false });
+    if (free) for (const id of free) { const p = this.pos.get(id); if (p) p.free = true; }
+  },
+  laterMoves() { clearTimeout(this._mvT); this._mvT = setTimeout(() => { try { this.moves(); } catch (e) { console.warn('reações: deslocamento', e); } }, 320); },
+  /** Turno novo: o que ficou sem resposta expira. */
+  expire() {
+    if (!S.camp || !this.judge()) return;
+    const cur = Combat.current(), now = Date.now();
+    for (const m of S.camp.log.slice(-60)) if (m.kind === 'rx' && !m.done && ((cur && m.eid && m.eid !== cur.id) || !cur || now > num(m.until, 0) + 5000)) { m.done = { k: -2, n: 'expirou' }; Log.upd(m); }
+  },
+  /* ---------- responder ---------- */
+  mine(m) {
+    const tk = m && tok(m.tid); if (!tk) return false;
+    if (Net.player) return Net.canControl(tk);
+    const ch = Actor.ch(tk);
+    if (Net.live && ch && ch.owner && ch.owner !== Net.me && Net.peers.some(p => (p.by || (p.presence && p.presence.uid)) === ch.owner)) return false;   /* o jogador está na mesa: o cartão é dele */
+    return true;
+  },
+  pending(m) { const cur = Combat.current(); return m && m.kind === 'rx' && !m.done && Date.now() < num(m.until, 0) && (!m.eid || (cur && cur.id === m.eid)); },
+  async answer(mid, k) {
+    const m = Log.find(mid); if (this._busy.has(mid)) return; if (!this.pending(m)) { UI.toast('Essa reação já passou.', 'bad'); this.paint(); return; }
+    const tk = tok(m.tid); if (!tk || !(Net.canControl(tk))) { UI.toast('Quem reage é o jogador do personagem (ou o mestre).', 'bad'); return; }
+    if (k < -1) return;
+    if (k < 0) { m.done = { k: -1, n: 'deixou passar', by: Net.me || null }; Log.upd(m); this.paint(); return; }
+    const p = m.opts[k]; if (!p) return;
+    const o = this.list(tk).find(x => x.key === p.key);
+    if (!o) { UI.toast(`${p.n} não está mais disponível na ficha.`, 'bad'); return; }
+    this._busy.add(mid); this.paint();
+    /* a reação acontece antes do golpe: quem caiu com este mesmo golpe ainda pode reagir (Escudo Arcano, Aparar…) */
+    const lift = (m.trig.k === 'hit' || m.trig.k === 'dmg') && typeof Eco !== 'undefined' && !!Eco.incap(tk);
+    if (lift) this._lift = tk.id;
+    let ok = false;
+    try { ok = await o.run({ other: m.trig.other, mid: m.trig.mid, ri: m.trig.ri }); } catch (e) { console.warn('reação', e); ok = false; }
+    finally { if (lift) this._lift = null; }
+    this._busy.delete(mid);
+    const m2 = Log.find(mid) || m;
+    if (!ok) { this.paint(); return; }
+    m2.done = { k, n: p.n, by: Net.me || null, ac: p.ac || 0 };
+    Log.upd(m2); this.paint();
+    if (p.ac && this.judge()) this.settle(m2);
+  },
+  /** A parte que só o mestre faz: a CA nova contra o golpe que disparou (Escudo Arcano, Aparar). */
+  settle(rx) {
+    if (!rx || !rx.done || !(rx.done.ac > 0) || rx.done.set || !this.judge()) return;
+    rx.done.set = 1; Log.upd(rx);
+    const m = Log.find(rx.trig.mid), r = m && m.rows && m.rows[rx.trig.ri]; if (!r || !r.out || !r.out.hit || r.out.crit || r.out.dc == null) return;
+    const dc = num(r.out.dc) + num(rx.done.ac), tg = tok(r.tid);
+    if (r.total >= dc) { Log.sys(`${rx.who}: ${rx.done.n} (CA ${dc}) não basta: o golpe (${r.total}) ainda acerta.`); return; }
+    const applied = r.dmg && r.dmg.applied && r.tid in r.dmg.applied;
+    r.out = Object.assign({}, r.out, { hit: false, crit: false, deg: 1, label: `Erra (${rx.done.n})`, cls: 'bad', dc });
+    r.rx = rx.done.n;
+    if (applied && AutoDmg.undo.has(m.id + ':' + r.tid)) AutoDmg.unapply(m, r.tid);
+    else if (applied && tg) Log.sys(`O dano em ${tg.name} já tinha entrado: ajuste os PV pelo painel do token.`);
+    Log.upd(m);
+    Log.sys(`${rx.done.n}: a CA de ${rx.who} vai a ${dc} e o golpe (${r.total}) erra.`);
+    Store.mark(); Bus.emit('tokens'); R.req();
+  },
+  /* ---------- cartão na tela e mensagem no registro ---------- */
+  trigText(m) {
+    const t = m.trig || {}, src = t.src && tok(t.src), tg = t.tgt && tok(t.tgt);
+    const sn = src ? src.name : 'alguém', tn = tg ? tg.name : m.who;
+    switch (t.k) {
+      case 'hit': return `${sn} acerta ${m.who} (${t.label})`;
+      case 'miss': return `${sn} erra ${m.who} corpo a corpo`;
+      case 'allyHit': return `${sn} acerta ${tn}, perto de ${m.who}`;
+      case 'dmg': return `${m.who} sofre ${t.amt || ''} de dano${src && src.id !== m.tid ? ' de ' + sn : ''}`.replace('  ', ' ');
+      case 'leave': return `${sn} sai do alcance de ${m.who}`;
+      case 'saveFail': return `${tn} falha em ${t.label}`;
+    }
+    return t.label || '';
+  },
+  html(m) {
+    const done = m.done, live = this.pending(m) && this.mine(m), busy = this._busy.has(m.id);
+    const btns = live ? `<div class="row rxbtns" style="gap:6px">${m.opts.map((o, i) => `<button class="btn xs primary" data-rxb="${i}" data-mid="${m.id}"${busy ? ' disabled' : ''} title="${esc(o.d)}">${icon('bolt', 'sm')} ${esc(o.n)}</button>`).join('')}<button class="btn xs ghost" data-rxb="-1" data-mid="${m.id}"${busy ? ' disabled' : ''}>Deixar passar</button></div>` : '';
+    const st = done ? (done.k >= 0 ? `<span class="pill ok">Usou ${esc(done.n)}</span>` : `<span class="pill">${done.k === -2 ? 'Reação não usada' : 'Deixou passar'}</span>`) : live ? '' : '<span class="pill info">Reação disponível</span>';
+    return `<div class="msg rxmsg" data-mid="${m.id}"><div class="mh"><span class="who">${icon('bolt', 'sm')} Reação de ${esc(m.who)}</span>${st}<span class="when">${timeStr(m.ts)}</span></div><div class="hint">${esc(this.trigText(m))} · ${esc(m.opts.map(o => o.n).join(', '))}</div>${btns}</div>`;
+  },
+  card() {
+    let el = document.getElementById('rxcard');
+    if (!el) { el = document.createElement('div'); el.id = 'rxcard'; el.className = 'rxc'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-live', 'assertive'); document.body.appendChild(el); }
+    return el;
+  },
+  paint() {
+    if (!S.camp) return;
+    const L = S.camp.log.slice(-60).filter(m => this.pending(m) && this.mine(m) && !(S.pv && m.secret));
+    const el = document.getElementById('rxcard');
+    if (!L.length) { if (el) { el.classList.remove('show'); el.innerHTML = ''; } this._shown = ''; return; }
+    const m = L[L.length - 1], busy = this._busy.has(m.id), c = this.card();
+    if (busy) { c.classList.remove('show'); this._shown = ''; return; }   /* a janela da magia ou do ataque fica por cima */
+    const sig = m.id + ':' + m.opts.length + ':' + busy + ':' + L.length;
+    if (sig === this._shown && c.classList.contains('show')) return;
+    const fresh = !this._shown.startsWith(m.id + ':');
+    this._shown = sig;
+    const left = Math.max(0, num(m.until, 0) - Date.now());
+    c.innerHTML = `<div class="rxc-h"><span class="rxc-ic">${icon('bolt')}</span><div class="rxc-t"><b>Reação: ${esc(m.who)}</b><span>${esc(this.trigText(m))}</span></div>${L.length > 1 ? `<span class="pill brass">+${L.length - 1}</span>` : ''}</div>
+      <div class="rxc-o">${m.opts.map((o, i) => `<button class="rxc-b" data-rxb="${i}" data-mid="${m.id}"${busy ? ' disabled' : ''}><b>${esc(o.n)}</b>${o.d ? `<small>${esc(o.d)}</small>` : ''}</button>`).join('')}</div>
+      <div class="rxc-f"><button class="btn sm ghost" data-rxb="-1" data-mid="${m.id}"${busy ? ' disabled' : ''}>Deixar passar</button>${!Net.player ? `<button class="btn sm ghost" data-rxoff="1" title="Desliga os avisos de reação nesta mesa (volta em Opções)">Desligar avisos</button>` : ''}</div>
+      <div class="rxc-bar"><i style="animation-duration:${Math.round(left)}ms"></i></div>`;
+    c.classList.add('show');
+    if (fresh) { try { if (navigator.vibrate) navigator.vibrate([40, 40, 60]); } catch { /* ok */ } if (S.camp.settings.sound) try { Sfx.dice(); } catch { /* ok */ } }
+    clearTimeout(this._pt); this._pt = setTimeout(() => this.paint(), Math.min(left + 50, 15000));
+  },
+  click(e) {
+    const off = e.target.closest('[data-rxoff]');
+    if (off) { e.preventDefault(); UI.confirm('Desligar os avisos automáticos de reação nesta mesa? As reações continuam na ficha como antes.', 'Desligar', false).then(ok => { if (!ok) return; S.camp.settings.rxAuto = false; Store.mark(); if (Net.live && Net.gm) Net.schedule(); RX.paint(); UI.toast('Avisos de reação desligados'); }); return; }
+    const b = e.target.closest('[data-rxb]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    this.answer(b.dataset.mid, +b.dataset.rxb);
+  }
+};
+
+/* ---------- ligações ---------- */
+{
+  /* marca se o ataque foi corpo a corpo (os sistemas que não marcam) */
+  const ra = Rules.rollAttack;
+  Rules.rollAttack = function (source, atk, o) {
+    const was = RX._atk; RX._atk = atk;
+    try { return ra.apply(this, arguments); } finally { RX._atk = was; }
+  };
+  const lp = Log.post;
+  Log.post = function (m) {
+    if (m && m.kind === 'attack' && m.melee == null && m.rxm == null && RX._atk) m.rxm = RX._atk.kind !== 'ranged' ? 1 : 0;
+    return lp.apply(this, arguments);
+  };
+  const ad = Rules.applyDamage;
+  Rules.applyDamage = function (tid, amount, o = {}) {
+    const r = ad.apply(this, arguments);
+    try { if (!(o && o.heal)) RX.afterDamage(tid, num(amount), o || {}); } catch (e) { console.warn('reações: dano', e); }
+    return r;
+  };
+  if (typeof Eco !== 'undefined') { const ei = Eco.incap; Eco.incap = function (tk) { return RX._lift && tk && tk.id === RX._lift ? null : ei.apply(this, arguments); }; }
+  /* o mestre movendo livre (Alt) não provoca */
+  const cm = Tokens.commitMove;
+  Tokens.commitMove = function (d) {
+    const free = typeof Eco !== 'undefined' && Eco.alt && !Net.player;
+    const r = cm.apply(this, arguments);
+    if (free && d && d.origins) RX.snapPos(d.origins.map(k => k.id));
+    return r;
+  };
+  const mh = Panes.msgHTML;
+  Panes.msgHTML = function (m) { return m && m.kind === 'rx' ? RX.html(m) : mh.apply(this, arguments); };
+  /* a resposta de um jogador pela tela do mestre: só vale a marca de "usou" do dono do token */
+  const ap = Net.applyOp;
+  Net.applyOp = function (op, p) {
+    if (op && op.t === 'log' && op.m && op.m.kind === 'rx') {
+      const u = p && p.by, old = Log.find(op.m.id);
+      if (old) {
+        const tk = tok(old.tid);
+        if (!old.done && op.m.done && typeof op.m.done === 'object' && tk && this.ctl(u, tk)) {
+          old.done = { k: Math.round(num(op.m.done.k, -1)), n: String(op.m.done.n || '').slice(0, 80), by: u, ac: clamp(Math.round(num(op.m.done.ac, 0)), 0, 10) };
+          Log.upd(old); RX.settle(old);
+        }
+        return;
+      }
+      return;   /* aviso de reação só nasce na tela do mestre */
+    }
+    return ap.apply(this, arguments);
+  };
+}
+Bus.on('log', m => { if (!m) return; if (m.kind === 'attack') setTimeout(() => RX.scanAttack(Log.find(m.id) || m), 0); else if (m.kind === 'save') setTimeout(() => RX.scanSave(Log.find(m.id) || m), 0); else if (m.kind === 'rx') RX.paint(); });
+Bus.on('log:upd', m => { if (m && m.kind === 'rx') { if (m.done && m.done.ac && !m.done.set) RX.settle(m); RX.paint(); } });
+Bus.on('log:all camp scene', () => { if (S.camp && S.camp.settings && S.camp.settings.rxAuto === undefined) S.camp.settings.rxAuto = true; RX.snapPos(); RX.paint(); });
+Bus.on('tokens', () => RX.laterMoves());
+Bus.on('combat', () => { const cur = Combat.current(), id = cur ? cur.id : null; if (id !== RX._eid) { RX._eid = id; RX.expire(); RX.snapPos(); } RX.paint(); });
+document.addEventListener('click', e => RX.click(e), true);
 
 function fatal(err) {
   console.error(err);
