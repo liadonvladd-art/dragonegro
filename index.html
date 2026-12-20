@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <meta name="theme-color" content="#11141b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="Mesa virtual de RPG para celular e PC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2311141b%22/%3E%3Cpath d=%22M16 4l11 6v12l-11 6-11-6V10z%22 fill=%22none%22 stroke=%22%23d9a64e%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M16 10l6 3.5v7L16 24l-6-3.5v-7z%22 fill=%22%23d9a64e%22/%3E%3C/svg%3E">
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -1691,7 +1691,21 @@ input[type=text]:hover,input[type=number]:hover,input[type=search]:hover,select:
 /* quem pediu menos movimento no sistema: sem transições novas */
 @media (prefers-reduced-motion: reduce){.btn,.chip,.seg button,.tab,.icb,.sba,.cpn,.lrow,.tool,input,select,textarea{transition:none!important}}
 </style>
-</head><body>
+<style id="ta-kbfix-css">
+/* teclado do celular: o painel em edição fica logo acima do teclado; o resto da tela não se mexe */
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  :root{--kb-top:calc(var(--top-h,48px) + env(safe-area-inset-top,0px))}
+  html[data-kb=thud] #thud,html[data-kb=tplpop] #tplpop{position:fixed;top:auto!important;bottom:calc(var(--kb,0px) + 8px)!important;max-height:calc(var(--vvh,100dvh) - 16px - var(--kb-top))!important;overflow-y:auto;overscroll-behavior:contain}
+  html[data-kb=ajr] .ajr{bottom:calc(var(--kb,0px) + 8px)!important;max-height:calc(var(--vvh,100dvh) - 16px - var(--kb-top))!important}
+  html[data-kb=dock] #dock{bottom:var(--kb,0px)!important;max-height:calc(var(--vvh,100dvh) - var(--kb-top) - 6px)!important}
+  html[data-kb=modal] .modal{bottom:var(--kb,0px)}
+}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  :root{--kb-top:0px}
+  html[data-kb=thud] #thud,html[data-kb=tplpop] #tplpop{right:calc(8px + env(safe-area-inset-right,0px))}
+  html[data-kb=dock] #dock{max-height:calc(var(--vvh,100dvh) - var(--top-h,44px) - 6px)!important}
+}
+</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-dice" viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z M12 7.2l4.6 7.8H7.4z M12 2.5v4.7M3.8 7.25L7.4 15M20.2 7.25L16.6 15M12 21.5L7.4 15M12 21.5l4.6-6.5"/></symbol>
 <symbol id="i-area" viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="5.5"/><path d="M13 21l8-10v10z"/></symbol>
@@ -3035,7 +3049,7 @@ const AT = {
       case 'espirito': { const im = this.imp(tg); if (im.v + im.t > 0) { this.lose(tg, g); Log.sys(`${nm} fica Abalado e perde ${g} Ímpeto.`); } else { cond('abalado'); Log.sys(`${nm} fica Abalado sem Ímpeto para perder: 1 desvantagem no próximo teste.`); } if (src) this.gain(src, 1, 'Marca do Espírito'); break; }
       case 'luz': cond('ofuscado', null, 1); Log.sys(`${nm} está Ofuscado: 1 desvantagem nos ataques até o fim do próximo turno.`); break;
       case 'sombra': cond('amedrontado', null, 1); Log.sys(`${nm} está Amedrontado: não consegue se aproximar de quem marcou até o fim do próximo turno.`); break;
-      case 'radiacao': cond('contaminado', Math.max(1, o.dmg || 1)); Log.sys(`${nm} está Contaminado: o dano do golpe se repete no início do próximo turno, e ele não pode ser curado por poderes até o fim da cena.`); break;
+      case 'radiacao': { const c0 = Conds.get(tg, 'contaminado'), d0 = c0 && !c0.rep ? num(c0.v, 0) : 0, k = cond('contaminado', Math.max(1, d0, o.dmg || 1)); delete k.rep; } Log.sys(`${nm} está Contaminado: o dano do golpe se repete no início do próximo turno, e ele não pode ser curado por poderes até o fim da cena.`); break;
       case 'arcano': if (this.hasSat(tg)) { this.addSat(tg, g, 'Marca do Arcano'); Log.sys(`${nm} fica Sobrecarregado: +${g} de Saturação.`); } else { this.lose(tg, g); Log.sys(`${nm} fica Sobrecarregado e perde ${g} Ímpeto.`); } break;
     }
     Store.mark(); R.req(); Bus.emit('tokens');
@@ -3125,7 +3139,7 @@ const AT = {
     const fx = Rules.effects(tk, ['check', 'channel', isAtk ? 'attack' : '', weapon ? (weapon.kind === 'ranged' ? 'ranged' : 'melee') : '']);
     const targets = [...S.targets].map(tok).filter(t => t && t !== tk);
     const gap = isAtk && targets.length === 1 ? Math.max(0, Actor.tier(targets[0]) - Actor.tier(tk)) : 0;
-    const fxT = isAtk && targets.length === 1 ? Rules.effects(targets[0], ['attack', isGolpe ? 'melee' : 'ranged'], 'target', tk) : NOFX;
+    const fxT = isAtk && targets.length === 1 ? Rules.effects(targets[0], ['attack', (weapon ? weapon.kind !== 'ranged' : isGolpe || /toque|corpo a corpo/i.test(String(p.alc || ''))) ? 'melee' : 'ranged'], 'target', tk) : NOFX;
     const { adv, steps } = Rules.advOf(S.sys, [fx, fxT], UI.rollMode.adv, (o.map ? -(o.map) : 0) + num(o.adv, 0), gap);
     if (steps) fx.notes.push(Rules.stepsNote(steps));
     const r = Dice.roll(Rules.ladderExpr('1d20 + @b', steps) + (fx.mod ? ` + (${fx.mod})` : '') + (UI.rollMode.bonus ? ` + (${UI.rollMode.bonus})` : ''), { vars: n => (n === 'b' ? bonus : v(n)), adv });
@@ -3183,6 +3197,7 @@ const AT = {
         } else Log.post(Object.assign({ kind: 'card', who: tk.name, title: `${p.n} — ${AT_SAVES.find(x => x[0] === sv)[1]} CD ${cdp}`, sub: head, text: meta.text }, {}));
       } else { const cm = { kind: 'card', who: tk.name, title: p.n, sub: head, text: meta.text }; if (typeof AtFx === 'undefined' || !AtFx.power(tk, ch, p, N, cm)) Log.post(cm); }
     }
+    if (typeof AtSust !== 'undefined') try { AtSust.cast(tk, ch, p, N, { aff, grau, bonus, dmg, weapon, tids: targets.map(t => t.id), o }); } catch (err) { console.warn('sustentados', err); } /* ATENEUS-SUSTENTADOS: poder sustentado entra na lista */
     Store.mark(); Bus.emit('tokens'); Bus.emit('chars');
   },
   effText(p, N) { const amp = (p.amp || []).filter(a => a[0] <= N && a[0] > num(p.deg, 0)).map(a => `Ampliar ${a[0]}: ${a[1]}`); return [p.ef || '', ...amp].filter(Boolean).join('\n'); },
@@ -3234,7 +3249,7 @@ const AT = {
     const nm = tk.name;
     const q = Conds.get(tk, 'queimando'); if (q) { const d = Dice.roll(`${2 * (q.v || 1)}d6`); Rules.applyDamage(tk.id, d.total, { noHist: true, label: 'Queimando' }); }
     const a = Conds.get(tk, 'apodrecendo'); if (a) { const d = Dice.roll(`${a.v || 1}d6`); Rules.applyDamage(tk.id, d.total, { noHist: true, label: 'Apodrecendo' }); }
-    const c = Conds.get(tk, 'contaminado'); if (c) { Rules.applyDamage(tk.id, c.v || 1, { noHist: true, label: 'Contaminado' }); Conds.remove(tk, 'contaminado'); }
+    const c = Conds.get(tk, 'contaminado'); if (c && !c.rep) { Rules.applyDamage(tk.id, c.v || 1, { noHist: true, label: 'Contaminado' }); c.rep = 1; Conds.changed(); Log.sys(`${nm} segue Contaminado: não pode ser curado por poderes até o fim da cena.`); }
     if (e) {
       if (this.isMinion(tk)) { e.eco.act = Math.min(e.eco.act ?? 3, 2); e.eco.react = 0; }
       if (Conds.has(tk, 'atordoado')) { e.eco.act = Math.max(0, (e.eco.act ?? 3) - 1); e.eco.react = 0; Log.sys(`${nm} está Atordoado: 1 ação a menos e sem reação.`); }
@@ -3331,7 +3346,7 @@ const AT = {
       C('cego', 'Cego', '#7a7f8c', 'Não vê: falha em testes que dependem só da visão, ataca com 2 desvantagens e está Desprevenido contra todos.', { fx: [{ on: 'attack', adv: -2 }], tfx: [{ on: 'attack', adv: 1 }], glyph: 'blinded' }),
       C('confuso', 'Confuso', '#b86fd4', 'Não pode usar poderes (Marca do Psíquico).', { glyph: 'confused' }),
       C('congelado', 'Congelado', '#6fb7e8', 'Deslocamento 0, mas ainda age e ataca (Marca do Gelo no grau 4).', { speed0: true, glyph: 'immobilized' }),
-      C('contaminado', 'Contaminado', '#8bd35a', 'O dano do golpe se repete no início do seu próximo turno (automático; o valor é o dano), e você não pode ser curado por poderes até o fim da cena.', { valued: true, max: 999, glyph: 'drained' }),
+      C('contaminado', 'Contaminado', '#8bd35a', 'O dano do golpe se repete uma vez no início do seu próximo turno (automático; o valor é o dano), e você não pode ser curado por poderes até o fim da cena (o fim do combate tira). Depois do dano repetido, fica só essa trava.', { valued: true, max: 999, glyph: 'drained' }),
       C('corroido', 'Corroído', '#9bd35a', '−1 de Defesa por vez que a Marca pegou, até o grau de quem aplicou. Dura até a armadura ser reparada (ou até um Fôlego, sem armadura).', { valued: true, max: 4, tfx: [{ on: 'defense', mod: '-@v' }], glyph: 'clumsy' }),
       C('desequilibrado', 'Desequilibrado', '#d4a04f', '1 desvantagem nos ataques e nos testes de Corpo e de Reflexos.', { fx: [{ on: 'attack', adv: -1 }, { on: 'corpo', adv: -1 }, { on: 'save.refl', adv: -1 }], glyph: 'clumsy' }),
       C('desprevenido', 'Desprevenido', '#d4a04f', 'Não vê o golpe vindo: os ataques contra você têm 1 vantagem, e a Brecha do Malandro se abre contra você.', { tfx: [{ on: 'attack', adv: 1 }], glyph: 'offguard' }),
@@ -7667,7 +7682,7 @@ const UI = {
     el.style.left = x + 'px'; el.style.top = y + 'px';
   },
   /** Estados calculados (barras), sem botão de remover. */
-  autoChips(tk) { return Actor.allConds(tk).filter(c => c.auto).map(c => { const d = Conds.def(c.id, c); return `<span class="cchip auto" title="${esc(d.desc || '')}">${Icons.condSvg(c.id, d.color)}${esc(d.label)}</span>`; }).join(''); },
+  autoChips(tk) { const X = typeof AtOff !== 'undefined' && AtOff.on() ? AtOff : null, ed = !!X && X.can(tk); return Actor.allConds(tk).filter(c => c.auto).map(c => { const d = Conds.def(c.id, c), rm = ed && X.BAR[c.id]; return `<span class="cchip auto" title="${esc(d.desc || '')}">${Icons.condSvg(c.id, d.color)}${esc(d.label)}${rm ? `<button data-th="rmauto" data-c="${esc(c.id)}" aria-label="Tirar ${esc(d.label)} à mão" title="Tirar à mão: volta sozinho quando a barra mudar">${icon('close', 'sm')}</button>` : ''}</span>`; }).join('') + (X ? X.chips(tk, ed) : ''); },
   hudClick(e) {
     const b = e.target.closest('[data-th]'); if (!b) return;
     if (S.sys.ui && S.sys.ui.hudClick) { const tk0 = S.sel.size === 1 ? tok([...S.sel][0]) : null; if (tk0 && S.sys.ui.hudClick(b, tk0)) return; }
@@ -7681,6 +7696,7 @@ const UI = {
       case 'heal': { const v = amt(); if (!(v > 0)) { $('#thAmt')?.focus(); return; } Hist.push(); ids.forEach(id => Rules.heal(id, v, { noHist: true })); break; }
       case 'temp': { const v = amt(); if (v > 0) Rules.tempHP(tk.id, v); break; }
       case 'rmc': Hist.push(); Conds.remove(tk, b.dataset.c); break;
+      case 'rmauto': case 'rsauto': if (typeof AtOff !== 'undefined') { Hist.push(); AtOff.set(tk, b.dataset.c, a === 'rmauto'); } break;
       case 'conds': this.condPicker(list); break;
       case 'sheet': Sheet.openToken(tk); break;
       case 'rolls': this.hudRolls = !this.hudRolls; this.hudMore = false; this.hudRender(); break;
@@ -12159,7 +12175,7 @@ const AtUI = {
     const att = tok(m.src), tg = tok(r.tid); if (!tg) return '';
     const out = r.out || {}, B = [];
     if (this.can(tg) && !tg.dead) {
-      if (out.hit && r.dmg && !r.blk) { const red = this.bloq(tg); if (red > 0) B.push(`<button class="btn xs" data-act="atblk" data-mid="${m.id}" data-ri="${i}" title="Reação de ${esc(tg.name)}: reduz o dano em Resistência + Bloquear do escudo">${icon('shield', 'sm')} Bloquear −${red}</button>`); }
+      if (out.hit && r.dmg && !r.blk) { const red = this.bloq(tg); if (red > 0) B.push(`<button class="btn xs" data-act="atblk" data-mid="${m.id}" data-ri="${i}" title="Reação de ${esc(tg.name)}: reduz o dano em Resistência + Bloquear do escudo (+2 com arma Defensiva e +2 com armadura Robusta)">${icon('shield', 'sm')} Bloquear −${red}</button>`); }
       if (out.hit === false && m.melee && att && !r.ctr && !m.power) B.push(`<button class="btn xs" data-act="atctr" data-mid="${m.id}" data-ri="${i}" title="Reação de ${esc(tg.name)}: um ataque contra ${esc(att.name)} com 1 desvantagem, fora dos ataques múltiplos">${icon('swords', 'sm')} Contra-atacar</button>`);
     }
     if (att && this.can(att) && out.hit && !tg.dead) {
@@ -30656,6 +30672,330 @@ const AtWheel = {
 };
 window.AtFx = AtFx; window.AtSync = AtSync; window.AtWheel = AtWheel;
 AtFx.init();
+/* ATENEUS-ESTABILIZAR v1 */
+/* Ateneus, Cair e Morrer (Livro p.269): com 2 ações e um teste de Medicina CD 13, um aliado adjacente acorda
+   o caído com 1 PV, ainda Caído. Na Falha, nada muda; na Falha Crítica, 1d6 de dano e o caído ganha mais uma
+   Cicatriz. Costura de Campo (p.100): 1 ação, sem teste. Só vale para quem escolheu Sobreviver Marcado.
+   Mesa online: quem clica rola a Medicina no próprio aparelho; o mestre confere e aplica (AtUI.run → 'atstab'). */
+const AtStab = {
+  DC: 13,
+  /* Escolhas de regra (o Liadon decide; troque aqui):
+     CRIT_DMG: quem sofre o 1d6 na Falha Crítica: 'estab' = quem estabiliza (o caído ganha a Cicatriz à parte)
+               ou 'caido' = o próprio caído (o golpe nele já dá a Cicatriz, p.270).
+     ROT_BLOCK: true = quem está Apodrecendo ("não recupera PV", p.326) não acorda com o Estabilizar. */
+  CRIT_DMG: 'estab',
+  ROT_BLOCK: true,
+  on() { return !!(S.sys && S.sys.id === 'ateneus' && S.scene); },
+  hpRes() { return (S.sys.hp && S.sys.hp.res) || 'hp'; },
+  /** Pode ser estabilizado: personagem de jogador a 0 PV que escolheu Sobreviver Marcado. */
+  fallen(t) { if (!t || t.dead || !Actor.isPC(t)) return false; const hp = Actor.hp(t); return hp.max > 0 && hp.v <= 0 && Actor.state(t).fall === 'marked'; },
+  incap(h) { return typeof Eco !== 'undefined' ? Eco.incap(h) : (typeof Aim !== 'undefined' ? Aim.incap(h) : (h.dead ? 'Derrotado' : null)); },
+  /** Pode estabilizar: do lado dos personagens, de pé e capaz de agir. */
+  canHeal(h) { return !!h && !h.dead && h.layer !== 'obj' && h.layer !== 'gm' && (h.fac === 'pc' || h.fac === 'ally') && !(Actor.hp(h).max > 0 && Actor.hp(h).v <= 0) && !this.incap(h); },
+  adj(a, b) { const g = S.scene && S.scene.grid; return !!(a && b && g && a.id !== b.id && Grid.gap(a, b) <= num(g.step, 1) + 1e-6); },
+  /** Costura de Campo (talento Oficial): nos talentos da ficha simples ou nos da Ficha Ateneus. */
+  sew(h) {
+    const ch = h && Actor.ch(h); if (!ch) return false;
+    const names = [...(ch.tal || []).map(t => t && t.n), ...((ch.atH && ch.atH.feats) || []).map(f => f && f.nome)];
+    return names.some(n => /costura de campo/.test(normTxt(String(n || ''))));
+  },
+  costTxt(h) { return this.sew(h) ? '1 ação' : '2 ações'; },
+  targets(h) { return this.on() && h ? S.scene.tokens.filter(t => this.fallen(t) && this.adj(h, t)) : []; },
+  healers(t) {
+    if (!this.on() || !t) return [];
+    const cur = Combat.current(), L = S.scene.tokens.filter(h => this.canHeal(h) && this.adj(h, t));
+    return L.sort((a, b) => (cur && b.id === cur.tid ? 1 : 0) - (cur && a.id === cur.tid ? 1 : 0));
+  },
+  /** Por que não dá (texto) ou '' se dá. */
+  why(h, t) {
+    if (!this.on()) return 'Estabilizar é regra do Ateneus.';
+    if (!h || !t) return 'Escolha quem estabiliza e quem caiu.';
+    if (!this.fallen(t)) {
+      if (t.dead) return `${t.name} morreu.`;
+      if (!Actor.isPC(t)) return 'Só personagens dos jogadores caem e são estabilizados.';
+      if (!(Actor.hp(t).v <= 0)) return `${t.name} não está caído a 0 PV.`;
+      const f = Actor.state(t).fall;
+      if (f === 'heroic') return `${t.name} está na Morte Heroica: não há o que estabilizar.`;
+      return `${t.name} ainda não escolheu entre Morte Heroica e Sobreviver Marcado (no registro).`;
+    }
+    if (h.id === t.id) return 'Quem caiu não estabiliza a si mesmo.';
+    if (!this.canHeal(h)) { const i = this.incap(h); return `${h.name} não pode estabilizar agora${i ? ': ' + i : ''}.`; }
+    if (!this.adj(h, t)) return `${h.name} precisa estar ao lado de ${t.name}.`;
+    if (this.ROT_BLOCK && Conds.has(t, 'apodrecendo')) return `${t.name} está Apodrecendo e não recupera PV: estabilizar não o acorda.`;
+    return '';
+  },
+  /** Botão, roda ou atalho: confere, gasta as ações e rola. */
+  start(h, t) {
+    if (!this.on()) return null;
+    if (h && !AtUI.can(h)) { UI.toast('Só quem controla o token mexe nisso.', 'bad'); return null; }
+    const why = this.why(h, t); if (why) { UI.toast(why, 'bad'); return null; }
+    const sew = this.sew(h), txt = this.costTxt(h), exec = () => this.act(h, t, sew);
+    if (!(typeof Eco !== 'undefined' && Eco.on() && Combat.entryOf(h.id))) return exec();
+    const cur = Combat.current();
+    if (!cur || cur.tid !== h.id) {
+      if (Net.player) { UI.toast(`Estabilizar gasta ${txt}: só na vez de ${h.name}.`, 'bad'); return null; }
+      UI.confirm(`Não é a vez de ${h.name}, e Estabilizar gasta ${txt}. Fazer assim mesmo, sem gastar ações?`, 'Fazer assim mesmo', false).then(ok => { if (ok) exec(); });
+      return null;
+    }
+    return Eco.run(h, Eco.parse(txt), { label: 'Estabilizar' }, exec);
+  },
+  act(h, t, sew) {
+    if (sew) { AtUI.run({ k: 'atstab', src: h.id, tid: t.id, sew: 1 }); return true; }
+    const res = Rules.rollCheck(h, 'skill', 'medic', { dc: this.DC, label: `Medicina: estabilizar ${t.name}`, extra: { stab: t.id } });
+    if (!res || !res.m) return false;
+    AtUI.run({ k: 'atstab', src: h.id, tid: t.id, mid: res.m.id });
+    return true;
+  },
+  /** No mestre (ou sozinho): lê o resultado e aplica, uma vez só por rolagem. */
+  apply(op, ctl) {
+    if (!this.on() || !op) return;
+    const h = tok(op.src), t = tok(op.tid); if (!h || !t || !ctl(h)) return;
+    if (op.sew) {
+      if (!this.sew(h)) return;
+      const why = this.why(h, t); if (why) { Log.sys(`Estabilizar não vale: ${why}`); return; }
+      this.wake(h, t, 'Costura de Campo: sem teste.'); return;
+    }
+    const m = op.mid && Log.find(op.mid);
+    if (!m) { const n = num(op._n, 0); if (n < 20) setTimeout(() => this.apply(Object.assign({}, op, { _n: n + 1 }), ctl), 250); return; }
+    if (m.kind !== 'roll' || m.src !== h.id || m.stab !== t.id || !m.out) return;
+    const st = Actor.state(t), used = (st.stabm ||= []); if (used.includes(m.id)) return;
+    const why = this.why(h, t); if (why) { Log.sys(`Estabilizar não vale: ${why}`); return; }
+    used.push(m.id); if (used.length > 20) used.splice(0, used.length - 20);
+    const g = m.out.g != null ? num(m.out.g, 1) : (m.out.hit ? 3 : 1);
+    if (g >= 3) this.wake(h, t, g === 4 ? 'Crítico: o Mestre pode dar um benefício a mais.' : '');
+    else if (g === 2) {
+      Log.post({ kind: 'ask', tid: h.id, who: h.name, title: `Estabilizar ${t.name}: Sucesso com Custo`,
+        text: `O Mestre diz o preço. Aceite o custo para ${t.name} acordar com 1 PV, ainda Caído, ou fique com a Falha (nada muda).`,
+        btns: [{ label: 'Aceitar o custo', act: 'stabok', stab: t.id, cls: 'ok' }, { label: 'Ficar com a Falha', act: 'stabno', stab: t.id }] });
+      Store.mark();
+    } else if (g === 1) { Log.sys(`${h.name} não consegue estabilizar ${t.name}: nada muda.`); Store.mark(); }
+    else this.critFail(h, t);
+  },
+  critFail(h, t) {
+    Hist.push();
+    const d = Dice.roll('1d6').total;
+    if (this.CRIT_DMG === 'caido') {
+      Log.sys(`Falha Crítica ao estabilizar: ${t.name} sofre ${d} de dano e ganha mais uma Cicatriz.`);
+      Rules.applyDamage(t.id, d, { noHist: true, label: 'Falha Crítica ao estabilizar' });   /* golpe em caído: o gancho dá a Cicatriz */
+    } else {
+      Log.sys(`Falha Crítica ao estabilizar: ${h.name} sofre ${d} de dano, e ${t.name} ganha mais uma Cicatriz.`);
+      Rules.applyDamage(h.id, d, { noHist: true, label: 'Falha Crítica ao estabilizar' });
+      AT.scar(t);
+    }
+    Store.mark(); Bus.emit('tokens'); Bus.emit('chars'); Bus.emit('combat'); R.req();
+  },
+  /** Acorda com 1 PV, ainda Caído (como o fim do combate: sem passar pela cura). */
+  wake(h, t, note) {
+    if (!this.fallen(t)) return false;
+    const r = Actor.res(t)[this.hpRes()]; if (!r) return false;
+    Hist.push();
+    r.v = 1;
+    Conds.remove(t, 'inconsciente');
+    if (!Conds.has(t, 'caido')) Conds.add(t, 'caido');
+    Actor.state(t).fall = null;
+    FX.float(t, '1 PV', '#6ee09a', 14);
+    Log.sys(`${h.name} estabiliza ${t.name}: acorda com 1 PV, ainda Caído.${note ? ' ' + note : ''}`);
+    Store.mark(); Bus.emit('tokens'); Bus.emit('chars'); Bus.emit('combat'); R.req();
+    return true;
+  },
+  /** Resposta à pergunta do Sucesso com Custo. */
+  answer(m, b) {
+    if (!m || m.done) return;
+    const h = tok(m.tid), t = tok(b.stab);
+    if (b.act === 'stabok') {
+      const why = this.why(h, t);
+      if (why) { m.done = 'Não vale mais'; Log.sys(`Estabilizar não vale: ${why}`); }
+      else { m.done = 'Aceitou o custo'; this.wake(h, t, 'Com o custo que o Mestre disse.'); }
+    } else { m.done = 'Ficou com a Falha'; Log.sys(`${h ? h.name : 'Quem tentou'} fica com a Falha: ${t ? t.name : 'o caído'} continua inconsciente.`); }
+    Log.upd(m); Store.mark(); Bus.emit('tokens'); Bus.emit('combat'); R.req();
+  },
+  /* ---------- painel do token ---------- */
+  hudRow(tk) {
+    if (!this.on() || !tk) return '';
+    const P = [];
+    if (this.fallen(tk)) { for (const h of this.healers(tk).filter(h => AtUI.can(h)).slice(0, 3)) P.push([h, tk, `${h.name} estabiliza`]); }
+    else if (this.canHeal(tk) && AtUI.can(tk)) { for (const t of this.targets(tk).slice(0, 3)) P.push([tk, t, `Estabilizar ${t.name}`]); }
+    if (!P.length) return '';
+    const tip = h => `Medicina CD ${this.DC}, ${this.costTxt(h)} (Livro p.269). Sem o Kit Médico de Campo, a Medicina tem 1 desvantagem: marque no modo de rolagem antes.${this.sew(h) ? ' Costura de Campo: sem teste.' : ''}`;
+    return `<div class="row atstab" style="gap:6px;flex-wrap:wrap;margin:6px 0">${P.map(([h, t, lab]) => `<button class="btn sm ok" data-th="atstab" data-ath="atstab" data-src="${esc(h.id)}" data-tid="${esc(t.id)}" title="${esc(tip(h))}">${icon('heart', 'sm')} ${esc(lab)} · ${esc(this.costTxt(h))}</button>`).join('')}</div>`;
+  },
+  /* ---------- roda de ações ---------- */
+  wheelItem(W, tk, t, lab) {
+    const txt = this.costTxt(tk), cur = Combat.current(), inC = typeof Eco !== 'undefined' && Eco.on() && Combat.entryOf(tk.id);
+    const c = inC ? W.cost(txt) : { k: null, why: '' }, off = inC && (!cur || cur.tid !== tk.id) ? `Estabilizar gasta ${txt}: só na vez de ${tk.name}.` : '';
+    return { id: 'atstab:' + t.id, ic: 'heart', lab, sub: `${t.name} · ${txt}`, c, off, kc: '#6ee09a', run: () => this.start(tk, t) };
+  },
+  init() {
+    /* o mestre (ou quem joga sozinho) aplica */
+    const ex0 = AtUI.exec;
+    AtUI.exec = function (u, op, ctl) { if (op && op.k === 'atstab') { AtStab.apply(op, ctl); return; } return ex0.apply(this, arguments); };
+    /* a pergunta do Sucesso com Custo */
+    const an0 = AT.answer;
+    AT.answer = function (m, k) { const b = m && (m.btns || [])[k]; if (b && (b.act === 'stabok' || b.act === 'stabno')) return AtStab.answer(m, b); return an0.apply(this, arguments); };
+    /* painel do token: botão no caído (para quem está ao lado) e em quem pode estabilizar */
+    const one0 = UI.hudOne, oth0 = UI.hudOther, hc0 = UI.hudClick;
+    const inject = (h, tk) => { let x = ''; try { x = AtStab.hudRow(tk); } catch (err) { console.warn('estabilizar', err); } if (!x || typeof h !== 'string') return h; const i = h.lastIndexOf('<div class="th-acts"'); return i >= 0 ? h.slice(0, i) + x + h.slice(i) : h + x; };
+    UI.hudOne = function (tk) { return inject(one0.apply(this, arguments), tk); };
+    UI.hudOther = function (tk) { return inject(oth0.apply(this, arguments), tk); };
+    UI.hudClick = function (e) {
+      const b = e && e.target && e.target.closest && e.target.closest('[data-th="atstab"]');
+      if (b && AtStab.on()) { AtStab.start(tok(b.dataset.src), tok(b.dataset.tid)); return; }
+      return hc0.apply(this, arguments);
+    };
+    /* roda BG3: "Estabilizar" só quando há aliado caído ao lado */
+    if (typeof Wheel !== 'undefined') {
+      const it0 = Wheel.items, rd0 = Wheel.render;
+      Wheel.items = function (level) {
+        const lv = level || 'root', tk = this.tk;
+        if (lv === 'atstab') { const L = AtStab.targets(tk); return L.length ? L.map(t => AtStab.wheelItem(this, tk, t, t.name)) : [{ id: 'none', ic: 'info', lab: 'Ninguém caído ao lado', sub: '', c: { k: null, why: '' } }]; }
+        const out = it0.apply(this, arguments);
+        if (lv !== 'root' || !AtStab.on() || !tk || !Array.isArray(out) || !AtStab.canHeal(tk)) return out;
+        const L = AtStab.targets(tk); if (!L.length) return out;
+        const it = L.length === 1 ? AtStab.wheelItem(this, tk, L[0], 'Estabilizar') : { id: 'atstab', ic: 'heart', lab: 'Estabilizar', sub: `${L.length} caídos · ${AtStab.costTxt(tk)}`, c: { k: null, why: '' }, go: 'atstab', kc: '#6ee09a' };
+        if (L.length === 1) it.id = 'atstab';
+        const at = out.findIndex(x => x.id === 'sheet'); out.splice(at >= 0 ? at : out.length, 0, it);
+        return out;
+      };
+      Wheel.render = function () {
+        const r = rd0.apply(this, arguments);
+        if (this.el && (this.stack[this.stack.length - 1] || '') === 'atstab') { const core = this.el.querySelector('.wh-core b'); if (core) core.textContent = 'Estabilizar'; }
+        return r;
+      };
+    }
+  }
+};
+window.AtStab = AtStab;
+AtStab.init();
+
+/* ATENEUS-CURA-CONDICOES v1 */
+/* Ateneus: Apodrecendo e Contaminado barram a cura (p.326), Sangrando pesa a cada deslocamento (p.327). */
+const AtCura = {
+  ctx: null, pend: null, lift: null,
+  on() { return !!(S.sys && S.sys.id === 'ateneus'); },
+  /** A condição que impede esta cura (null = pode curar). src 'power' = a cura vem de um poder. */
+  blocker(tk, src) {
+    if (!tk) return null;
+    const lift = this.lift && this.lift.tid === tk.id ? this.lift.ids : null;
+    if (Conds.has(tk, 'apodrecendo') && !(lift && lift.includes('apodrecendo'))) return 'apodrecendo';
+    if (src === 'power' && Conds.has(tk, 'contaminado') && !(lift && lift.includes('contaminado'))) return 'contaminado';
+    return null;
+  },
+  /** O poder desta linha encerra Apodrecendo/Contaminado no alvo? Então a cura dele vale (Ampliar 6, Sarar). */
+  lifts(r, t) {
+    if (!r || !t || !(r.heal || r.up1 || r.hot)) return [];
+    const ids = ['apodrecendo', 'contaminado'].filter(id => Conds.has(t, id)), out = new Set();
+    if (r.clearAll) ids.forEach(id => out.add(id));
+    if (Array.isArray(r.clear)) ids.filter(id => r.clear.includes(id)).forEach(id => out.add(id));
+    if (Array.isArray(r.clearAny)) { const id = r.clearAny.find(k => k !== 'sangrando' && Conds.has(t, k)); if (ids.includes(id)) out.add(id); }
+    return [...out];
+  },
+  blocked(tk, b, amount) {
+    const nm = AT.name(tk), n = Math.floor(num(amount, 0));
+    FX.float(tk, b === 'apodrecendo' ? 'Apodrecendo: sem cura' : 'Contaminado: sem cura', '#8bd35a', 14);
+    Log.sys(b === 'apodrecendo'
+      ? `${nm} está Apodrecendo e não recupera PV: a cura de ${n} não vale. Tire a condição antes, se o efeito a encerra.`
+      : `${nm} está Contaminado: cura de poder não vale até o fim da cena (a de ${n} não entrou).`);
+  },
+  /* ---------- Sangrando: 1d4 por grau a cada deslocamento no próprio turno ---------- */
+  bleed(tk) {
+    if (!this.on() || Net.player || !tk) return;
+    const s = Conds.get(tk, 'sangrando'); if (!s || !AT.inCombat(tk)) return;
+    const e = Combat.current(); if (!e || e.tid !== tk.id) return;
+    const moved = num(e.moved, 0); if (!(moved > num(e.bledM, 0) + 1e-6)) return;
+    /* um deslocamento = um "Andar" pago; sem a economia de ações, cada trecho do tamanho do deslocamento */
+    const eco = typeof Eco !== 'undefined' && Eco.on() && Eco.pip() && Eco.enforced(tk);
+    let walks;
+    const spd = Actor.speed(tk), byLen = spd > 0 ? Math.ceil(moved / spd - 1e-6) : 1;
+    /* com a economia, conta o Andar pago, mas não mais do que o andado de fato (Andar pago antes de mover) */
+    if (eco) walks = Math.min(num(e.walk, 0), byLen);
+    else walks = byLen;
+    const n = walks - num(e.bledW, 0);
+    e.bledM = moved;
+    if (!(n > 0)) return;
+    e.bledW = walks;
+    const d = Dice.roll(`${n * (s.v || 1)}d4`);
+    Rules.applyDamage(tk.id, d.total, { noHist: true, label: n > 1 ? `Sangrando ao se mover (${n} deslocamentos)` : 'Sangrando ao se mover' });
+  }
+};
+window.AtCura = AtCura;
+{
+  /* toda cura passa por aqui: Apodrecendo barra qualquer uma, Contaminado barra a que vem de poder */
+  const h0 = Rules.heal;
+  Rules.heal = function (tid, amount, o = {}) {
+    if (!AtCura.on() || (o && o.force)) return h0.apply(this, arguments);
+    const tk = tok(tid); if (!tk || !(num(amount, 0) > 0)) return h0.apply(this, arguments);
+    const src = (o && o.power) || AtCura.ctx === 'power' ? 'power' : null, b = AtCura.blocker(tk, src);
+    if (!b) {
+      if (!src && Conds.has(tk, 'contaminado') && typeof UI !== 'undefined' && UI.toast) UI.toast(`${tk.name} está Contaminado: se essa cura vem de um poder, ela não vale até o fim da cena.`);
+      return h0.apply(this, arguments);
+    }
+    if (AtCura.pend) AtCura.pend.push(b);
+    AtCura.blocked(tk, b, amount);
+    return { got: 0, blocked: b };
+  };
+  /* efeitos de poder (AtFx): a cura é de poder; se o mesmo poder encerra a condição, a cura dele vale */
+  const ar0 = AtFx.applyRow;
+  AtFx.applyRow = function (fx, r) {
+    if (!AtCura.on() || !r) return ar0.apply(this, arguments);
+    const pc = AtCura.ctx, pp = AtCura.pend, pl = AtCura.lift, t = tok(r.tid);
+    AtCura.ctx = 'power'; AtCura.pend = [];
+    let said, P;
+    try { const ids = AtCura.lifts(r, t); AtCura.lift = ids.length ? { tid: t.id, ids } : null; said = ar0.apply(this, arguments); }
+    finally { P = AtCura.pend; AtCura.pend = pp; AtCura.ctx = pc; AtCura.lift = pl; }
+    if (P.length && Array.isArray(said)) {
+      const lab = P[P.length - 1] === 'apodrecendo' ? 'Apodrecendo' : 'Contaminado';
+      for (let i = 0; i < said.length; i++) if (/^(cura \d+ PV|fica com 1 PV|recupera \d+ PV \(fora de combate, de uma vez\))$/.test(said[i])) said[i] = `${said[i]} (não vale: ${lab})`;
+    }
+    return said;
+  };
+  /* cura por turno de poder (AtFx.turnStart): é de poder; a linha "recupera N PV" some quando não valeu */
+  const fts0 = AtFx.turnStart;
+  AtFx.turnStart = function (tk) {
+    if (!AtCura.on()) return fts0.apply(this, arguments);
+    const pc = AtCura.ctx, pp = AtCura.pend, ls = Log.sys; AtCura.ctx = 'power'; AtCura.pend = [];
+    Log.sys = function (text) {
+      if (AtCura.pend && AtCura.pend.length && /recupera \d+ PV \(/.test(String(text))) { AtCura.pend = []; return null; }
+      return ls.apply(this, arguments);
+    };
+    try { return fts0.apply(this, arguments); } finally { Log.sys = ls; AtCura.ctx = pc; AtCura.pend = pp; }
+  };
+  /* Sangrando: o gancho antigo só pesava uma vez (a trava e.bledMove nunca era zerada) */
+  const sys = Systems.get('ateneus');
+  if (sys && sys.hooks) sys.hooks.onMove = function (api, tk) { AtCura.bleed(tk); };
+  const ts0 = AT.turnStart;
+  AT.turnStart = function (tk, e) { if (e) { e.bledW = 0; e.bledM = 0; } return ts0.apply(this, arguments); };
+  /* movimento que chega pela rede (o jogador anda no celular): o mestre confere quando o combate muda */
+  Bus.on('combat', () => {
+    if (!AtCura.on() || Net.player) return;
+    try { const e = Combat.current(), t = e && tok(e.tid); if (t && Conds.has(t, 'sangrando')) AtCura.bleed(t); } catch (err) { console.warn('sangrando', err); }
+  });
+}
+/* ATENEUS-CURA-CONDICOES fim */
+/* ATENEUS-CURA-FICHA v1 */
+/* Ficha Ateneus embutida: o botão Curar do app é cura comum. Apodrecendo a barra; a cura encerra Sangrando
+   e acorda quem caiu (p.269 e p.327). Só mexe pelo lado do grid (AtApp.push); o app não é recomprimido. */
+{
+  const pu0 = AtApp.push;
+  if (typeof pu0 === 'function' && typeof AtCura !== 'undefined') AtApp.push = function (ch, f, isNew) {
+    let tk = null, b = null, bm = null;
+    try { if (AtCura.on() && !isNew) { tk = this.tok(ch); if (tk) { const h = Actor.hp(tk); b = h.v; bm = h.max; } } } catch { tk = null; }
+    const r = pu0.apply(this, arguments);
+    if (!tk || b == null) return r;
+    try {
+      const hp = Actor.res(tk).hp, h = Actor.hp(tk);
+      if (!hp || !(num(hp.v) > b) || h.max !== bm) return r;
+      const e = (f && f.estado) || {};
+      if (Conds.has(tk, 'apodrecendo')) {
+        const got = num(hp.v) - b; hp.v = b; e.pv = b; AtCura.blocked(tk, 'apodrecendo', got);
+      } else {
+        hook('healed', tk, b);
+        this.pull(ch, f);
+      }
+      Store.mark(); R.req(); Bus.emit('tokens');
+    } catch (err) { console.warn('cura pela ficha', err); }
+    return r;
+  };
+}
 
 /* ===== CastFX (pacote visual) ===== */
 /* ============================================================
@@ -31267,7 +31607,7 @@ const RX = {
   },
   /** Ateneus: Bloquear e Contra-atacar (regras do módulo) e poderes de reação com gatilho escrito. */
   fromAt(tk, ch, add) {
-    if (AtUI.bloq(tk) > 0) add({ key: 'atblk', n: `Bloquear −${AtUI.bloq(tk)}`, d: 'Reduz o dano do golpe em Resistência + Bloquear do escudo.', trig: 'hit', needDmg: true, run: (o) => { AtUI.run({ k: 'atblk', mid: o.mid, ri: o.ri }); return Promise.resolve(true); } });
+    if (AtUI.bloq(tk) > 0) add({ key: 'atblk', n: `Bloquear −${AtUI.bloq(tk)}`, d: 'Reduz o dano do golpe em Resistência + Bloquear do escudo (+2 com arma Defensiva e +2 com armadura Robusta).', trig: 'hit', needDmg: true, run: (o) => { AtUI.run({ k: 'atblk', mid: o.mid, ri: o.ri }); return Promise.resolve(true); } });
     if (ch && (ch.atk || []).some(a => a.kind !== 'ranged' && a.kind !== 'save')) add({ key: 'atctr', n: 'Contra-atacar', d: 'Um ataque contra quem errou, com 1 desvantagem, fora dos ataques múltiplos.', trig: 'miss', melee: true, noPower: true, run: (o) => { const m = Log.find(o.mid); if (!m) return Promise.resolve(false); /* na tela do mestre o módulo já gasta a reação antes do golpe; a trava de ações não pode recusar o próprio golpe */ const E = typeof Eco !== 'undefined' && !Net.player ? Eco : null, was = E && E.cur; if (E && !was) E.cur = { g: { ok: true }, o: { label: 'Contra-atacar' } }; try { AtUI.counter(m, o.ri); } finally { if (E && !was) E.cur = null; } return Promise.resolve(!!(m.rows[o.ri] && m.rows[o.ri].ctr)); } });
     (ch && ch.pw || []).forEach((p, pi) => {
       if (p.acts !== 'reação') return;
@@ -31571,11 +31911,1553 @@ Bus.on('tokens', () => RX.laterMoves());
 Bus.on('combat', () => { const cur = Combat.current(), id = cur ? cur.id : null; if (id !== RX._eid) { RX._eid = id; RX.expire(); RX.snapPos(); } RX.paint(); });
 document.addEventListener('click', e => RX.click(e), true);
 
+/* ATENEUS-IMPETO-ESTADOS v1 */
+/* ============================================================
+   Ateneus: os estados das barras pesam de verdade e saem à mão.
+   Livro p.181 (Tabela 10-8): Ofegante -1 e Esgotado -2 nos testes de Corpo e de
+   Concentração; Esgotado com 1 desvantagem nos testes feitos como reação; Vazio
+   sem Ruptura e com 1 desvantagem em Vontade. p.327: o estado depende só do
+   número da barra e acaba quando ele muda.
+   Tirar à mão: res.imp.dis / res.sat.dis = { at, ids }. Vale só enquanto o
+   número da barra continuar o mesmo (at); qualquer mudança apaga e o estado
+   volta, se ainda couber. Fica no recurso do personagem (ou do token sem
+   ligação), então sincroniza com a mesa. As condições guardadas (conds) não mudam.
+   ============================================================ */
+const AtOff = {
+  BAR: { ofeg: 'imp', esgot: 'imp', vazio: 'imp', transb: 'sat', instav: 'sat', satur: 'sat' },
+  /* partes que a Ficha Ateneus põe nos totais: o grid aplica o estado vivo na hora da rolagem */
+  ROT: new Set(['Ofegante', 'Esgotado', 'Transbordando']),
+  /* vantagens e desvantagens do app que vêm dos estados das barras (o grid já conta) */
+  SRC: new Set(['Ofegante', 'Esgotado', 'Vazio', 'Transbordando', 'Instável', 'Saturado']),
+  raw: null, _rx: new Map(), _ps: null,
+  on() { return !!(S.sys && S.sys.id === 'ateneus'); },
+  key(tk, bar) { if (bar === 'imp') { const im = AT.imp(tk); return `${im.v}:${im.t}:${im.max}`; } const s = AT.sat(tk); return `${s.v}:${s.max}`; },
+  /** Estados tirados à mão que ainda valem (o de um número que já mudou é apagado). */
+  list(tk, bar) {
+    if (!tk) return [];
+    const r = Actor.res(tk)[bar], d = r && r.dis; if (!d) return [];
+    if (typeof d !== 'object' || !Array.isArray(d.ids) || d.at !== this.key(tk, bar)) { delete r.dis; return []; }
+    return d.ids;
+  },
+  off(tk, id) { const bar = this.BAR[id]; return !!(bar && this.list(tk, bar).includes(id)); },
+  /** Estados que a barra pede agora, mas foram tirados à mão. */
+  hidden(tk) {
+    if (!tk || !this.raw) return [];
+    const imp = this.list(tk, 'imp'), sat = this.list(tk, 'sat'); if (!imp.length && !sat.length) return [];
+    let L = []; try { L = this.raw.call(AT, tk) || []; } catch (e) { L = []; }
+    return L.filter(c => imp.includes(c.id) || sat.includes(c.id)).map(c => c.id);
+  },
+  can(tk) { return !!tk && (!Net.player || Net.canControl(tk)); },
+  /** Tira (on = true) ou devolve um estado de barra. */
+  set(tk, id, on) {
+    const bar = this.BAR[id]; if (!bar || !tk || !this.on()) return false;
+    if (!this.can(tk)) { UI.toast('Só quem controla o personagem, ou o mestre, tira esse estado.', 'bad'); return false; }
+    const res = Actor.res(tk), r = (res[bar] ||= bar === 'imp' ? { v: 0, max: 0, t: 0 } : { v: 0, max: 0 });
+    const ids = this.list(tk, bar).filter(x => x !== id); if (on) ids.push(id);
+    if (ids.length) r.dis = { at: this.key(tk, bar), ids }; else delete r.dis;
+    const d = Conds.def(id), who = tk.name || (Actor.ch(tk) || {}).name || '';
+    Log.sys(on ? `${who}: ${d.label} tirado à mão. Volta sozinho quando a barra de ${bar === 'imp' ? 'Ímpeto' : 'Saturação'} mudar.` : `${who}: ${d.label} de volta.`);
+    Store.mark(); if (R.req) R.req(); Bus.emit('tokens');
+    return true;
+  },
+  /** Chips dos estados tirados à mão (apagados, com o botão de voltar). */
+  chips(tk, ed) {
+    const H = this.hidden(tk); if (!H.length) return '';
+    return H.map(id => { const d = Conds.def(id); return `<span class="cchip auto" style="opacity:.6" title="Tirado à mão: volta sozinho quando a barra mudar">${Icons.condSvg(id, d.color)}${esc(d.label)} (tirado)${ed ? `<button data-th="rsauto" data-c="${esc(id)}" aria-label="Voltar ${esc(d.label)}" title="Voltar o estado">${icon('undo', 'sm')}</button>` : ''}</span>`; }).join('');
+  },
+  /** Personagem sem token no mapa: as barras ficam na ficha. */
+  /** Apaga na hora o tirado à mão de um número que mudou (senão, se o número voltar ao mesmo valor, o tirado ressuscitaria). */
+  touch(x) {
+    if (!x) return;
+    const r = (x.res && !('x' in x) ? x.res : null) || (() => { try { return Actor.res(x); } catch (e) { return null; } })();
+    const has = R => !!(R && ((R.imp && R.imp.dis) || (R.sat && R.sat.dis)));
+    if (r && !has(r)) return;
+    const t = (S.camp && (S.camp.chars || []).includes(x)) ? this.ref(x) : x;
+    try { this.list(t, 'imp'); this.list(t, 'sat'); } catch (e) { /* ok */ }
+  },
+  sweep() {
+    if (!this.on() || !S.camp) return;
+    for (const t of (S.scene && S.scene.tokens) || []) this.touch(t);
+    for (const c of S.camp.chars || []) this.touch(c);
+  },
+  pseudo(ch) { return ch ? { id: '', char: ch.id, link: false, name: ch.name, res: (ch.res ||= {}), conds: [] } : null; },
+  ref(ch) { return (typeof AtApp !== 'undefined' && AtApp.tok(ch)) || this.pseudo(ch); },
+  enter(tk) { if (tk && tk.id) this._rx.set(tk.id, (this._rx.get(tk.id) || 0) + 1); },
+  leave(tk) { if (!tk || !tk.id) return; const n = (this._rx.get(tk.id) || 0) - 1; if (n > 0) this._rx.set(tk.id, n); else this._rx.delete(tk.id); },
+  /** O token está rolando como reação agora (neste aparelho). Também serve para tirar a reação da conta de ataques múltiplos. */
+  reacting(tk) { return !!(tk && tk.id && this._rx.has(tk.id)); },
+  /** Totais da Ficha Ateneus sem os estados das barras. */
+  strip(ch, R0) {
+    const vo = ch && ch.vo; if (!vo || !R0) return;
+    for (const p of R0.pericias || []) {
+      const id = AtApp.skillId(p.nome); if (!id || vo[id] == null) continue;
+      const d = (p.partes || []).filter(x => x && this.ROT.has(x.rot)).reduce((a, x) => a + num(x.v, 0), 0);
+      if (d) vo[id] = num(vo[id], 0) - d;
+    }
+  }
+};
+window.AtOff = AtOff;
+(function () {
+  if (typeof AT === 'undefined' || typeof Rules === 'undefined') return;
+  /* estados tirados à mão somem das contas (Actor.allConds, hasState, Ruptura, Saturado) */
+  const st0 = AT.states; AtOff.raw = st0;
+  AT.states = function (tk) {
+    const L = st0.call(this, tk); if (!L || !L.length || !tk) return L;
+    let imp, sat; try { imp = AtOff.list(tk, 'imp'); sat = AtOff.list(tk, 'sat'); } catch (e) { return L; }
+    if (!imp.length && !sat.length) return L;
+    return L.filter(c => !imp.includes(c.id) && !sat.includes(c.id));
+  };
+  /* perícia com o grupo nas tags (corpo, expl, inv, social): o "on: 'corpo'" das condições passa a valer */
+  const ci0 = Rules.checkInfo;
+  Rules.checkInfo = function (kind, id) {
+    const r = ci0.apply(this, arguments);
+    if (kind === 'skill' && r && Array.isArray(r.tags) && AtOff.on()) { const s = (S.sys.skills || []).find(x => x.id === id); if (s && s.group && !r.tags.includes(s.group)) r.tags = r.tags.concat(s.group); }
+    return r;
+  };
+  /* teste feito como reação leva a tag 'reaction'; rolagem sem token usa as barras da ficha */
+  const ef0 = Rules.effects;
+  Rules.effects = function (tk, tags, role = 'self', other = null) {
+    if (role === 'self' && AtOff.on()) {
+      if (!tk && AtOff._ps) tk = AtOff._ps;
+      else if (tk && AtOff.reacting(tk) && Array.isArray(tags) && !tags.includes('reaction')) tags = tags.concat('reaction');
+    }
+    return ef0.call(this, tk, tags, role, other);
+  };
+  const rc0 = Rules.rollCheck;
+  Rules.rollCheck = function (source, kind, id, o) {
+    let ps = null;
+    try { if (AtOff.on() && source && S.scene) { const s = this.src(source); if (!s.tk && s.ch && s.ch.kind === 'pc') ps = AtOff.pseudo(s.ch); } } catch (e) { ps = null; }
+    if (!ps) return rc0.apply(this, arguments);
+    const was = AtOff._ps; AtOff._ps = ps;
+    try { return rc0.apply(this, arguments); } finally { AtOff._ps = was; }
+  };
+  /* reações: Contra-atacar, cartões de reação e poderes de reação */
+  if (typeof AtUI !== 'undefined' && AtUI.counter) {
+    const co0 = AtUI.counter;
+    AtUI.counter = function (m, i) { const r = m && m.rows && m.rows[i], tg = r && tok(r.tid); AtOff.enter(tg); try { return co0.apply(this, arguments); } finally { AtOff.leave(tg); } };
+  }
+  if (typeof RX !== 'undefined' && RX.answer) {
+    const an0 = RX.answer;
+    RX.answer = async function (mid, k) { const m = Log.find(mid), tk = m && m.tid ? tok(m.tid) : null; AtOff.enter(tk); try { return await an0.apply(this, arguments); } finally { AtOff.leave(tk); } };
+  }
+  const up0 = AT.usePower;
+  AT.usePower = function (tk, ch, pi, o) {
+    let p = null; try { p = pi && typeof pi === 'object' ? pi : ((ch && ch.pw) || [])[pi]; } catch (e) { p = null; }
+    if (!tk || !p || !AtOff.on() || !/rea[cç][aã]o/i.test(String(p.acts || ''))) return up0.apply(this, arguments);
+    AtOff.enter(tk); let r;
+    try { r = up0.apply(this, arguments); } catch (e) { AtOff.leave(tk); throw e; }
+    Promise.resolve(r).then(() => AtOff.leave(tk), () => AtOff.leave(tk));
+    return r;
+  };
+  /* gasto, ganho, perda e descanso: o tirado à mão de um número que mudou se apaga na hora */
+  for (const k of ['gain', 'spend', 'lose']) {
+    const f0 = AT[k]; if (typeof f0 !== 'function') continue;
+    AT[k] = function (tk) { try { return f0.apply(this, arguments); } finally { AtOff.touch(tk); } };
+  }
+  const rs0 = Rules.rest;
+  if (typeof rs0 === 'function') Rules.rest = function (ch) { try { return rs0.apply(this, arguments); } finally { AtOff.touch(ch); AtOff.sweep(); } };
+  /* escritas diretas na barra (HUD, Jornada, Crenças) passam por aqui quando a mesa avisa */
+  if (typeof Bus !== 'undefined') Bus.on('tokens chars', () => { try { AtOff.sweep(); } catch (e) { /* ok */ } });
+  /* Ofegante e Esgotado juntos: a conta já usa só o pior (−2); a nota mostra só ele */
+  const ef1 = Rules.effects;
+  Rules.effects = function () {
+    const out = ef1.apply(this, arguments);
+    try { if (AtOff.on() && out && Array.isArray(out.notes) && out.notes.some(n => /^Esgotado [−-]/.test(n))) out.notes = out.notes.filter(n => !/^Ofegante [−-]\d/.test(n)); } catch (e) { /* ok */ }
+    return out;
+  };
+  /* Ficha Ateneus: sem conta dobrada nem número velho dos estados das barras */
+  if (typeof AtApp !== 'undefined') {
+    const dv0 = AtApp.derive;
+    AtApp.derive = function (ch, f, R0, w) { const out = dv0.apply(this, arguments); try { AtOff.strip(ch, R0); } catch (e) { console.warn('Ateneus: estados das barras na ficha', e); } return out; };
+    const pu0 = AtApp.push;
+    if (typeof pu0 === 'function') AtApp.push = function (ch) { try { return pu0.apply(this, arguments); } finally { AtOff.touch(ch); } };
+    const net0 = AtApp.net;
+    AtApp.net = function (f) {
+      if (!f || typeof f !== 'object') return net0.apply(this, arguments);
+      const k = L => Array.isArray(L) ? L.filter(e => !(e && AtOff.SRC.has(e.fonte))) : L;
+      return net0.call(this, Object.assign({}, f, { vant: k(f.vant), desv: k(f.desv) }));
+    };
+  }
+})();
+
+
+/* ATENEUS-IMPETO-FICHA-APP v1 */
+/* Ficha Ateneus embutida: os estados tirados à mão no grid também somem do app
+   (números e chips), e o app ganha o X e o botão de voltar nos chips do Ímpeto e
+   da Saturação. O ATAPP_B64 não muda: o texto do app é ajustado na primeira
+   abertura. Cada grupo confere a própria âncora; sem ela, fica como estava. */
+(function () {
+  if (typeof AtApp === 'undefined' || typeof AtOff === 'undefined') return;
+  const OFF = id => `!(window.__atgOff && window.__atgOff('${id}'))`;
+  const CALC = [["ofegante: impA <= R.imp.max / 2, esgotado: impA <= R.imp.max / 4, vazio: impA <= 0,", "ofegante: impA <= R.imp.max / 2 && @OFF(ofeg), esgotado: impA <= R.imp.max / 4 && @OFF(esgot), vazio: impA <= 0 && @OFF(vazio),"], ["transbordando: satA > R.sat.max / 2, instavel: satA > R.sat.max * 0.75, saturado: satA >= R.sat.max,", "transbordando: satA > R.sat.max / 2 && @OFF(transb), instavel: satA > R.sat.max * 0.75 && @OFF(instav), saturado: satA >= R.sat.max && @OFF(satur),"], ["ofegante: impAtual <= impMaxAprox / 2, meioImpeto:", "ofegante: impAtual <= impMaxAprox / 2 && @OFF(ofeg), meioImpeto:"], ["transbordando: (est.sat || 0) + (+est.trava || 0) > satBar / 2, instavel: (est.sat || 0) + (+est.trava || 0) > satBar * 0.75,", "transbordando: (est.sat || 0) + (+est.trava || 0) > satBar / 2 && @OFF(transb), instavel: (est.sat || 0) + (+est.trava || 0) > satBar * 0.75 && @OFF(instav),"], ["if (R.estados.ofegante && (p.grupo === 'Corpo' || p.nome === 'Concentração')) partes.push(", "if ((R.estados.ofegante || R.estados.esgotado) && (p.grupo === 'Corpo' || p.nome === 'Concentração')) partes.push("]], CHIPS = [["${e.vazio ? '<span class=\"chip i\">Vazio</span>' : e.esgotado ? '<span class=\"chip i\">Esgotado</span>' : e.ofegante ? '<span class=\"chip i\">Ofegante</span>' : ''}", "${(window.__atgChips && window.__atgChips('imp', e)) ?? (e.vazio ? '<span class=\"chip i\">Vazio</span>' : e.esgotado ? '<span class=\"chip i\">Esgotado</span>' : e.ofegante ? '<span class=\"chip i\">Ofegante</span>' : '')}"], ["${e.saturado ? '<span class=\"chip s\">Saturado: nenhum poder, +1 Exaustão</span>' : e.instavel ? '<span class=\"chip s\">Instável</span>' : e.transbordando ? '<span class=\"chip s\">Transbordando</span>' : ''}", "${(window.__atgChips && window.__atgChips('sat', e)) ?? (e.saturado ? '<span class=\"chip s\">Saturado: nenhum poder, +1 Exaustão</span>' : e.instavel ? '<span class=\"chip s\">Instável</span>' : e.transbordando ? '<span class=\"chip s\">Transbordando</span>' : '')}"]];
+  const PRE = '<script>window.__atgOff = function (id) { try { return !!parent.AtOff.appOff(window, id); } catch (e) { return false; } };\nwindow.__atgChips = function (bar, e) { try { return parent.AtOff.appChips(window, bar, e); } catch (er) { return null; } };<\/script>';
+  const POST = '<script>(function () { try { ACOES.atgOff = function (x) { try { parent.AtOff.appSet(window, x, true); } catch (e) { } }; ACOES.atgOn = function (x) { try { parent.AtOff.appSet(window, x, false); } catch (e) { } }; } catch (e) { } })();<\/script>';
+  const once = (t, a) => t.split(a).length === 2;
+  AtOff.appHtml = function (txt) {
+    if (typeof txt !== 'string' || txt.includes('window.__atgOff')) return txt;
+    if (!once(txt, '<!--ATG-PRE-->') || !once(txt, '<!--ATG-POST-->')) { console.warn('Ateneus: Ficha sem as marcas ATG; abre sem o tirar à mão'); return txt; }
+    let t = txt, calc = false, chips = false;
+    if (CALC.every(([a]) => once(t, a))) { for (const [a, b] of CALC) t = t.split(a).join(b.replace(/@OFF\((\w+)\)/g, (m, id) => OFF(id))); calc = true; }
+    if (CHIPS.every(([a]) => once(t, a))) { for (const [a, b] of CHIPS) t = t.split(a).join(b); chips = true; }
+    if (!calc && !chips) { console.warn('Ateneus: Ficha mudou; abre sem o tirar à mão'); return txt; }
+    t = t.replace('<!--ATG-PRE-->', '<!--ATG-PRE-->' + PRE).replace('<!--ATG-POST-->', POST + '<!--ATG-POST-->');
+    this._fix = { calc, chips };
+    return t;
+  };
+  const L = {
+    imp: [['vazio', 'vazio', 'Vazio', 'Vazio'], ['esgot', 'esgotado', 'Esgotado', 'Esgotado'], ['ofeg', 'ofegante', 'Ofegante', 'Ofegante']],
+    sat: [['satur', 'saturado', 'Saturado: nenhum poder, +1 Exaustão', 'Saturado'], ['instav', 'instavel', 'Instável', 'Instável'], ['transb', 'transbordando', 'Transbordando', 'Transbordando']]
+  };
+  AtOff.appRef = function (w) { const c = AtApp.cur; if (!c || !c.ch || !c.f || c.f.contentWindow !== w) return null; return this.ref(c.ch); };
+  AtOff.appOff = function (w, id) { try { if (!this.on()) return false; const r = this.appRef(w); return !!r && this.off(r, id); } catch (e) { return false; } };
+  AtOff.appChips = function (w, bar, e) {
+    const list = L[bar] || [], cls = bar === 'imp' ? 'i' : 's', e0 = e || {}, top = list.find(x => e0[x[1]]);
+    let r = null; try { r = this.on() ? this.appRef(w) : null; } catch (er) { r = null; }
+    if (!r) return top ? `<span class="chip ${cls}">${top[2]}</span>` : '';
+    const ed = this.can(r), bs = 'all:unset;cursor:pointer;margin-left:6px;padding:0 4px;font-weight:700';
+    let h = top ? `<span class="chip ${cls}">${top[2]}${ed ? `<button type="button" data-a="atgOff" data-x="${top[0]}" style="${bs}" aria-label="Tirar ${top[3]} à mão" title="Tirar à mão: volta sozinho quando a barra mudar">×</button>` : ''}</span>` : '';
+    const H = this.hidden(r);
+    for (const x of list) if (H.includes(x[0])) h += `<span class="chip ${cls}" style="opacity:.6" title="Tirado à mão: volta sozinho quando a barra mudar">${x[3]} (tirado)${ed ? `<button type="button" data-a="atgOn" data-x="${x[0]}" style="${bs}" aria-label="Voltar ${x[3]}" title="Voltar o estado">↺</button>` : ''}</span>`;
+    return h;
+  };
+  AtOff.appSet = function (w, id, on) { const r = this.appRef(w); if (r) this.set(r, id, on); };
+  /* tirado ou devolvido em outra tela: a ficha aberta redesenha */
+  AtOff.appSync = function () {
+    const c = AtApp.cur; if (!c || !c.w || !this._fix || !this.on()) return;
+    let sig = ''; try { const r = this.ref(c.ch); sig = JSON.stringify([this.list(r, 'imp'), this.list(r, 'sat')]); } catch (e) { return; }
+    if (c._offSig === undefined) { c._offSig = sig; return; }
+    if (sig === c._offSig) return; c._offSig = sig;
+    const a = c.w.document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { c.dirty = true; return; }
+    try { c.w.render(); } catch (e) { }
+  };
+  const doc0 = AtApp.doc;
+  AtApp.doc = function (ch) {
+    if (!this._offHtml && typeof this.html0 === 'string') { try { this.html0 = AtOff.appHtml(this.html0); } catch (e) { console.warn('Ateneus: ajuste da Ficha', e); } this._offHtml = true; }
+    return doc0.apply(this, arguments);
+  };
+  Bus.on('tokens chars', () => { clearTimeout(AtOff._at); AtOff._at = setTimeout(() => { try { AtOff.appSync(); } catch (e) { } }, 80); });
+})();
+
 function fatal(err) {
   console.error(err);
   const st = document.getElementById('stage');
   if (st) st.insertAdjacentHTML('beforeend', `<div class="empty" style="position:absolute;left:16px;right:16px;top:40%;background:var(--surface)">Não consegui abrir o tabuleiro: ${esc(err && err.message || err)}. Recarregue a página; se continuar, exporte a campanha pela aba Cena.</div>`);
 }
+/* ATENEUS-DESCANSOS v1 */
+/* ============================================================
+   Ateneus: os três descansos como o Livro de Regras manda (p.268 e p.271).
+   - Fôlego: metade do Ímpeto máximo e −2 de Saturação. Só um entre dois
+     descansos longos (Acampamento ou Refúgio): o segundo não devolve nada.
+     Marca em ch.f.folUsado (vai junto com o personagem para a mesa online).
+   - Acampamento: vale como um Fôlego e libera o próximo. No fim, o Ferimento
+     que ninguém tratou vira a Cicatriz do mesmo nome (tratar = tirar o Ferimento
+     antes, Medicina CD 16).
+   - Refúgio: o personagem fica inteiro. Saem todas as condições temporárias
+     (as do Ateneus e os efeitos de poder com duração); as Cicatrizes ficam, e os
+     Ferimentos são tratados pelos curandeiros. Vale também para o token do
+     personagem que está sem ligação com a ficha.
+   - Corroído: sai num Fôlego (ou Acampamento) de quem está sem armadura.
+   - A Ficha Ateneus (app) recebe o resultado na hora (PV, Ímpeto, Saturação,
+     condições, Exaustão, Cicatrizes), sem devolver à mesa o estado de antes.
+   Só roda no Ateneus. Os outros sistemas usam o Rules.rest de sempre.
+   ============================================================ */
+const AtRest = {
+  on() { return !!(S.sys && S.sys.id === 'ateneus'); },
+  LONG: ['acamp', 'refugio'],
+  /* nomes dos descansos no app → ids do grid */
+  APP: { folego: 'folego', acampamento: 'acamp', acamp: 'acamp', refugio: 'refugio' },
+  used(ch) { return !!(ch && ch.f && ch.f.folUsado); },
+  lab(id) { const d = S.sys && S.sys._cond && S.sys._cond.get(id); return d ? d.label : id; },
+  /** condição guardada que o Refúgio encerra (as Cicatrizes e as condições criadas pelo mestre ficam) */
+  temp(c) {
+    if (!c || !c.id) return false;
+    const id = String(c.id);
+    if (id.startsWith('cic_')) return false;
+    if (id.startsWith('fx:')) { const d = c.d || {}; return !!(c.r || c.until || c.conc || c.end || d.atfx || d.hot || d.tec || d.once); }
+    const d = S.sys && S.sys._cond && S.sys._cond.get(id);
+    return !!(d && !d.auto && !d.scar);
+  },
+  /** sem armadura? Só a Ficha Ateneus sabe com certeza (a ficha simples pode ter a Defesa escrita à mão) */
+  noArmor(ch) { const f = ch && ch.atf; if (!f || !f.equip) return null; return !f.equip.armadura; },
+  /** a Ficha Ateneus aberta com mudança que ainda não chegou à mesa vai primeiro (senão ela devolveria o estado de antes do descanso) */
+  flush(ch) {
+    if (typeof AtApp === 'undefined') return;
+    const c = AtApp.cur; if (!c || c.ch !== ch || !c.w || c.hidden || !c.pend) return;
+    try { AtApp.fromApp(c.w); } catch (e) { console.warn('Ateneus: descanso', e); }
+  },
+  _blk: [],
+  blocked(ch, restId) {
+    if (restId !== 'folego' || !this.used(ch)) return false;
+    Log.sys(`${ch.name} já aproveitou um Fôlego desde o último Acampamento ou Refúgio. Parar de novo dá tempo para beber água, mas não devolve nada.`);
+    this._blk.push(ch.name); clearTimeout(this._bt);
+    this._bt = setTimeout(() => { const L = [...new Set(this._blk)]; this._blk = []; if (L.length) UI.toast(`Fôlego sem efeito para ${L.join(', ')}: só um entre dois descansos longos.`); }, 0);
+    return true;
+  },
+  /** depois de PV, Ímpeto e Saturação (gancho 'rest' do Ateneus) */
+  after(ch, rest) {
+    if (!ch || !rest) return;
+    const id = rest.id, F = (ch.f ||= {});
+    ch.conds ||= [];
+    if (id === 'folego') F.folUsado = true;
+    if (this.LONG.includes(id)) F.folUsado = false;
+    const gone = [];
+    /* Corroído: até a armadura ser reparada, ou até um Fôlego sem armadura (o Acampamento vale como um Fôlego) */
+    if ((id === 'folego' || id === 'acamp') && ch.conds.some(c => c.id === 'corroido')) {
+      const na = this.noArmor(ch);
+      if (na === true) { ch.conds = ch.conds.filter(c => c.id !== 'corroido'); gone.push('Corroído'); Log.sys(`${ch.name} está sem armadura: o ${id === 'acamp' ? 'Acampamento' : 'Fôlego'} tira o Corroído.`); }
+      else if (na === null) Log.sys(`${ch.name} continua Corroído: sem armadura, o Fôlego tira a condição (tire à mão); com armadura, só sai quando ela for reparada.`);
+    }
+    if (id === 'acamp') this.scars(ch);
+    else if (id === 'folego' && ch.conds.some(c => String(c.id).startsWith('fer_'))) Log.sys(`${ch.name} ainda tem Ferimento sem tratar (Medicina CD 16, 1 hora e 1 Uso do Kit Médico, que dá para fazer neste Fôlego). Se continuar marcado no fim do próximo Acampamento completo, vira Cicatriz.`);
+    if (id === 'refugio') this.refugio(ch);
+    this.app(ch, id, gone);
+  },
+  /** fim do Acampamento: cada Ferimento ainda marcado vira a Cicatriz do mesmo nome */
+  scars(ch) {
+    const fer = ch.conds.filter(c => String(c.id).startsWith('fer_'));
+    for (const c of fer) {
+      const k = String(c.id).slice(4), cic = AT_CIC.find(x => x[0] === k); if (!cic) continue;
+      const n = ch.conds.filter(x => String(x.id).startsWith('cic_')).length, pend = num(ch.cicp, 0);
+      if (n + pend >= 3) { Log.sys(`Ninguém tratou o Ferimento ${cic[1]} de ${ch.name}, mas ${ch.name} já tem três Cicatrizes${pend ? ' (contando as que faltam escolher)' : ''}, o máximo. O Ferimento continua marcado: o Mestre decide o que ele vira.`); continue; }
+      ch.conds = ch.conds.filter(x => x !== c);
+      if (ch.conds.some(x => x.id === 'cic_' + k)) {
+        /* a mesma Cicatriz não acumula: fica uma para escolher, como no AT.scar */
+        ch.cicp = pend + 1;
+        Log.sys(`Ninguém tratou o Ferimento ${cic[1]} de ${ch.name} até o fim do Acampamento, e ${ch.name} já tem essa Cicatriz: a mesma não acumula. Escolha outra na ficha (seção Corpo) ou role 1d6.${n + pend + 1 >= 3 ? ' Com três, está Marcado pela Morte: a próxima queda é a última.' : ''}`);
+        continue;
+      }
+      ch.conds.push({ id: 'cic_' + k });
+      this.appScar(ch, cic[1]);
+      Log.sys(`Ninguém tratou o Ferimento ${cic[1]} de ${ch.name} até o fim do Acampamento: ele vira Cicatriz.${n + pend + 1 >= 3 ? ' Com três, está Marcado pela Morte: a próxima queda é a última.' : ''}`);
+    }
+  },
+  /** Refúgio: o personagem fica inteiro */
+  refugio(ch) {
+    const out = ch.conds.filter(c => this.temp(c));
+    ch.conds = ch.conds.filter(c => !this.temp(c));
+    const res = ch.res || {}; if (res.imp) res.imp.t = 0; if (res.hp) res.hp.t = 0;
+    if (ch.fall === 'marked') ch.fall = null; /* a Morte Heroica não volta atrás */
+    const fer = out.filter(c => String(c.id).startsWith('fer_')).map(c => this.lab(c.id).replace(/^Ferimento: /, ''));
+    const rest = out.filter(c => !String(c.id).startsWith('fer_')).map(c => (c.d && c.d.label) || this.lab(c.id));
+    if (rest.length) Log.sys(`${ch.name} sai do Refúgio sem ${[...new Set(rest)].join(', ')}.`);
+    const kept = ch.conds.filter(c => String(c.id).startsWith('fx:')).map(c => (c.d && c.d.label) || String(c.id).slice(3));
+    if (kept.length) Log.sys(`${ch.name} continua com ${[...new Set(kept)].join(', ')}: o efeito não tem duração marcada. Tire à mão se já acabou.`);
+    if (fer.length) Log.sys(`No Refúgio, os curandeiros tratam ${fer.length > 1 ? 'os Ferimentos' : 'o Ferimento'} de ${ch.name} (${fer.join(', ')}), pelo preço da cidade.`);
+    /* token do personagem sem ligação com a ficha: guarda PV, barras e condições no próprio token */
+    if (ch.kind === 'pc' && S.scene) for (const t of S.scene.tokens) if (t.char === ch.id && !t.link) this.tokRefugio(t);
+  },
+  tokRefugio(t) {
+    const sys = S.sys, rest = sys.rests.find(r => r.id === 'refugio'), R0 = t.res || {};
+    let g = null; try { g = Actor.vars(t); } catch (e) { g = null; }
+    for (const [rid, how] of Object.entries((rest && rest.restore) || {})) {
+      const r = R0[rid]; if (!r) continue;
+      const def = sys.resources.find(x => x.id === rid);
+      const ch = Actor.ch(t); let max = mxOf(r) ?? (ch && mxOf((ch.res || {})[rid]));
+      /* como o Actor.hp: sem ficha, o máximo é o guardado no token */
+      if (max == null) { try { max = ch && def && def.max && g ? Dice.calc(def.max, g) : num(r.max); } catch (e) { max = num(r.max); } }
+      if (how === 'max') r.v = max; else if (how === 'zero') r.v = 0;
+      if ('t' in r) r.t = 0;
+    }
+    if (t.conds) t.conds = t.conds.filter(c => !this.temp(c) && c.id !== 'exaustao');
+    if (t.fall === 'marked') t.fall = null;
+  },
+  /** tokens de jogador sem ficha na cena (o descanso do grupo só passa pelas fichas) */
+  loose() { return S.scene ? S.scene.tokens.filter(t => t.fac === 'pc' && !(t.char && Actor.ch(t))) : []; },
+  /* ---------- a Ficha Ateneus (app) recebe o resultado ---------- */
+  appScar(ch, nome) {
+    const f = ch.atf; if (!f) return; const e = (f.estado ||= {});
+    const L = (e.cicatrizes ||= []); if (!L.some(c => c && c.nome === nome)) L.push({ nome, nota: 'Ferimento sem tratar até o fim do Acampamento' });
+  },
+  app(ch, id, gone) {
+    if (typeof AtApp === 'undefined' || !ch.atf) return;
+    const f = ch.atf, e = (f.estado ||= {});
+    let tk = null; try { tk = AtApp.tok(ch); } catch (er) { tk = null; }
+    const ex0 = num(e.exaustao, 0);
+    try { AtApp.pull(ch, f); } catch (er) { console.warn('Ateneus: descanso na Ficha', er); }
+    if (!tk) {
+      /* sem token no mapa a ficha do app guarda as próprias condições e a Exaustão: aplica o que o descanso tira */
+      if (id === 'acamp') e.exaustao = Math.max(0, ex0 - 1);
+      if (id === 'refugio') e.exaustao = 0;
+      if (gone && gone.length) e.condicoes = (e.condicoes || []).filter(n => !gone.includes(n));
+    }
+    e.usos = 0;
+    if (id === 'refugio') {
+      const D = AtApp.D || {}, names = new Set((D.condicoes || []).map(c => c.nome));
+      e.condicoes = (e.condicoes || []).filter(n => !names.has(n));
+      e.trava = 0; e.pvTemp = 0; e.impBat = 0;
+    }
+    /* ficha aberta: o app abre o estado novo agora (o sync não precisa desfazer nada) */
+    const c = AtApp.cur;
+    if (c && c.ch === ch && c.w && !c.hidden) { try { const g = deep(f); c.sig = canon(f); c.w.__atgLoad(JSON.stringify(g), true); } catch (er) { } }
+  },
+  /** botão de descanso dentro da Ficha Ateneus: usa o descanso da mesa */
+  fromApp(w, x) {
+    if (!this.on() || typeof AtApp === 'undefined') return false;
+    const c = AtApp.cur; if (!c || c.w !== w || !c.ch || c.hidden) return false;
+    const id = this.APP[x]; if (!id || !(S.sys.rests || []).some(r => r.id === id)) return false;
+    const ch = c.ch;
+    try { AtApp.fromApp(w); } catch (e) { return false; }
+    /* ficha aberta por um token sem ligação: os números moram no token, e o próprio app faz o descanso (só aplica o limite do Fôlego e o Refúgio no token) */
+    let tk = null; try { tk = AtApp.tok(ch); } catch (e) { tk = null; }
+    if (tk && !tk.link) {
+      if (id === 'folego' && this.used(ch)) { AtApp.toast(w, '<span class="g warn">Fôlego sem efeito.</span><small>Você já aproveitou um Fôlego desde o último Acampamento ou Refúgio: este não devolve nada.</small>'); return true; }
+      Hist.push();
+      (ch.f ||= {}).folUsado = id === 'folego';
+      if (id === 'refugio') this.tokRefugio(tk);
+      Store.mark();
+      return false;
+    }
+    if (id === 'folego' && this.used(ch)) {
+      Log.sys(`${ch.name} já aproveitou um Fôlego desde o último Acampamento ou Refúgio. Parar de novo dá tempo para beber água, mas não devolve nada.`);
+      AtApp.toast(w, '<span class="g warn">Fôlego sem efeito.</span><small>Você já aproveitou um Fôlego desde o último Acampamento ou Refúgio: este não devolve nada.</small>');
+      return true;
+    }
+    const im = (ch.res || {}).imp, i0 = im ? num(im.v) : 0;
+    Hist.push();
+    Rules.rest(ch, id);
+    const i1 = im ? num((ch.res || {}).imp.v) : 0, di = Math.max(0, i1 - i0);
+    const msg = id === 'folego' ? `<span class="g">Fôlego</span><small>+${di} Ímpeto, −2 de Saturação. Até o próximo Acampamento ou Refúgio, outro Fôlego não devolve nada.</small>`
+      : id === 'acamp' ? `<span class="g">Acampamento</span><small>PV, +${di} Ímpeto, −2 de Saturação e −1 Exaustão. Ferimento que ninguém tratou virou Cicatriz.</small>`
+        : '<span class="g">Refúgio</span><small>Tudo cheio, Saturação e Exaustão zeradas, sem condições. As Cicatrizes ficam.</small>';
+    AtApp.toast(w, msg);
+    return true;
+  }
+};
+window.AtRest = AtRest;
+(function () {
+  const sys = typeof Systems !== 'undefined' && Systems.get('ateneus'); if (!sys || sys.id !== 'ateneus') return;
+  /* textos dos botões de descanso */
+  const T = {
+    folego: '10 minutos: metade do Ímpeto máximo e −2 de Saturação. Só um Fôlego entre dois descansos longos (Acampamento ou Refúgio): o segundo não devolve nada.',
+    acamp: 'Uma noite com ração e vigia: PV iguais a nível + Resistência, metade do Ímpeto, −2 de Saturação e −1 de Exaustão. Vale como um Fôlego. No fim, o Ferimento que ninguém tratou vira Cicatriz (trate antes: Medicina CD 16 e 1 Uso do Kit Médico).',
+    refugio: 'Um dia num lugar seguro: recupera tudo, zera a Saturação, tira toda a Exaustão e encerra as condições temporárias. Os curandeiros tratam os Ferimentos; as Cicatrizes ficam.'
+  };
+  for (const r of sys.rests || []) if (T[r.id]) r.desc = T[r.id];
+  /* gancho do descanso: a regra nova no lugar do aviso antigo */
+  sys.hooks ||= {};
+  sys.hooks.rest = function (api, tk, x) { if (!x || !x.ch || !x.rest) return; AtRest._did = true; AtRest.after(x.ch, x.rest); };
+})();
+(function () {
+  const rest0 = Rules.rest;
+  Rules.rest = function (ch, restId) {
+    if (!AtRest.on() || !ch) return rest0.apply(this, arguments);
+    AtRest.flush(ch);
+    if (AtRest.blocked(ch, restId)) return false;
+    AtRest._did = false;
+    /* personagem de jogador morto (Morte Heroica) não volta à vida num descanso */
+    const dead = ch.kind === 'pc' && S.scene ? S.scene.tokens.filter(t => t.char === ch.id && t.dead) : [];
+    const r = rest0.apply(this, arguments);
+    for (const t of dead) t.dead = true;
+    /* sistema editado sem o gancho novo: aplica a regra aqui mesmo */
+    if (!AtRest._did && (S.sys.rests || []).some(x => x.id === restId)) { AtRest.after(ch, S.sys.rests.find(x => x.id === restId)); Store.mark(); Bus.emit('chars'); Bus.emit('tokens'); R.req(); }
+    AtRest._did = false;
+    return r;
+  };
+})();
+/* ATENEUS-CURA-DESCANSO v1 */
+/* Ateneus: quem está Apodrecendo "não recupera PV" (p.326), nem no Acampamento (pela mesa, pelo grupo ou pela
+   Ficha). O resto do Acampamento vale. O Refúgio devolve tudo (p.271: "fica inteiro") e já tira o Apodrecendo,
+   por escolha de Liadon. O PV volta ao que era antes de o gancho 'rest' rodar, para a Ficha Ateneus já receber
+   o PV certo. */
+(function () {
+  if (typeof AtCura === 'undefined' || typeof AtRest === 'undefined') return;
+  const rot = c => !!(c && Array.isArray(c.conds) && c.conds.some(k => k && k.id === 'apodrecendo'));
+  let pend = null;
+  const back = () => {
+    const p = pend; if (!p) return; pend = null;
+    const hp = (p.ch.res || {})[S.sys.hp.res]; if (!hp || !(num(hp.v) > p.v)) return;
+    const got = num(hp.v) - p.v; hp.v = p.v;
+    Log.sys(`${p.ch.name} está Apodrecendo: o Acampamento não devolve PV (${got} não entraram).`);
+  };
+  const r0 = Rules.rest;
+  Rules.rest = function (ch, restId) {
+    if (!AtCura.on() || !ch || restId !== 'acamp' || !rot(ch) || pend) return r0.apply(this, arguments);
+    const hp = (ch.res || {})[S.sys.hp.res], down = num(hp && hp.v) <= 0 && S.scene ? S.scene.tokens.filter(t => t.char === ch.id && t.dead) : [];
+    pend = hp ? { ch, v: num(hp.v) } : null;
+    try { return r0.apply(this, arguments); }
+    finally {
+      if (pend) { back(); Store.mark(); Bus.emit('chars'); Bus.emit('tokens'); } pend = null;
+      if (hp && num(hp.v) <= 0) for (const t of down) t.dead = true; /* sem PV de volta, quem estava morto continua */
+    }
+  };
+  /* o gancho do descanso (AtRest.after) manda o PV à Ficha: o PV volta antes */
+  const sys = Systems.get('ateneus');
+  if (sys && sys.hooks) {
+    const h0 = sys.hooks.rest;
+    sys.hooks.rest = function (api, tk, x) { try { if (pend && x && x.ch === pend.ch) back(); } catch (e) { console.warn('Apodrecendo no descanso', e); } return h0 ? h0.apply(this, arguments) : undefined; };
+  }
+})();
+
+/* Refúgio do grupo: também os tokens de jogador sem ficha */
+(function () {
+  if (typeof Panes === 'undefined' || !Panes.combatClick) return;
+  const cc0 = Panes.combatClick;
+  Panes.combatClick = function (e) {
+    const b = e && e.target && e.target.closest && e.target.closest('[data-cb="rest"]');
+    if (b && b.dataset.rest === 'refugio' && AtRest.on() && !Net.player) {
+      const L = AtRest.loose();
+      if (L.length) {
+        const rest = S.sys.rests.find(r => r.id === 'refugio'); if (!rest) return cc0.apply(this, arguments);
+        const pcs = S.camp.chars.filter(c => c.kind === 'pc');
+        const who = [pcs.length ? `${pcs.length} personagem(ns)` : '', `${L.length} token(s) de jogador sem ficha`].filter(Boolean).join(' e ');
+        UI.confirm(`${rest.label} para ${who}?${rest.desc ? ' ' + rest.desc : ''}`, 'Descansar', false).then(ok => {
+          if (!ok) return;
+          Hist.push(); pcs.forEach(c => Rules.rest(c, rest.id));
+          for (const t of L) AtRest.tokRefugio(t);
+          Log.sys(`${L.map(t => t.name || 'Token').join(', ')} ${L.length > 1 ? 'fazem' : 'faz'} refúgio (token sem ficha).`);
+          Store.mark(); Bus.emit('tokens'); R.req();
+        });
+        return;
+      }
+    }
+    return cc0.apply(this, arguments);
+  };
+})();
+/* "Refúgio para todos" da Mesa do Ateneus: também os tokens de jogador sem ficha, e dá para desfazer */
+(function () {
+  if (typeof AtMesa === 'undefined' || !AtMesa.click) return;
+  const mc0 = AtMesa.click;
+  AtMesa.click = function (e) {
+    const b = e && e.target && e.target.closest && e.target.closest('button');
+    const rr = !!(b && !b.disabled && b.dataset && b.dataset.mx === 'rrest' && AtRest.on() && !Net.player);
+    if (rr) Hist.push();
+    const r = mc0.apply(this, arguments);
+    if (rr) {
+      const L = AtRest.loose();
+      if (L.length) {
+        for (const t of L) AtRest.tokRefugio(t);
+        Log.sys(`${L.map(t => t.name || 'Token').join(', ')} ${L.length > 1 ? 'fazem' : 'faz'} refúgio (token sem ficha).`);
+        Store.mark(); Bus.emit('tokens'); R.req();
+      }
+    }
+    return r;
+  };
+})();
+/* ficha simples do Ateneus: mostra se o Fôlego já foi usado, e o mestre pode liberar */
+(function () {
+  if (typeof AtSheet === 'undefined') return;
+  const left0 = AtSheet.left, click0 = AtSheet.click;
+  const MARK = '<h3 class="sec">Trajetória e Crenças</h3>';
+  AtSheet.left = function (ch, tk) {
+    let h = left0.apply(this, arguments);
+    try {
+      if (AtRest.on() && ch && ch.kind === 'pc' && typeof h === 'string' && h.includes(MARK)) {
+        const u = AtRest.used(ch);
+        const row = `<div class="hint atrest-fol">Fôlego: ${u ? '<b>já aproveitado</b> desde o último Acampamento ou Refúgio' : 'disponível (um entre dois descansos longos)'}${u && !Net.player ? ' <button class="btn xs" data-atrest="fol" title="Libera um novo Fôlego antes do próximo descanso longo (correção do mestre)">Liberar</button>' : ''}</div>`;
+        h = h.replace(MARK, row + MARK);
+      }
+    } catch (e) { console.warn('Ateneus: Fôlego na ficha', e); }
+    return h;
+  };
+  AtSheet.click = function (e, ch, tk) {
+    /* descanso pela ficha: dá para desfazer (o botão do grupo já guardava) */
+    const rs = e && e.target && e.target.closest && e.target.closest('[data-rest]');
+    if (rs && AtRest.on() && !Net.player) Hist.push();
+    const b = e && e.target && e.target.closest && e.target.closest('[data-atrest]');
+    if (b && ch && AtRest.on()) {
+      if (b.dataset.atrest === 'fol' && !Net.player) { Hist.push(); (ch.f ||= {}).folUsado = false; Log.sys(`O mestre libera um novo Fôlego para ${ch.name}.`); Store.mark(); Bus.emit('chars'); try { AtSheet.rerender(); } catch (er) { } }
+      return true;
+    }
+    return click0.apply(this, arguments);
+  };
+})();
+/* ATENEUS-DESCANSOS-FICHA-APP v1 */
+/* Ficha Ateneus embutida: ajusta o texto do app uma vez, na primeira abertura (sem recomprimir o ATAPP_B64) */
+(function () {
+  if (typeof AtApp === 'undefined') return;
+  const FIX = [["fôlego", "    if (x === 'folego') { est.sat = Math.max(0, (est.sat || 0) - 2); est.usos = 0; toast('Fôlego: −2 de Saturação; recarrega o que é “uma vez por Fôlego”.'); }", "    if (x === 'folego') { const i0 = est.imp == null ? R.imp.max : est.imp, i1 = Math.min(R.imp.max, i0 + Math.floor(R.imp.max / 2)); est.imp = i1; est.sat = Math.max(0, (est.sat || 0) - 2); est.usos = 0; toast(`Fôlego: +${i1 - i0} Ímpeto, −2 de Saturação; recarrega o que é “uma vez por Fôlego”. Só um Fôlego entre dois descansos longos.`); }"], ["corroído", "    const est = S.estado, nv = R.nv, res = R.attr.res.mod;", "    const est = S.estado, nv = R.nv, res = R.attr.res.mod;\n    if ((x === 'folego' || x === 'acampamento') && !(S.equip && S.equip.armadura) && Array.isArray(est.condicoes)) est.condicoes = est.condicoes.filter(n => n !== 'Corroído');"], ["refúgio", "est.pvTemp = 0; est.impBat = 0; toast(`Refúgio: tudo cheio, Saturação e Exaustão zeradas${tr ? ', e o Assombro destravou' : ''}.`); }", "est.pvTemp = 0; est.impBat = 0; est.condicoes = []; toast(`Refúgio: tudo cheio, Saturação e Exaustão zeradas, sem condições${tr ? ', e o Assombro destravou' : ''}. As Cicatrizes ficam.`); }"], ["nota do fôlego", "Fôlego: −2 Saturação. Acampamento:", "Fôlego: metade do Ímpeto e −2 Saturação (só um entre dois descansos longos). Acampamento:"], ["nota do refúgio", "Refúgio: tudo cheio.<\/p>", "Refúgio: tudo cheio, sem condições (as Cicatrizes ficam). Ferimento sem tratar até o fim do Acampamento vira Cicatriz.<\/p>"]];
+  const POST = "<script>(function () {\n  /* ATENEUS-DESCANSOS: os botões de descanso usam o descanso da mesa (limite do Fôlego, Cicatriz, Refúgio) */\n  if (window.__atgRest) return; window.__atgRest = true;\n  try {\n    var antes = ACOES.descanso;\n    ACOES.descanso = function (x) {\n      var feito = false;\n      try { feito = !!(parent.AtRest && parent.AtRest.fromApp(window, x)); } catch (e) { console.error(e); }\n      if (feito) { try { esquecerDesfazer(); } catch (e) { } return; }\n      return antes.apply(this, arguments);\n    };\n  } catch (e) { console.error(e); }\n})();<\/script>";
+  const once = (t, a) => t.split(a).length === 2;
+  const doc0 = AtApp.doc;
+  AtApp.doc = function (ch) {
+    if (!this._restHtml && typeof this.html0 === 'string') {
+      this._restHtml = true;
+      try {
+        let h = this.html0;
+        for (const [n, a, b] of FIX) { if (h.includes(b)) continue; if (once(h, a)) h = h.replace(a, () => b); else console.warn('Ateneus: descanso no app, trecho não encontrado: ' + n); }
+        if (!h.includes('window.__atgRest')) { if (once(h, '<!--ATG-POST-->')) h = h.replace('<!--ATG-POST-->', () => POST + '<!--ATG-POST-->'); else console.warn('Ateneus: Ficha sem a marca ATG-POST; os descansos do app ficam com a regra do app'); }
+        this.html0 = h;
+      } catch (e) { console.warn('Ateneus: descanso no app', e); }
+    }
+    return doc0.apply(this, arguments);
+  };
+})();
+/* ATENEUS-BLOQUEAR-DEFENSIVA v1 */
+/* ============================================================
+   Ateneus: Bloquear com arma Defensiva e armadura Robusta.
+   Livro p.261 (Bloquear): reduza o dano em Resistência + o bônus de Bloquear do
+   escudo (e +2 com arma Defensiva ou armadura Robusta). p.151: Defensiva, "ao
+   Bloquear com esta arma, reduza 2 de dano a mais". p.166: Robusta, "ao
+   Bloquear, reduza 2 de dano a mais".
+   Só muda a fórmula 'bloq' (ficha simples). Quem tem a Ficha Ateneus ligada já
+   recebe o valor do app (ch.vo.bloq passa na frente da fórmula), que já soma os
+   dois +2, então não há conta dobrada. O Controle do mestre continua por cima.
+   Calcula na hora, de dados que já estão na ficha e vão pela rede:
+   · armadura Robusta: a linha "• Armadura: …" das notas (gravada pelo compêndio);
+   · arma Defensiva: um ataque corpo a corpo com o nome de uma das armas
+     Defensivas do livro (lista fixa, igual no mestre e no jogador).
+   Os dois +2 somam, como no app. Criaturas não mudam.
+   ============================================================ */
+(function () {
+  if (window.__atBloqDef) return; window.__atBloqDef = true;
+  const nt = s => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  /* armas com a propriedade Defensiva no Livro (tabela de armas, p.151) */
+  const DEF = ['bordao', 'gladio', 'florete', 'sai', 'tonfa', 'cassetete retratil'];
+  const RX = new RegExp('(^|[^a-z0-9])(' + DEF.map(n => n.replace(/ /g, '\\s+')).join('|') + ')(?![a-z0-9])');
+  const robusta = ch => String(ch && ch.notes || '').split('\n').some(l => /^\s*• Armadura:/.test(l) && /(^|[^a-z0-9])robusta(?![a-z0-9])/.test(nt(l)));
+  const defensiva = ch => (Array.isArray(ch && ch.atk) ? ch.atk : []).some(a => a && a.kind !== 'ranged' && a.kind !== 'save' && RX.test(nt(a.name)));
+  const extra = ch => {
+    if (!ch || (ch.f && ch.f.classe === 'criatura')) return 0;
+    return (robusta(ch) ? 2 : 0) + (defensiva(ch) ? 2 : 0);
+  };
+  const patch = m => {
+    if (!m || m.id !== 'ateneus' || !m._defs) return m;
+    const old = m._defs.get('bloq');
+    if (typeof old !== 'function' || old.__atBloqDef) return m;
+    const fn = function (g, ch, ov) { return num(old.call(this, g, ch, ov)) + extra(ch); };
+    fn.__atBloqDef = true;
+    m._defs.set('bloq', fn);
+    return m;
+  };
+  try {
+    for (const m of Systems.list()) patch(m);
+    const reg = Systems.register;
+    Systems.register = function () { return patch(reg.apply(this, arguments)); };
+    window.AtBloqDef = { extra, robusta, defensiva, DEF };
+  } catch (e) { console.warn('Ateneus: Bloquear com arma Defensiva e armadura Robusta', e); }
+})();
+/* ATENEUS-ATAQUES v1 */
+/* ============================================================
+   Ateneus: ataques múltiplos, flanquear, Iluminado e Transbordando.
+   Livro p.260 (Ataques Múltiplos): 2º ataque do turno 1 desvantagem, 3º 2,
+   do 4º em diante 3; arma Leve, 1 a menos a partir do 3º. Contam os golpes com
+   arma, os desarmados, as manobras e os poderes que dizem "ataque com arma"
+   (Golpes); degrau 0 de Linha ou Prece com teste de Ataque também (p.186, p.195).
+   p.142 Ataque Extra: o 2º ataque sem a desvantagem, 1 vez por turno; Marcial com
+   Domínio de Combate: custa só 1 ação (o 2º golpe não gasta ação). p.143
+   Sequência Implacável: o 3º ataque só 1 desvantagem (Leve: nenhuma).
+   p.261 Flanquear: atacante e aliado adjacentes ao alvo, em lados opostos, os
+   dois podendo atacar: 1 vantagem nos ataques corpo a corpo, uma fonte só, e a
+   Brecha do Malandro se abre. p.144 Guarda Alta: sem flanco contra você.
+   Iluminado: só o próximo ataque contra o alvo tem a vantagem; o ataque gasta.
+   Transbordando: +1 de dano uma vez só (a Ficha Ateneus já somava, e a mesa
+   somava de novo; num Golpe, até três vezes).
+   A contagem do turno sai do registro (cada ataque leva a marca atq), então vale
+   igual para o mestre e para os jogadores, e recomeça na vez seguinte.
+   ============================================================ */
+(function () {
+  if (window.__atAtaques) return; window.__atAtaques = true;
+  try {
+    if (typeof AT === 'undefined' || typeof Rules === 'undefined' || typeof Log === 'undefined') return;
+    const on = () => { try { return AT.on(); } catch (e) { return false; } };
+    const nt = s => normTxt(String(s || ''));
+    /* nomes de talentos, ações e habilidades do personagem (Ficha Ateneus e ficha simples) */
+    const names = ch => {
+      const H = (ch && ch.atH) || {}, L = [];
+      for (const f of H.feats || []) L.push(f && f.nome, f && String(f.key || '').split(':').pop());
+      for (const a of H.acoes || []) L.push(a && (a.nome || a.n));
+      for (const n of H.notas || []) L.push(n && n.fonte);
+      for (const t of (ch && ch.tal) || []) L.push(t && (t.n || t.nome));
+      return L.filter(Boolean).map(nt);
+    };
+    const hasT = (ch, re) => names(ch).some(n => re.test(n));
+    const extra = ch => hasT(ch, /^ataque extra\b/);
+    const dominio = ch => hasT(ch, /^dominio de combate\b/) || (((ch && ch.atH && ch.atH.notas) || []).some(n => /ataque extra.{0,40}custa so 1 acao/.test(nt(n && n.txt))));
+    const seq = ch => hasT(ch, /^sequencia implacavel\b/);
+    /* habilidades que tiram a desvantagem do 2º ataque (Bateria, Roda Fechada e afins; Tiro Rápido só à distância) */
+    const second = (ch, ranged, P) => {
+      const N = ((ch && ch.atH && ch.atH.notas) || []).find(n => /(dois ataques|atacar duas vezes) por turno sem a desvantagem/.test(nt(n && n.txt)));
+      if (N) return N.fonte || 'habilidade';
+      if (ranged && P[0].r && hasT(ch, /^tiro rapido\b/)) return 'Tiro Rápido';
+      return null;
+    };
+    const STEPS = [0, 1, 2, 3], LIGHT = [0, 1, 1, 2];
+
+    /* ---------- ataques múltiplos: quantos ataques este token já fez nesta vez ---------- */
+    const turnKey = tk => {
+      const c = S.scene && S.scene.combat; if (!tk || !c || !c.on) return null;
+      const e = Combat.current(); /* o Chefe usa a mesma entrada nos 2 turnos da rodada: e.tn separa as vezes */
+      return e && e.tid === tk.id ? c.round + ':' + e.id + ':' + (e.tn || 0) : null;
+    };
+    const prior = (tk, k) => {
+      const L = (S.camp && S.camp.log) || [], out = [];
+      for (let i = L.length - 1, seen = 0; i >= 0 && seen < 600; i--, seen++) {
+        const m = L[i]; if (!m) continue;
+        if (m.kind === 'turn' && /^Combate (iniciado|encerrado)/.test(m.text || '')) break;
+        if (m.atq && m.atq.k === k && m.src === tk.id) out.unshift(m.atq);
+      }
+      return out;
+    };
+    const reacting = tk => { try { return typeof AtOff !== 'undefined' && AtOff.reacting(tk); } catch (e) { return false; } };
+    const noteOf = (n, steps, why) => why ? `${n + 1}º ataque no turno (${why}): ${steps ? '−' + steps + ' na escada' : 'sem desvantagem'}` : `${n + 1}º ataque no turno: −${steps} na escada`;
+    const MAPRE = /^\dº ataque no turno\b/;
+    /* o ataque em preparo, até a mensagem dele chegar ao registro (a mira pode adiar a rolagem) */
+    const pend = new Map();
+    const plan = (tk, ch, k, light, manual, isPw, ranged) => {
+      const P = prior(tk, k), n = P.length ? Math.max(P.length, Math.max(...P.map(x => num(x.n, 0))) + 1) : 0;
+      if (manual) { const i = Math.min(3, manual), st = (light ? LIGHT : STEPS)[i]; return { k, n: i, map: i, note: !isPw && st ? noteOf(i, st) : null, raw: st }; }
+      const idx = Math.min(3, n);
+      if (!isPw && n === 1 && P[0].t === 'a' && !P.some(x => x.ae) && extra(ch)) return { k, n: 1, map: 0, ae: 1, raw: 0, note: noteOf(1, 0, 'Ataque Extra'), free: dominio(ch) };
+      const sv = !isPw && n === 1 && P[0].t === 'a' ? second(ch, ranged, P) : null;
+      if (sv) return { k, n: 1, map: 0, raw: 0, note: noteOf(1, 0, sv) };
+      if (idx === 2 && seq(ch)) { const st = light ? 0 : 1; return { k, n: 2, map: light ? 0 : 1, raw: st, note: noteOf(2, st, 'Sequência Implacável') }; }
+      const st = (light ? LIGHT : STEPS)[idx];
+      return { k, n: idx, map: idx, raw: st, note: st ? noteOf(idx, st) : null };
+    };
+
+    /* ---------- Transbordando: +1 uma vez só ---------- */
+    const fmt = e => {
+      const p = (e.t || []).filter(q => q && q.n > 0).sort((a, b) => b.f - a.f).map(q => q.n + 'd' + q.f);
+      let s = p.join(' + '); const x = num(e.fixo, 0);
+      if (x) s += s ? ` ${x > 0 ? '+' : '−'} ${Math.abs(x)}` : String(x);
+      return s || '0';
+    };
+    const trbPart = partes => (Array.isArray(partes) ? partes : []).filter(q => q && q.rot === 'Transbordando').reduce((a, q) => a + num(q.v, 0), 0);
+    const trbOn = tk => { try { return AT.states(tk).some(c => c && c.id === 'transb'); } catch (e) { return false; } };
+    const affAtk = (ch, atk) => !!(atk.trbAff || atk.imb || (atk.type && ((ch && ch.af) || []).includes(AT.affId(atk.type))));
+    if (typeof AtApp !== 'undefined') {
+      /* a Ficha Ateneus manda o dano já com o +1; a mesa guarda sem ele e soma na hora (uma vez) */
+      const ak0 = AtApp.atkOf;
+      AtApp.atkOf = function (w0, i, fb) {
+        const a = ak0.apply(this, arguments);
+        try {
+          if (a && w0) {
+            a.trbOk = 1;
+            if (w0.imbuida) a.imb = 1;
+            const v = trbPart(w0.danoPartes), e = w0.dano;
+            if (v && e && Array.isArray(e.t) && a.damage === String(w0.danoTxt || '')) { a.damage = fmt({ t: e.t, fixo: num(e.fixo, 0) - v }); a.trbAff = 1; }
+          }
+        } catch (err) { console.warn('Ateneus: Transbordando na arma', err); }
+        return a;
+      };
+      const pw0 = AtApp.pwOf;
+      AtApp.pwOf = function (pw, fb, est, w, R0) {
+        const o = pw0.apply(this, arguments);
+        try {
+          const d = (fb && fb.dano) || (pw && pw.dano), v = trbPart(pw && pw.dano && pw.dano.partes), e = d && d.expr && typeof d.expr === 'object' ? d.expr : null;
+          if (o && v && e && Array.isArray(e.t) && o.dmg && o.dmg === this.dtxt(w, d)) { o.dmg = fmt({ t: e.t, fixo: num(e.fixo, 0) - v }); o.trbAff = 1; }
+        } catch (err) { console.warn('Ateneus: Transbordando no poder', err); }
+        return o;
+      };
+    }
+
+    /* ---------- ataques com arma (da ficha, do painel, da roda) ---------- */
+    const ra0 = Rules.rollAttack;
+    Rules.rollAttack = function (source, atk, o) {
+      let a2 = atk, o2 = o;
+      try {
+        if (on() && atk && atk.kind !== 'save' && source) {
+          const s = this.src(source), tk = s && s.tk, ch = s && s.ch;
+          if (tk) {
+            pend.delete(tk.id);
+            if (atk.damage && (atk.app == null || atk.trbOk) && trbOn(tk) && affAtk(ch, atk)) a2 = Object.assign({}, a2, { damage: `${atk.damage} + 1` });
+            const k = turnKey(tk);
+            if (k && !reacting(tk)) {
+              const pl = plan(tk, ch, k, !!atk.light, Math.round(num(o && o.map, 0)), false, atk.kind === 'ranged');
+              if (atk.kind === 'ranged') pl.r = 1;
+              if (pl.free) a2 = Object.assign({}, a2, { act: 'livre' });
+              o2 = Object.assign({}, o || {}, { map: pl.map });
+              pend.set(tk.id, Object.assign(pl, { t: 'a', ts: Date.now() }));
+            }
+          }
+        }
+      } catch (err) { console.warn('Ateneus: ataques múltiplos', err); a2 = atk; o2 = o; }
+      return ra0.call(this, source, a2, o2);
+    };
+
+    /* ---------- poderes: Golpes e degrau 0 com teste de Ataque ---------- */
+    const up0 = AT.usePower;
+    AT.usePower = function (tk, ch, pi, o) {
+      let o2 = o;
+      try {
+        if (on() && tk && ch) {
+          pend.delete(tk.id);
+          const p = pi && typeof pi === 'object' ? pi : (ch.pw || [])[pi];
+          const t = nt(p && p.teste), all = nt([p && p.teste, p && p.alc, p && p.ef].join(' '));
+          const isGolpe = /golpe/.test(t);
+          const counts = p && !/rea[cç][aã]o/i.test(String(p.acts || '')) && (isGolpe || /ataque com (a |uma )?arma/.test(all) || (Math.round(num(p.deg, 1)) === 0 && /^ataque/.test(t) && (p.fam === 'linha' || p.fam === 'prece')));
+          const k = counts ? turnKey(tk) : null;
+          if (k && !reacting(tk)) {
+            let w = null;
+            if (isGolpe) {
+              const ow = o && o.weapon;
+              w = ow && typeof ow === 'object' ? ow : (ch.atk || [])[ow != null ? ow : -1] || (p.wi != null ? (ch.atk || []).find(a => a.app === p.wi) : null) || (ch.atk || [])[0] || null;
+            }
+            const pl = plan(tk, ch, k, !!(w && w.light), Math.round(num(o && o.map, 0)), true);
+            if (!num(o && o.map, 0)) o2 = Object.assign({}, o || {}, { map: pl.raw });
+            pend.set(tk.id, Object.assign(pl, { t: 'p', pn: String(p.n || ''), ts: Date.now() }));
+          }
+        }
+      } catch (err) { console.warn('Ateneus: ataques múltiplos (poder)', err); o2 = o; }
+      return up0.call(this, tk, ch, pi, o2 || {});
+    };
+
+    /* ---------- registro: marca o ataque do turno e gasta o Iluminado ---------- */
+    const lp0 = Log.post;
+    Log.post = function (m) {
+      try {
+        if (m && typeof m === 'object' && on()) {
+          const L = (S.camp && S.camp.log) || [], fresh = !(m.id && L.some(x => x && x.id === m.id));
+          const P = fresh && !m.atq && m.src ? pend.get(m.src) : null;
+          if (P && Date.now() - P.ts < 600000 && P.k === turnKey(tok(m.src))) {
+            if (P.t === 'a' && m.kind === 'attack' && !m.power && (m.rows || []).some(r => r && r.total != null)) {
+              m.atq = { k: P.k, n: P.n, t: 'a' }; if (P.ae) m.atq.ae = 1; if (P.r) m.atq.r = 1; m.map = P.n;
+              for (const r of m.rows) {
+                if (!r || !Array.isArray(r.notes)) continue;
+                const i = r.notes.findIndex(x => MAPRE.test(String(x)));
+                r.notes = r.notes.filter(x => !MAPRE.test(String(x)));
+                if (!P.note) continue;
+                const j = i >= 0 ? i : r.notes.findIndex(x => /^Escada [+−-]/.test(String(x)));
+                if (j >= 0) r.notes.splice(j, 0, P.note); else r.notes.push(P.note);
+              }
+              pend.delete(m.src);
+            } else if (P.t === 'p' && m.kind === 'roll' && String(m.label || '').startsWith(`Canalizar ${P.pn} (`)) {
+              m.atq = { k: P.k, n: P.n, t: 'p' };
+              if (P.note) (m.notes ||= []).push(P.note);
+              pend.delete(m.src);
+            }
+          }
+          /* Iluminado: o primeiro ataque contra o alvo leva a vantagem e a luz deixa de valer. Quem manda é o mestre (ou a mesa sozinha). */
+          if (fresh && m.kind === 'attack' && (!Net.live || Net.gm)) {
+            for (const r of m.rows || []) {
+              if (!r || !r.tid || r.total == null) continue;
+              const tg = tok(r.tid); if (!tg || !Conds.has(tg, 'iluminado')) continue;
+              Conds.remove(tg, 'iluminado'); (r.notes ||= []).push('Iluminado: a vantagem foi gasta neste ataque');
+            }
+          }
+        }
+      } catch (err) { console.warn('Ateneus: registro de ataques', err); }
+      return lp0.apply(this, arguments);
+    };
+
+    /* ---------- flanquear ---------- */
+    const side = t => !t ? 'n' : t.fac === 'hostile' ? 'h' : (t.fac === 'pc' || t.fac === 'ally') ? 'p' : 'n';
+    const canAtk = t => t && !t.dead && t.layer !== 'obj' && !Conds.has(t, 'inconsciente') && !Conds.has(t, 'paralisado');
+    /* linha entre os centros de atacante e aliado: entra num lado do alvo e sai no lado oposto */
+    const opposite = (a, b, tg) => {
+      const g = S.scene.grid || {}, z = num(g.size, 50) || 50;
+      if (Grid.hex() || g.type === 'none') {
+        const ax = a.x - tg.x, ay = a.y - tg.y, bx = b.x - tg.x, by = b.y - tg.y, la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
+        return la > 0 && lb > 0 && (ax * bx + ay * by) / (la * lb) <= -0.85;
+      }
+      const h = num(tg.s, 1) * z / 2, x0 = tg.x - h, x1 = tg.x + h, y0 = tg.y - h, y1 = tg.y + h, eps = z * 0.02;
+      const dx = b.x - a.x, dy = b.y - a.y; let t0 = 0, t1 = 1;
+      for (const [p, q] of [[-dx, a.x - x0], [dx, x1 - a.x], [-dy, a.y - y0], [dy, y1 - a.y]]) {
+        if (p === 0) { if (q < 0) return false; continue; }
+        const r = q / p; if (p < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; }
+      }
+      if (t1 - t0 <= 1e-9) return false;
+      const P0 = [a.x + t0 * dx, a.y + t0 * dy], P1 = [a.x + t1 * dx, a.y + t1 * dy];
+      const sd = P => ({ L: Math.abs(P[0] - x0) <= eps, R: Math.abs(P[0] - x1) <= eps, T: Math.abs(P[1] - y0) <= eps, B: Math.abs(P[1] - y1) <= eps });
+      const s0 = sd(P0), s1 = sd(P1);
+      return (s0.L && s1.R) || (s0.R && s1.L) || (s0.T && s1.B) || (s0.B && s1.T);
+    };
+    const flanked = (tg, atkr) => {
+      const g = S.scene.grid || {}, step = num(g.step, 1.5) || 1.5, sa = side(atkr);
+      if (sa === 'n' || !canAtk(atkr) || Grid.gap(atkr, tg) > step + 1e-6) return null;
+      if (hasT(Actor.ch(tg), /^guarda alta\b/)) return null;
+      for (const t of S.scene.tokens || []) {
+        if (!t || t === atkr || t === tg || side(t) !== sa || !canAtk(t)) continue;
+        if (Grid.gap(t, tg) > step + 1e-6) continue;
+        if (opposite(atkr, t, tg)) return t;
+      }
+      return null;
+    };
+    const ef0 = Rules.effects;
+    Rules.effects = function (tk, tags, role = 'self', other = null) {
+      const out = ef0.apply(this, arguments);
+      try {
+        if (role === 'target' && tk && other && out && out !== NOFX && on() && S.sys.ladder && Array.isArray(tags) && tags.includes('attack') && tags.includes('melee') && !tags.includes('ranged')) {
+          const al = flanked(tk, other);
+          if (al) {
+            out.pos += 1; out.advPos = true;
+            out.adv = out.advPos && out.advNeg ? 0 : out.advPos ? 1 : out.advNeg ? -1 : 0;
+            out.notes.push(`Flanqueado (com ${al.name || 'um aliado'}): +1 na escada${hasT(Actor.ch(other), /^brecha\b|brecha do malandro/) ? ' · a Brecha se abre' : ''}`);
+          }
+        }
+      } catch (err) { console.warn('Ateneus: flanquear', err); }
+      return out;
+    };
+    window.AtAtaques = { prior, turnKey, flanked, opposite, fmt, pend };
+  } catch (e) { console.warn('Ateneus: ataques múltiplos, flanquear, Iluminado e Transbordando', e); }
+})();
+/* ATENEUS-SUSTENTADOS v1 */
+/* ============================================================
+   Ateneus: poderes Sustentados e Contínuos (Livro p.188, Duração e Manutenção).
+   - Sustentado (Linhas e Preces): dura enquanto você gastar 1 ação no seu turno
+     para mantê-lo, até o limite do texto. Um por vez; dois com Foco Duplo
+     (duas Linhas, p.84) ou Duas Vozes (duas Preces, p.100).
+   - Contínuo (Passos e Truques): dura o tempo indicado, no máximo a cena, sem
+     gastar ações. Um por vez; usar outro encerra o anterior. Duas Caras (p.114):
+     dois Truques.
+   - Quebra: Sustentados e Contínuos acabam se você ficar Atordoado (p.326),
+     Saturado ou inconsciente. Fim do combate (p.264): acabam, a não ser que o
+     texto diga que duram mais.
+   Na mesa: quando a canalização dá certo, o poder entra na lista de quem usou
+   (chip "Sustentando" no painel do token, com × para soltar). No início de cada
+   turno de quem sustenta, o registro pergunta "Sustentar (1 ação)" ou "Soltar";
+   sem resposta até o fim do turno, o poder acaba. "Cada vez que você a sustenta"
+   (Lâmina Dançante, Arma Votiva, Tormenta, Aura de Vitalidade…) repete o efeito.
+   Ao acabar, os efeitos que o poder pôs nos tokens (bônus, cura por turno) saem.
+   Mesa online: o jogador responde do celular; a pergunta e o × vão pela mesa ao
+   mestre quando o jogador não grava direto (Net.relay).
+   ============================================================ */
+const AtSust = {
+  /* Escolhas de regra (o Liadon decide; troque aqui):
+     FIM_COMBATE: 'longos' = no fim do combate acabam os Contínuos e os Sustentados de até 1 minuto
+                  (ou sem limite no texto); os de 10 minutos ou 1 hora continuam, porque o texto diz que
+                  duram mais (p.264). 'todos' = no fim do combate acaba tudo. */
+  FIM_COMBATE: 'longos',
+  NAMES: {"arma viva": "c", "arma votiva": "s", "aura de mestre": "c", "aura de vitalidade": "s", "aura sagrada": "s", "avesso": "s", "barreira de laminas": "s", "brasa teimosa": "s", "cantico de protecao": "s", "ceu invertido": "s", "corpo adaptado": "c", "corpo de mil batalhas": "c", "corpo eterno": "c", "cortina de engano": "c", "dominar": "s", "duble": "c", "egide dos martires": "s", "egide maior": "s", "estandarte": "c", "fios invisiveis": "c", "guarda de aco": "c", "lamina dancante": "s", "mao fantasma": "s", "miragem": "s", "muralha tecida": "s", "nome de guerra": "c", "olho distante": "s", "olho do grao mestre": "c", "plateia cativa": "c", "portao": "s", "prisao de laminas": "c", "raizes de pedra": "c", "roda de almas": "s", "salao de espelhos": "c", "sentidos afiados": "c", "sentir intencao": "c", "sorte do diabo": "c", "teatro de sombras": "c", "teatro do mundo": "c", "tempestade de aco": "c", "tormenta": "s", "vela dos perdidos": "s", "zona de ameaca": "c", "zona morta": "s"},
+  on() { try { return !!(S.sys && S.sys.id === 'ateneus' && S.scene && AT.on()); } catch (e) { return false; } },
+  key(n) { return normTxt(String(n || '')).replace(/[^a-z0-9]+/g, ' ').trim(); },
+  list(tk) { const st = tk && Actor.state(tk); return st ? (st.atSust ||= []) : []; },
+  has(tk) { const st = tk && Actor.state(tk); return !!(st && Array.isArray(st.atSust) && st.atSust.length); },
+  /* ---------- que tipo de poder ---------- */
+  /** Linhas de Ampliar valendo no degrau N. Alguns poderes do livro trazem o "Ampliar X:" dentro do texto do efeito, então ele também conta. */
+  amps(p, N) {
+    const parts = String(p.ef || '').split(/\s*(?=\bAmpliar \d+:)/); parts.shift();
+    const inl = parts.map(s => s.match(/^Ampliar (\d+):\s*([\s\S]*?)\s*(?:\s\d+)?\s*◆?\s*$/)).filter(Boolean).map(m => [+m[1], m[2]]);
+    return [...(p.amp || []), ...inl].filter(a => a && a[0] <= N && a[0] > num(p.deg, 0));
+  },
+  ampOf(p, N) { return this.amps(p, N).map(a => normTxt(String(a[1] || ''))).join(' | '); },
+  /** Texto do poder no degrau N: o efeito sem os Ampliar embutidos, mais os Ampliar que valem. */
+  txt(p, N) {
+    const base = String(p.ef || '').split(/\s*(?=\bAmpliar \d+:)/)[0].replace(/\s+\d+\s*$/, '').replace(/\s*◆\s*$/, '');
+    return [base, ...this.amps(p, N).map(a => `Ampliar ${a[0]}: ${a[1]}`)].filter(Boolean).join('\n');
+  },
+  /** 's' Sustentado, 'c' Contínuo ou null. Marcas do livro/app, nome do livro e as linhas de Ampliar do degrau usado. */
+  kind(p, N) {
+    const amp = this.ampOf(p, N);
+    if (/sem ser sustentad|nao precisa ser sustentad/.test(amp)) return null;
+    const mk = normTxt([].concat(p.mk || [], p.tags || []).join(' '));
+    let k = /sustentad/.test(mk) ? 's' : /continu/.test(mk) ? 'c' : this.NAMES[this.key(p.n)] || null;
+    if (!k) k = /\(sustentad[ao]\)|sustentad[ao] por ate/.test(amp) ? 's' : /\(continuo\)/.test(amp) ? 'c' : null;
+    return k;
+  },
+  /** Limite em rodadas (1 minuto = 10 rodadas, Livro do Mestre p.40), 'cena' ou null (sem limite no texto). */
+  limit(p, N, k) {
+    const T = normTxt(this.txt(p, N));
+    const m = T.match(/(?:por ate|ate|por) (\d+|um|uma) (minuto|hora|rodada)s?\b/);
+    if (m) { const n = /^\d+$/.test(m[1]) ? +m[1] : 1; return m[2] === 'rodada' ? n : m[2] === 'minuto' ? 10 * n : 600 * n; }
+    if (/ate o fim da cena|dura a cena/.test(T)) return 'cena';
+    return k === 'c' ? 'cena' : null;
+  },
+  limTxt(lim) {
+    if (lim === 'cena') return 'até o fim da cena';
+    if (!(lim > 0)) return '';
+    if (lim % 600 === 0) return `${lim / 600} hora${lim > 600 ? 's' : ''}`;
+    if (lim % 10 === 0) return `${lim / 10} minuto${lim > 10 ? 's' : ''}`;
+    return `${lim} rodada${lim > 1 ? 's' : ''}`;
+  },
+  /** Rodadas que faltam (só em combate e com limite em rodadas). */
+  left(r) {
+    const c = S.scene && S.scene.combat; if (!(c && c.on) || r.r0 == null || typeof r.lim !== 'number') return null;
+    return Math.max(0, r.lim - num(r.used, 0) - (c.round - r.r0));
+  },
+  sentences(txt) { return String(txt || '').replace(/^Ampliar \d+:\s*/gm, '').split(/\n+|(?<=[.;!])\s+/).map(s => s.trim()).filter(Boolean); },
+  repOf(txt) { return this.sentences(txt).find(s => /(cada vez que|quando) voce (?:a |o )?sustenta/.test(normTxt(s))) || ''; },
+  fimOf(txt) { return this.sentences(txt).find(s => /^quando (?:ele |ela )?acaba/.test(normTxt(s))) || ''; },
+  /* ---------- talentos ---------- */
+  names(ch) {
+    const H = (ch && ch.atH) || {}, L = [];
+    for (const f of H.feats || []) L.push(f && f.nome, f && String(f.key || '').split(':').pop());
+    for (const a of H.acoes || []) L.push(a && (a.nome || a.n));
+    for (const n of H.notas || []) L.push(n && n.fonte);
+    for (const t of (ch && ch.tal) || []) L.push(t && (t.n || t.nome));
+    return L.filter(Boolean).map(s => normTxt(String(s)));
+  },
+  hasT(ch, re) { return this.names(ch).some(n => re.test(n)); },
+  /** Quantos dá para manter ao mesmo tempo, contando com o poder novo (fam) e os que já estão (same). */
+  max(ch, k, fam, same) {
+    const re = k === 's' ? (fam === 'linha' ? /^foco duplo\b/ : fam === 'prece' ? /^duas vozes\b/ : null) : (fam === 'truque' ? /^duas caras\b/ : null);
+    return re && this.hasT(ch, re) && same.every(r => r.fam === fam) ? 2 : 1;
+  },
+  /* ---------- quebra ---------- */
+  broken(tk) {
+    if (!tk) return 'saiu do mapa';
+    if (tk.dead) return 'morreu';
+    /* Último Ato (Morte Heroica): age a 0 PV e inconsciente no papel; o poder acaba quando ele morre */
+    const heroic = (Actor.state(tk) || {}).fall === 'heroic';
+    const hp = Actor.hp(tk); if (!heroic && hp.max > 0 && hp.v <= 0) return 'caiu a 0 PV';
+    if (!heroic && Conds.has(tk, 'inconsciente')) return 'ficou inconsciente';
+    if (Conds.has(tk, 'atordoado')) return 'ficou Atordoado';
+    try { if (AT.hasState(tk, 'satur')) return 'ficou Saturado'; } catch (e) { /* ok */ }
+    return '';
+  },
+  /* ---------- usar ---------- */
+  cast(tk, ch, p, N, x = {}) {
+    if (!this.on() || !tk || !p) return;
+    const k = this.kind(p, N); if (!k) return;
+    /* Arsenal Etéreo (Mestre, Arcano): a Lâmina Dançante não precisa ser sustentada */
+    if (this.key(p.n) === 'lamina dancante' && this.hasT(ch, /^arsenal etereo\b/)) return;
+    const why = this.broken(tk), nm = AT.name(tk);
+    if (why) { this.unfx({ n: p.n, tid: tk.id }); Log.sys(`${p.n} acontece uma vez, mas ${nm} ${why}: o poder não se sustenta e acaba agora.`); Store.mark(); Bus.emit('tokens'); return; }
+    const L = this.list(tk), kk = this.key(p.n);
+    /* o mesmo poder de novo: o novo toma o lugar (os efeitos já foram renovados pelo próprio uso) */
+    for (const r of L.filter(r => r.key === kk)) this.end(tk, r, null);
+    const same = L.filter(r => r.k === k), mx = this.max(ch, k, p.fam, same);
+    while (same.length >= mx) this.end(tk, same.shift(), k === 's' ? `${mx > 1 ? 'só dá para sustentar dois' : 'só dá para sustentar um poder'} por vez, e ${p.n} tomou o lugar` : `${mx > 1 ? 'só dois Contínuos' : 'só um Contínuo'} por vez, e ${p.n} tomou o lugar`);
+    const c = S.scene.combat, txt = this.txt(p, N), amp = this.ampOf(p, N);
+    const tids = (x.tids || []).filter(id => id !== tk.id);
+    const rec = {
+      id: uid('ss'), key: kk, n: p.n, k, fam: p.fam || '', N, lim: this.limit(p, N, k), r0: c && c.on && Combat.entryOf(tk.id) ? c.round : null, used: 0,
+      /* em combate, o turno do uso já conta como o turno da rodada (chefe com dois turnos) */
+      ar: c && c.on && Combat.entryOf(tk.id) ? c.round : null,
+      tid: tk.id, aff: x.aff || '', grau: num(x.grau, 1), b: num(x.bonus, 0), dmg: String(x.dmg || ''), tids, teste: p.teste || '', alc: p.alc || '', attr: p.attr || '',
+      rep: this.repOf(txt), fim: this.fimOf(txt), cnt: /duas criaturas/.test(amp) ? 2 : 1,
+      cdp: Math.round(num(x.o && x.o.cdPoder, 0) || AT.v(tk)('cdpoder')), mult: x.weapon ? num(x.weapon.mult, 2) : 2
+    };
+    L.push(rec);
+    const lt = this.limTxt(rec.lim);
+    if (k === 's') Log.sys(`${nm} sustenta ${p.n}${lt ? ` (${rec.lim === 'cena' ? lt : 'até ' + lt})` : ''}: no começo de cada turno, gaste 1 ação para manter${rec.rep ? '; cada vez que sustenta, o efeito se repete' : ''}.`);
+    else Log.sys(`${nm} mantém ${p.n}, Contínuo${lt ? ` (${rec.lim === 'cena' ? lt : 'por ' + lt})` : ''}, sem gastar ações.`);
+    Store.mark(); Bus.emit('tokens');
+  },
+  /* ---------- acabar ---------- */
+  /** Tira os efeitos que o poder pôs (bônus e cura por turno de AtFx), de quem usou. */
+  unfx(r) {
+    const seen = new Set();
+    for (const t of (S.scene && S.scene.tokens) || []) {
+      const st = Actor.state(t); if (seen.has(st)) continue; seen.add(st);
+      for (const c of [...Actor.conds(t)]) if (c && c.d && (c.d.atfx || c.d.hot) && c.d.label === r.n && c.d.src === r.tid) Conds.remove(t, c.id);
+    }
+  },
+  /** why null = troca silenciosa (o mesmo poder de novo). */
+  end(tk, r, why) {
+    const L = this.list(tk), i = L.indexOf(r); if (i < 0) return;
+    L.splice(i, 1);
+    if (r.ask) { const m = Log.find(r.ask); if (m && !m.done) { m.done = 'O poder acabou'; Log.upd(m); } r.ask = null; }
+    if (why != null) {
+      this.unfx(r);
+      Log.sys(`${r.n} (${AT.name(tk)}) acabou: ${why}.${r.fim ? ' ' + r.fim : ''}`);
+    }
+    Store.mark(); Bus.emit('tokens');
+  },
+  breakAll(tk, why) { if (!this.has(tk)) return; for (const r of [...this.list(tk)]) this.end(tk, r, why); },
+  /* ---------- turnos ---------- */
+  turnStart(tk, e) {
+    if (!this.on() || !this.has(tk)) return;
+    const c = S.scene.combat, why = this.broken(tk);
+    for (const r of [...this.list(tk)]) {
+      if (why) { this.end(tk, r, `${AT.name(tk)} ${why}`); continue; }
+      if (r.r0 == null && c && c.on) r.r0 = c.round;
+      if (typeof r.lim === 'number' && c && c.on && num(r.used, 0) + c.round - r.r0 >= r.lim) { this.end(tk, r, `chegou ao limite de ${this.limTxt(r.lim)}`); continue; }
+      if (r.k !== 's') continue;
+      /* chefe com dois turnos na rodada: sustenta uma vez por rodada, no primeiro */
+      if (c && c.on && r.ar === c.round) continue;
+      if (c && c.on) r.ar = c.round;
+      if (r.ask) { const m0 = Log.find(r.ask); if (m0 && !m0.done) { m0.done = 'Passou'; Log.upd(m0); } }
+      const left = this.left(r);
+      const m = Log.post({
+        kind: 'ask', tid: tk.id, src: tk.id, who: tk.name, title: `Sustentar ${r.n}?`,
+        text: `Gaste 1 ação neste turno para manter ${r.n}${r.rep ? ` (${r.rep.replace(/\.$/, '')})` : ''}. Se não sustentar até o fim do turno, o poder acaba.${left != null ? ` ${left === 1 ? 'Resta 1 rodada' : `Restam ${left} rodadas`}.` : ''}`,
+        btns: [{ label: 'Sustentar (1 ação)', act: 'atsust:keep', sid: r.id, cls: 'primary' }, { label: 'Soltar', act: 'atsust:drop', sid: r.id }]
+      });
+      r.ask = m && m.id;
+    }
+    Store.mark();
+  },
+  turnEnd(tk) {
+    if (!this.on() || !this.has(tk)) return;
+    for (const r of [...this.list(tk)]) {
+      if (!r.ask) continue;
+      const m = Log.find(r.ask);
+      if (m && !m.done) { m.done = 'Não sustentou'; Log.upd(m); r.ask = null; this.end(tk, r, 'não gastou a ação para sustentar no turno'); }
+      else r.ask = null;
+    }
+  },
+  combatEnd() {
+    if (!this.on()) return;
+    const seen = new Set();
+    for (const t of S.scene.tokens) {
+      const st = Actor.state(t); if (seen.has(st) || !this.has(t)) continue; seen.add(st);
+      for (const r of [...this.list(t)]) {
+        const longo = r.k === 's' && typeof r.lim === 'number' && r.lim > 10;
+        if (this.FIM_COMBATE === 'todos' || !longo) this.end(t, r, 'fim do combate');
+        /* segue até o limite: guarda as rodadas já gastas (da rodada do uso até a última do combate) para descontar no próximo */
+        else { if (r.r0 != null) r.used = num(r.used, 0) + Math.max(1, num(this._er, r.r0) - r.r0 + 1); r.r0 = null; r.ar = null; if (r.ask) { const m = Log.find(r.ask); if (m && !m.done) { m.done = 'Fim do combate'; Log.upd(m); } r.ask = null; } }
+      }
+    }
+    this._er = null;
+  },
+  rest(ch, rs) {
+    if (!ch || !Array.isArray(ch.atSust) || !ch.atSust.length) return;
+    const why = `descanso${rs && rs.label ? ' (' + rs.label + ')' : ''}`;
+    const t = S.scene.tokens.find(x => Actor.state(x) === ch);
+    if (t) { this.breakAll(t, why); return; }
+    for (const r of ch.atSust.splice(0)) { this.unfx(r); Log.sys(`${r.n} (${ch.name}) acabou: ${why}.`); }
+  },
+  /* ---------- sustentar ---------- */
+  answer(m, b) {
+    const tk = tok(m.tid); if (!tk || m.done) return;
+    const r = this.list(tk).find(x => x.id === b.sid);
+    if (!r) { m.done = 'O poder já tinha acabado'; Log.upd(m); return; }
+    if (b.act === 'atsust:drop') { m.done = 'Soltou'; Log.upd(m); r.ask = null; this.end(tk, r, 'soltou'); return; }
+    const go = () => {
+      if (m.done) return false;
+      m.done = 'Sustentou (1 ação)'; r.ask = null; r.kept = num(r.kept, 0) + 1; Log.upd(m);
+      try { this.repeat(tk, r); } catch (err) { console.warn('sustentados: efeito', err); }
+      Store.mark(); Bus.emit('tokens'); Bus.emit('chars');
+      return true;
+    };
+    if (typeof Eco !== 'undefined' && Eco.on() && Combat.entryOf(tk.id)) { const P = Eco.pip(), k = P ? { id: P.id, n: 1 } : Eco.parse('1 ação'); return Eco.run(tk, k, { label: `Sustentar ${r.n}` }, go); }
+    return go();
+  },
+  tgs(tk, r) {
+    const now = [...S.targets].map(tok).filter(t => t && t !== tk && !t.dead);
+    if (now.length) return now;
+    return (r.tids || []).map(tok).filter(t => t && t !== tk && !t.dead);
+  },
+  pw(r) { return { n: r.n, fam: r.fam, deg: r.N, alc: r.alc, teste: r.teste, attr: r.attr, aff: r.aff || 'nenhuma', amp: [] }; },
+  head(r) { return `${(AT_FAM[r.fam] || ['Poder'])[0]} · degrau ${r.N} · sustentado${r.aff ? ' · ' + AT.affLabel(r.aff) + ' (grau ' + r.grau + ')' : ''}`; },
+  /** "Cada vez que você a sustenta": ataque, teste de resistência, cura ou só o lembrete. */
+  repeat(tk, r) {
+    if (!r.rep) return;
+    const s = normTxt(r.rep), t = normTxt(r.teste);
+    if (/^(ataque|golpe)/.test(t) && /atac/.test(s)) return this.attack(tk, r);
+    const sv = (AT_SAVES.find(x => new RegExp(normTxt(x[1]).slice(0, 5)).test(t)) || [])[0];
+    if (sv && /sofre/.test(s)) return this.save(tk, r, sv);
+    if (/\bcura/.test(s) && typeof AtFx !== 'undefined') {
+      const tg = this.tgs(tk, r), T = tg.length ? tg.slice(0, r.cnt) : [tk];
+      const fx = AtFx.plan(tk, Actor.ch(tk), this.pw(r), r.N, r.rep, { targets: T });
+      if (fx) { const m = Log.post({ kind: 'card', who: tk.name, src: tk.id, title: `${r.n} (sustentado)`, sub: this.head(r), text: r.rep, atfx: fx }); if (!fx.none && AtFx.mayApply(fx)) AtFx.apply(m); return; }
+    }
+    Log.post({ kind: 'card', who: tk.name, src: tk.id, title: `${r.n} (sustentado)`, sub: this.head(r), text: r.rep });
+  },
+  attack(tk, r) {
+    const v = AT.v(tk), fx = Rules.effects(tk, ['check', 'channel', 'attack']), tg = this.tgs(tk, r);
+    const { adv, steps } = Rules.advOf(S.sys, [fx], 0, 0, 0);
+    const roll = Dice.roll(Rules.ladderExpr('1d20 + @b', steps) + (fx.mod ? ` + (${fx.mod})` : ''), { vars: n => (n === 'b' ? r.b : v(n)), adv });
+    const rows = [];
+    for (const t of tg.length ? tg : [null]) {
+      let o2 = null;
+      if (t) { const def = Actor.defense(t, tk); o2 = Systems.judge(S.sys, roll, def, 'attack', { threat: 20 }); o2.dc = def; }
+      const row = { tid: t ? t.id : null, name: t ? t.name : null, total: roll.total, html: roll.html, nat: roll.nat, out: o2, adv, notes: [] };
+      if (r.dmg && (!o2 || o2.hit)) row.dmg = Rules.damageRoll(r.dmg, v, o2 && o2.crit, r.mult);
+      rows.push(row);
+    }
+    const m = { kind: 'attack', who: tk.name, src: tk.id, label: `${r.n} (sustentado)`, head: this.head(r), dmgExpr: r.dmg, dmgType: r.aff ? AT.affLabel(r.aff) : '', rows, mult: r.mult, melee: false, aff: r.aff, power: { n: r.n, deg: r.N, aff: r.aff, grau: r.grau, fam: r.fam }, text: r.rep };
+    Log.post(m); AT.afterHits(rows);
+    if (AT.inCombat(tk)) for (const row of rows) if (row.out && row.out.crit) { AT.gain(tk, 1, 'Crítico'); break; }
+  },
+  save(tk, r, sv) {
+    const tg = this.tgs(tk, r), type = r.aff ? AT.affLabel(r.aff) : '', nm = (AT_SAVES.find(x => x[0] === sv) || [, 'Resistência'])[1];
+    if (tg.length) {
+      const m = Rules.requestSave(tg.map(t => t.id), 'save:' + sv, r.cdp, { dmg: r.dmg, half: true, label: `${r.n} (sustentado)`, type, who: tk.name });
+      if (m) { Object.assign(m, { power: { n: r.n, deg: r.N, aff: r.aff, grau: r.grau, fam: r.fam }, aff: r.aff, src: tk.id, head: this.head(r), text: r.rep }); Log.upd(m); }
+      return;
+    }
+    const d = r.dmg ? Dice.roll(r.dmg) : null;
+    Log.post({ kind: 'card', who: tk.name, src: tk.id, title: `${r.n} (sustentado): ${nm} CD ${r.cdp}`, sub: this.head(r), text: `${r.rep}${d ? `\nDano: ${d.total} (${r.dmg}${type ? ' de ' + type : ''}), metade no Sucesso.` : ''}\nMarque quem está na área (Alvo) antes de sustentar para a mesa pedir o teste.` });
+  },
+  /* ---------- painel do token ---------- */
+  can(tk) { return !!tk && (!Net.player || Net.canControl(tk)); },
+  chips(tk) {
+    if (!this.on() || !this.has(tk)) return '';
+    const ed = this.can(tk);
+    return this.list(tk).map(r => {
+      const left = this.left(r), lt = this.limTxt(r.lim), m = r.ask && Log.find(r.ask), pend = !!(m && !m.done);
+      const lab = `${r.k === 's' ? 'Sustentando' : 'Contínuo'}: ${r.n}${left != null ? ` (${left} rod.)` : ''}`;
+      const tip = `${r.k === 's' ? 'Sustentado: 1 ação no começo de cada turno para manter' : 'Contínuo: não gasta ações'}${lt ? ', ' + (r.lim === 'cena' ? lt : 'até ' + lt) : ''}. Acaba se ficar Atordoado, Saturado ou inconsciente.`;
+      return `<span class="cchip auto atsust" title="${esc(tip)}">${icon('aura', 'sm')}${esc(lab)}${ed && pend ? `<button data-th="atsustok" data-s="${esc(r.id)}" aria-label="Sustentar ${esc(r.n)} (1 ação)" title="Sustentar: gasta 1 ação">Sustentar</button>` : ''}${ed ? `<button data-th="atsustrm" data-s="${esc(r.id)}" aria-label="Soltar ${esc(r.n)}" title="Soltar: o poder acaba">${icon('close', 'sm')}</button>` : ''}</span>`;
+    }).join('');
+  },
+  hud(tk, a, sid) {
+    if (!this.can(tk)) return;
+    const r = this.list(tk).find(x => x.id === sid); if (!r) return;
+    if (a === 'atsustok') {
+      const m = r.ask && Log.find(r.ask); if (!m || m.done) return;
+      const k = (m.btns || []).findIndex(x => x.act === 'atsust:keep'); if (k < 0) return;
+      if (Net.player && Net.relay) { Net.addOp({ t: 'ask', mid: m.id, k }); UI.toast('Enviado à mesa'); } else AT.answer(m, k);
+      return;
+    }
+    if (a === 'atsustrm') {
+      const op = { k: 'atsust', a: 'rm', tid: tk.id, sid };
+      if (Net.player && Net.relay && typeof AtUI !== 'undefined') AtUI.run(op); else this.exec(op, () => true);
+    }
+  },
+  exec(op, ctl) {
+    const tk = tok(op.tid); if (!tk || !ctl(tk)) return;
+    const r = this.list(tk).find(x => x.id === op.sid); if (!r) return;
+    if (op.a === 'rm') { Hist.push(); this.end(tk, r, 'soltou'); }
+  },
+  /* ---------- varredura (mestre ou mesa sozinha): quebra por dano, morte, Saturação mexida na ficha ---------- */
+  busy: false,
+  sweep() {
+    if (this.busy || !this.on() || Net.player) return;
+    this.busy = true;
+    try {
+      const seen = new Set();
+      for (const t of S.scene.tokens) {
+        const st = Actor.state(t); if (seen.has(st) || !this.has(t)) continue; seen.add(st);
+        const why = this.broken(t); if (why) this.breakAll(t, `${AT.name(t)} ${why}`);
+      }
+    } finally { this.busy = false; }
+  },
+  init() {
+    if (window.__atSust) return; window.__atSust = true;
+    /* turnos (a ordem dos outros embrulhos continua: este é o de fora) */
+    const ts0 = AT.turnStart, te0 = AT.turnEnd;
+    AT.turnStart = function (tk, e) { const r = ts0.apply(this, arguments); try { AtSust.turnStart(tk, e); } catch (err) { console.warn('sustentados', err); } return r; };
+    AT.turnEnd = function (tk) { try { AtSust.turnEnd(tk); } catch (err) { console.warn('sustentados', err); } return te0.apply(this, arguments); };
+    /* as perguntas "Sustentar?" */
+    const an0 = AT.answer;
+    AT.answer = function (m, k) { const b = m && (m.btns || [])[k]; if (b && /^atsust:/.test(b.act || '')) { try { return AtSust.answer(m, b); } catch (err) { console.warn('sustentados', err); return; } } return an0.apply(this, arguments); };
+    /* quebra: Atordoado, inconsciente, Saturado */
+    const add0 = Conds.add;
+    Conds.add = function (tk, id) {
+      const c = add0.apply(this, arguments);
+      try { if (c && (id === 'atordoado' || id === 'inconsciente') && AtSust.on() && AtSust.has(tk)) { const why = AtSust.broken(tk); if (why) AtSust.breakAll(tk, `${AT.name(tk)} ${why}`); } } catch (err) { console.warn('sustentados', err); }
+      return c;
+    };
+    const sat0 = AT.addSat;
+    AT.addSat = function (tk) {
+      const r = sat0.apply(this, arguments);
+      try { if (AtSust.on() && AtSust.has(tk) && AT.hasState(tk, 'satur')) AtSust.breakAll(tk, `${AT.name(tk)} ficou Saturado`); } catch (err) { console.warn('sustentados', err); }
+      return r;
+    };
+    /* fim do combate e descansos */
+    const sys = Systems.get('ateneus');
+    if (sys && sys.hooks) {
+      const ce0 = sys.hooks.combatEnd;
+      sys.hooks.combatEnd = function () { const r = ce0 ? ce0.apply(this, arguments) : undefined; try { AtSust.combatEnd(); } catch (err) { console.warn('sustentados', err); } return r; };
+      const rs0 = sys.hooks.rest;
+      sys.hooks.rest = function (api, tk, x) { try { if (x && x.ch) AtSust.rest(x.ch, x.rest); } catch (err) { console.warn('sustentados', err); } return rs0 ? rs0.apply(this, arguments) : undefined; };
+    }
+    /* a rodada em que o combate acabou (o Combat.end volta a rodada para 1 antes do gancho) */
+    if (typeof Combat !== 'undefined' && typeof Combat.end === 'function') {
+      const en0 = Combat.end;
+      Combat.end = function () { const c = S.scene && S.scene.combat; AtSust._er = AtSust.on() && c && c.on ? c.round : null; return en0.apply(this, arguments); };
+    }
+    /* combate apagado sem "Encerrar" (Combat.clear não chama o gancho): conta como fim do combate */
+    if (typeof Combat !== 'undefined' && typeof Combat.clear === 'function') {
+      const cl0 = Combat.clear;
+      Combat.clear = function () { const c = S.scene && S.scene.combat, was = !!(c && (c.on || (c.list || []).length)); AtSust._er = AtSust.on() && c ? c.round : null; const r = cl0.apply(this, arguments); try { if (was && AtSust.on()) AtSust.combatEnd(); } catch (err) { console.warn('sustentados', err); } return r; };
+    }
+    /* os efeitos do poder (AtFx) lembram quem usou, para sair quando o poder acaba */
+    if (typeof AtFx !== 'undefined') {
+      const ar0 = AtFx.applyRow;
+      AtFx.applyRow = function (fx, r) {
+        const out = ar0.apply(this, arguments);
+        try { const t = r && tok(r.tid); if (t && fx && fx.src) for (const c of Actor.conds(t)) if (c && c.d && (c.d.atfx || c.d.hot) && c.d.label === fx.n && !c.d.src) c.d.src = fx.src; } catch (err) { console.warn('sustentados', err); }
+        return out;
+      };
+    }
+    /* as marcas Sustentada/Contínuo passam do livro e do app para a ficha */
+    if (typeof AtData !== 'undefined') { const pw0 = AtData.power; AtData.power = function (p) { const o = pw0.apply(this, arguments); if (o && p && Array.isArray(p.mk) && p.mk.length) o.mk = p.mk.slice(); return o; }; }
+    if (typeof AtApp !== 'undefined') { const po0 = AtApp.pwOf; AtApp.pwOf = function (pw) { const o = po0.apply(this, arguments); const t = pw && pw.p && (pw.p.tags || pw.p.marcas); if (o && Array.isArray(t) && t.length) o.mk = t.slice(); return o; }; }
+    /* painel do token: chip com o poder mantido, Sustentar e × */
+    const ac0 = UI.autoChips, hc0 = UI.hudClick;
+    UI.autoChips = function (tk) { const h = ac0.apply(this, arguments); let x = ''; try { x = AtSust.chips(tk); } catch (err) { console.warn('sustentados', err); } return x ? (h || '') + x : h; };
+    UI.hudClick = function (e) {
+      const b = e && e.target && e.target.closest && e.target.closest('[data-th="atsustrm"],[data-th="atsustok"]');
+      if (b && AtSust.on()) { const tk = Sel.list()[0]; if (tk) AtSust.hud(tk, b.dataset.th, b.dataset.s); return; }
+      return hc0.apply(this, arguments);
+    };
+    /* o × pela mesa (jogador sem gravação direta) */
+    if (typeof AtUI !== 'undefined') { const ex0 = AtUI.exec; AtUI.exec = function (u, op, ctl) { if (op && op.k === 'atsust') { AtSust.exec(op, ctl); return; } return ex0.apply(this, arguments); }; }
+    Bus.on('tokens chars', () => { try { AtSust.sweep(); } catch (err) { console.warn('sustentados', err); } });
+  }
+};
+window.AtSust = AtSust;
+try { AtSust.init(); } catch (err) { console.warn('sustentados', err); }
+/* ATENEUS-SUSTENTADOS fim */
+
+/* ATENEUS-PAINEL-TOKEN v1 */
+/* Ateneus: os botões do painel do token que só têm data-ath (Ímpeto −/+, Saturação −/+,
+   Esquivar e Poderes) não chegavam ao AtUI.hudClick, porque o UI.hudClick só segue quando
+   acha [data-th]. Aqui o clique (e o toque, que vira clique) vai direto ao AtUI.hudClick,
+   com o mesmo token que o original usaria. Botões com data-th seguem o caminho de antes. */
+{
+  const hcPainel0 = UI.hudClick;
+  UI.hudClick = function (e) {
+    const t = e && e.target, b = t && typeof t.closest === 'function' ? t.closest('[data-ath]') : null, d = b && b.dataset;
+    if (d && d.ath && d.th === undefined && S.sys && S.sys.id === 'ateneus' && S.sys.ui && typeof S.sys.ui.hudClick === 'function') {
+      const th = t.closest('[data-th]');
+      /* só quando o botão data-ath é o mais de dentro (um data-th dentro dele segue o caminho de antes) */
+      if (!th || (typeof th.contains === 'function' && th.contains(b))) {
+        const tk = S.sel.size === 1 ? tok([...S.sel][0]) : null;
+        if (tk) { try { S.sys.ui.hudClick(b, tk); } catch (err) { console.warn('painel do token', err); } }
+        return;
+      }
+    }
+    return hcPainel0.apply(this, arguments);
+  };
+}
+/* ATENEUS-PAINEL-TOKEN fim */
+
+/* ATENEUS-PARTES v1 */
+/* Partes quebráveis (Livro p.263-264; Mestre p.75): Quebrar marca uma fratura sem pedir o limiar de PV,
+   Partir quebra a parte de uma vez, Mutilar escolhe o que o alvo perde (num personagem vira Ferimento),
+   Executar faz os aliados do alvo testarem Vontade. As fraturas ficam no token (tk.pq), não na ficha,
+   porque a mesma ficha serve a todos os tokens da criatura. */
+const AtPq = {
+  /* Partir é golpe brutal: pede o alvo Quebrado (p.211). false = mirar na parte também libera o Partir. */
+  PARTIR_LIMIAR: true,
+  /* Executar é golpe brutal: o alvo já tinha de estar Quebrado antes do golpe que o deixa a 0 PV (escolha do Liadon, 20 dez).
+     false = qualquer golpe deste atacante que zera o alvo libera o Executar. */
+  EXE_LIMIAR: true,
+  /** limiar brutal do atacante contra o alvo, como AT.rupture (patamar acima e Ponto Fraco) */
+  brutalB(att, tg) { const gap = att ? Actor.tier(tg) - Actor.tier(att) : 0; let b = gap >= 1 ? 0.10 : 0.25; if (Conds.has(tg, 'pontofraco')) b += 0.25; return b; },
+  NUMW: { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10 },
+  /** "Coroa (3 fraturas): perde X. Pés (2, com 4 fraturas cada): ..." → [{ n, max, f, ef, nota?, cada? }] */
+  parse(txt) {
+    const nt = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const t = String(txt || '').normalize('NFKC').replace(/◆/g, ' ').replace(/([A-Za-zÀ-ÿ])- (?=[a-zà-ÿ])/g, '$1-').replace(/\s+/g, ' ').trim();
+    if (!t) return [];
+    /* cabeça: "Nome (N...)" depois de início, ". ", "; ", ": " ou ", " (lista da Quimera); o parêntese começa com N, "N a M", e segue com fraturas, vírgula, "por" ou fecha */
+    const re = /(^|[.;:]\s+|,\s+)(?:\d{1,3}\s+)?([A-Za-zÀ-ÖØ-öø-ÿ][^().;:,]{0,60}?)\s*\((\d+(?:\s*a\s*\d+)?(?:\s+fraturas?\b|\s*,|\s+por\b|\s*(?=\)))[^)]*)\)/g;
+    const H = []; let m;
+    while ((m = re.exec(t))) {
+      const comma = /^,/.test(m[1]);
+      if (comma && !/^[A-ZÀ-ÖØ-Þ]/.test(m[2]) && !H.length) continue;
+      if (!comma && !/^[A-ZÀ-ÖØ-Þ]/.test(m[2])) continue;
+      H.push({ at: m.index + m[1].length, end: re.lastIndex, n: m[2].trim(), p: m[3].trim(), comma });
+    }
+    const out = [];
+    H.forEach((h, k) => {
+      let ef = t.slice(h.end, k + 1 < H.length ? H[k + 1].at : t.length).replace(/^\s*[:.,]\s*/, '').trim().replace(/[.;,\s]+$/, '');
+      /* lista com vírgula (Quimera): quem não tem efeito usa o da última da lista */
+      if (!ef) for (let j = k + 1; j < H.length && H[j].comma; j++) { const e2 = t.slice(H[j].end, j + 1 < H.length ? H[j + 1].at : t.length).replace(/^\s*[:.,]\s*/, '').trim().replace(/[.;,\s]+$/, ''); if (e2) { ef = e2; break; } }
+      const p = h.p, cada = /\bcada\b/.test(p), lead = +p.match(/^(\d+)/)[1], mF = p.match(/(\d+)\s+fraturas?\b/);
+      let cnt = 1, fr = lead, name = h.n;
+      if (mF && mF.index > 0) { cnt = lead; fr = +mF[1]; }
+      else if (cada) { const w = nt(name).split(' ')[0]; if (this.NUMW[w]) { cnt = this.NUMW[w]; name = name.replace(/^\S+\s+/, ''); name = name.charAt(0).toUpperCase() + name.slice(1); } }
+      const nota = p.replace(/^\d+(\s*a\s*\d+)?(\s+fraturas?)?(\s+cada)?/, '').replace(/(,\s*)?(com\s+)?\d+\s+fraturas?(\s+cada)?/, '').replace(/^[\s,]+|[\s,]+$/g, '').trim();
+      fr = Math.max(1, Math.min(12, fr || 1)); cnt = Math.max(1, Math.min(12, cnt || 1));
+      name = name.charAt(0).toUpperCase() + name.slice(1);
+      for (let i = 0; i < cnt; i++) out.push(Object.assign({ n: cnt > 1 ? `${name} ${i + 1}` : name, max: fr, f: 0, ef }, nota ? { nota } : {}, cada ? { cada: 1 } : {}));
+    });
+    return out;
+  },
+  on() { return typeof AT !== 'undefined' && AT.on(); },
+  _c: new Map(),
+  line(ch) { const m = String((ch && ch.notes) || '').match(/^Partes quebr[aá]veis\.?\s*:\s*(.+)$/mi); return m ? m[1].trim() : ''; },
+  /** partes do livro, lidas da ficha da criatura (só leitura) */
+  tpl(tk) {
+    const ch = tk && Actor.ch(tk); if (!ch || Actor.isPC(tk)) return [];
+    const ln = this.line(ch); if (!ln) return [];
+    let T = this._c.get(ln); if (!T) { T = this.parse(ln).map((p, i) => Object.assign(p, { k: 'p' + i })); this._c.set(ln, T); }
+    return T;
+  },
+  list(tk) { if (!tk) return []; const st = Actor.state(tk); return Array.isArray(st.pq) ? st.pq : this.tpl(tk); },
+  /** cópia do token: criada na primeira fratura */
+  ensure(tk) { const st = Actor.state(tk); if (!Array.isArray(st.pq)) st.pq = this.tpl(tk).map(p => Object.assign({}, p, { f: 0 })); return st.pq; },
+  isBroken(p) { return num(p.f) >= num(p.max); },
+  intact(tk) { return this.list(tk).filter(p => !this.isBroken(p)); },
+  broken(tk) { return this.list(tk).filter(p => this.isBroken(p)); },
+  cap(s) { s = String(s || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; },
+  /** soma n fraturas (negativo desfaz); devolve { p, broke, fixed } ou null */
+  mark(tk, k, n) {
+    const p = this.ensure(tk).find(x => x.k === k); if (!p) return null;
+    const was = this.isBroken(p); p.f = clamp(num(p.f) + n, 0, num(p.max));
+    const now = this.isBroken(p);
+    return { p, broke: !was && now, fixed: was && !now };
+  },
+  logBreak(tk, p) { Log.sys(`Parte quebrada em ${AT.name(tk)}: ${p.n}.${p.ef ? ' ' + this.cap(p.ef).replace(/[.\s]*$/, '.') : ''}`); },
+  /* ---------- Ruptura ---------- */
+  exeOk(m, r, tg) {
+    const hp = Actor.hp(tg); if (!(hp.max > 0) || hp.v > 0) return false;
+    const ap = r.dmg && r.dmg.applied; if (!ap || !(r.tid in ap)) return false;
+    const h = Actor.state(tg).pqHit; if (!h || h.src !== m.src) return false;
+    if (!this.EXE_LIMIAR) return true;
+    if (!(num(h.max) > 0) || !(num(h.before) > 0)) return false;
+    return num(h.before) / num(h.max) <= this.brutalB(tok(m.src), tg);
+  },
+  opts(att, tg, st) {
+    const P = this.intact(tg), O = [], nt = p => (p.nota ? ` · ${p.nota}` : '');
+    const pl = (pre, verb, tail) => P.map(p => [`${pre}~${p.k}`, `${verb}: ${p.n} (${p.f}/${p.max})${nt(p)} · ${tail}`]);
+    if (st.rup) { for (const x of AT_RUP) { if (x[0] === 'quebrar') O.push(...pl('r:quebrar', 'Quebrar', '2 Ímp')); else O.push(['r:' + x[0], `${x[1]} · 2 Ímp`]); } }
+    else O.push(...pl('r:quebrar', 'Quebrar', '2 Ímp'));
+    for (const x of AT_BRUT) {
+      if (x[0] === 'partir') { if (st.brutal || !this.PARTIR_LIMIAR) O.push(...pl('b:partir', 'Partir', '4 Ímp (brutal)')); continue; }
+      if (!st.brutal || x[0] === 'executar') continue;
+      if (x[0] === 'mutilar') {
+        if (Actor.isPC(tg)) for (const c of AT_CIC) O.push(['b:mutilar~' + c[0], `Mutilar: ${c[1]} · 4 Ímp (brutal)`]);
+        else for (const [k, l] of [['acao', 'perde 1 ação por turno'], ['voo', 'perde o voo'], ['desl', 'metade do deslocamento']]) O.push(['b:mutilar~' + k, `Mutilar: ${l} · 4 Ímp (brutal)`]);
+        continue;
+      }
+      O.push(['b:' + x[0], `${x[1]} · 4 Ímp (brutal)`]);
+    }
+    return O;
+  },
+  rowExtra(h, m, r, i) {
+    const att = tok(m.src), tg = tok(r.tid); if (!att || !tg || !AtUI.can(att) || !(r.out && r.out.hit) || (r.rup && r.rup.length)) return h;
+    const st = AT.rupture(att, tg), alive = Actor.hp(tg).v > 0;
+    let O, def;
+    if (alive && !tg.dead) { O = this.opts(att, tg, st); def = st.brutal ? 'b:esmagar' : st.rup ? 'r:derrubar' : O[0] && O[0][0]; }
+    else if (this.exeOk(m, r, tg)) { O = [['b:executar', 'Executar · 4 Ímp (brutal)']]; def = 'b:executar'; }
+    if (!O || !O.length) return h;
+    const sel = `<select class="atrsel" aria-label="Golpe de Ruptura" style="width:auto;max-width:100%;height:28px;font-size:12px">${optHTML(O, def)}</select>`;
+    if (/<select class="atrsel"/.test(h)) return h.replace(/<select class="atrsel"[^>]*>[\s\S]*?<\/select>/, () => sel);
+    const grp = sel + `<button class="btn xs danger" data-act="atrup" data-mid="${m.id}" data-ri="${i}">Romper</button>`;
+    if (h && /<\/div>\s*$/.test(h)) return h.replace(/<\/div>\s*$/, () => grp + '</div>');
+    return (h || '') + `<div class="full row atrx" style="gap:6px">${grp}</div>`;
+  },
+  /** Quebrar, Partir, Mutilar e Executar; os outros golpes seguem no AT.rupture2 de antes */
+  rupture(m, i, eff, arg) {
+    const r = m && m.rows && m.rows[i], att = r && tok(m.src), tg = r && tok(r.tid); if (!att || !tg) return;
+    const bad = t => UI.toast(t, 'bad');
+    if (r.rup && r.rup.length) { bad('Este golpe já rompeu: um efeito de Ruptura por golpe.'); return; }
+    const brutal = AT_BRUT.some(x => x[0] === eff), cost = brutal ? 4 : 2, nm = AT.name(tg), st = AT.rupture(att, tg);
+    let p = null;
+    if (eff === 'quebrar' || eff === 'partir') {
+      const L = this.intact(tg); p = arg ? L.find(x => x.k === arg) : L[0];
+      if (!p) { bad(arg && this.list(tg).some(x => x.k === arg) ? 'Essa parte já está quebrada.' : `${nm} não tem parte quebrável inteira.`); return; }
+      if (eff === 'partir' && this.PARTIR_LIMIAR && !st.brutal) { bad('O alvo ainda não está Quebrado para este atacante.'); return; }
+    } else if (eff === 'mutilar') { if (!st.brutal) { bad('O alvo ainda não está Quebrado para este atacante.'); return; } }
+    else if (eff === 'executar') { if (!this.exeOk(m, r, tg)) { bad(this.EXE_LIMIAR ? 'Executar só vale quando o alvo já estava Quebrado e este golpe o deixa a 0 PV.' : 'Executar só vale quando este golpe deixa o alvo a 0 PV.'); return; } }
+    if (AT.hasState(att, 'vazio') && Actor.ch(att)?.kind === 'pc') { bad(`${att.name} está Vazio: não rompe.`); return; }
+    Hist.push();
+    if (!AT.spend(att, cost)) { bad(`${att.name} não tem ${cost} Ímpeto.`); return; }
+    let lab = '', txt = '', q = null;
+    switch (eff) {
+      case 'quebrar': q = this.mark(tg, p.k, 1); lab = `Quebrar (${p.n})`; txt = q.broke ? '' : `${p.n}: ${q.p.f}/${q.p.max} fraturas.`; break;
+      case 'partir': q = this.mark(tg, p.k, num(p.max)); lab = `Partir (${p.n})`; break;
+      case 'mutilar': lab = this.mutilar(tg, arg); break;
+      case 'executar': lab = 'Executar'; break;
+    }
+    (r.rup ||= []).push(lab);
+    Log.sys(`${att.name} rompe: ${lab} em ${nm}.${txt ? ' ' + txt : ''}`);
+    if (q && q.broke) this.logBreak(tg, q.p);
+    if (eff === 'mutilar' && Actor.isPC(tg) && !arg) Log.sys(`${nm} sofre um Ferimento (escolha qual na ficha: Olho, Braço, Perna…).`);
+    if (eff === 'executar') this.execute(att, tg, m);
+    if (AT.isMinion(tg) && !tg.dead) { const hr = Actor.res(tg).hp; if (hr) hr.v = 0; tg.dead = true; Log.sys(`${nm} era um Lacaio e cai com o golpe de Ruptura.`); }
+    Log.upd(m); Store.mark(); Bus.emit('tokens'); R.req();
+  },
+  mutilar(tg, arg) {
+    if (Actor.isPC(tg)) {
+      const c = AT_CIC.find(x => x[0] === arg); if (!c) return 'Mutilar';
+      Conds.add(tg, 'fer_' + c[0]); return `Mutilar (Ferimento: ${c[1]})`;
+    }
+    const L = Actor.conds(tg), fx = (id, label, desc, extra) => { if (!L.some(c => c.id === id)) L.push({ id, d: Object.assign({ id, label, color: '#8e3b3b', desc, glyph: 'wounded', badge: true, pqm: 1 }, extra || {}) }); Conds.changed(); };
+    if (arg === 'voo') { fx('fx:pqvoo', 'Sem voo', 'Mutilar: perdeu o voo até o fim da cena.'); return 'Mutilar (voo)'; }
+    if (arg === 'desl') {
+      const v = num(Actor.speed(tg)), half = Math.floor(v / 2 / 1.5) * 1.5;
+      fx('fx:pqdesl', 'Deslocamento pela metade', `Mutilar: metade do deslocamento (${String(half).replace('.', ',')} m) até o fim da cena.`, { speedMod: half - v });
+      return 'Mutilar (metade do deslocamento)';
+    }
+    Conds.add(tg, 'mutilado'); return 'Mutilar (1 ação por turno)';
+  },
+  /** CD de Talento = 10 + Maestria + atributo do ataque (p.264) */
+  cd(att, m) {
+    const v = Actor.vars(att), ch = Actor.ch(att);
+    if (m.power) return Math.round(num(v('cdpoder')));
+    const w = ch && (ch.atk || []).find(a => a.name === m.label);
+    const at = w && /^(for|agi|res|int|ins|pre)$/.test(w.attr || '') ? w.attr : num(v('agi_mod')) > num(v('for_mod')) ? 'agi' : 'for';
+    return 10 + Math.round(num(v('maestria'))) + Math.round(num(v(at + '_mod')));
+  },
+  side(t) { return t.fac === 'pc' || t.fac === 'ally' ? 'pc' : t.fac || 'neutral'; },
+  execute(att, tg, m) {
+    const cd = this.cd(att, m), sd = this.side(tg), nm = AT.name(tg);
+    const A = S.scene.tokens.filter(t => t !== tg && t.id !== att.id && t.layer !== 'obj' && !t.hidden && !t.dead && this.side(t) === sd && Actor.hp(t).max > 0 && Actor.hp(t).v > 0 && !Conds.has(t, 'inconsciente'));
+    if (!A.length) { Log.sys(`Executar: nenhum aliado de ${nm} na cena para testar Vontade.`); return; }
+    const F = [];
+    for (const t of A) {
+      const s = Rules.saveFor(t, 'save:vont', cd, true, `Vontade contra Executar (CD ${cd})`);
+      if (!(s && s.out && s.out.hit)) { const c = Conds.add(t, 'amedrontado'); c.src = att.id; F.push(AT.name(t)); }
+    }
+    Log.sys(`Executar (CD ${cd}): ${F.length ? `${F.join(', ')} ${F.length > 1 ? 'ficam Amedrontados' : 'fica Amedrontado'} por ${att.name} e ${F.length > 1 ? 'fogem ou se rendem' : 'foge ou se rende'}.` : `os aliados de ${nm} resistem.`}`);
+  },
+  /* ---------- painel do token ---------- */
+  hud(tk) {
+    if (!this.on() || !tk || Actor.isPC(tk) || !Actor.ch(tk)) return '';
+    const L = this.list(tk), gm = !Net.player; if (!L.length && !gm) return '';
+    const bt = (p, n, lab) => `<button class="btn icon xs" data-th="atpq" data-a="f" data-k="${esc(p.k)}" data-n="${n}" aria-label="${esc(p.n)}: ${lab}">${icon(n < 0 ? 'minus' : 'plus', 'sm')}</button>`;
+    const pills = L.map(p => {
+      const br = this.isBroken(p), tip = gm ? [p.ef && this.cap(p.ef), p.nota].filter(Boolean).join(' · ') : p.nota || '';
+      return `<span class="atg"><span class="pill${br ? ' bad' : ''}" title="${esc(tip)}"><b>${esc(p.n)}</b>&nbsp;${br ? 'quebrada' : `${num(p.f)}/${num(p.max)}`}</span>${gm ? bt(p, -1, 'tirar fratura') + bt(p, 1, 'marcar fratura') + (String(p.k).startsWith('q') ? `<button class="btn icon xs" data-th="atpq" data-a="del" data-k="${esc(p.k)}" aria-label="${esc(p.n)}: apagar a parte criada à mão">${icon('close', 'sm')}</button>` : '') : ''}</span>`;
+    }).join('');
+    return `<div class="atpq row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><span class="hint">Partes quebráveis</span>${pills || '<span class="hint">nenhuma</span>'}${gm ? '<button class="btn xs" data-th="atpq" data-a="add" title="Nova parte, no formato do livro: Asa (2 fraturas): perde o voo">+ parte</button>' : ''}</div>`;
+  },
+  click(tk, b) {
+    if (Net.player) { UI.toast('Só o mestre marca fraturas à mão.', 'bad'); return; }
+    const a = b.dataset.a, k = b.dataset.k, done = () => { Store.mark(); Bus.emit('tokens'); R.req(); UI.hudRender && UI.hudRender(); };
+    if (a === 'f') {
+      Hist.push(); const q = this.mark(tk, k, num(b.dataset.n)); if (!q) return;
+      if (q.broke) this.logBreak(tk, q.p); else if (q.fixed) Log.sys(`${AT.name(tk)}: ${q.p.n} volta a estar inteira (${q.p.f}/${q.p.max}).`);
+      done(); return;
+    }
+    if (a === 'del') { const L = this.ensure(tk), j = L.findIndex(p => p.k === k && String(p.k).startsWith('q')); if (j < 0) return; Hist.push(); L.splice(j, 1); done(); return; }
+    if (a === 'add') {
+      UI.prompt('Nova parte quebrável', '', 'Ex.: Asa (2 fraturas): perde o voo').then(v => {
+        if (!v) return; let P = this.parse(v); if (!P.length) P = [{ n: String(v).slice(0, 40), max: 1, f: 0, ef: '' }];
+        Hist.push(); const L = this.ensure(tk); for (const p of P) { p.k = uid('q'); p.f = 0; L.push(p); }
+        done();
+      });
+    }
+  },
+  /* ---------- sinal no token ---------- */
+  badge(tk) {
+    const B = this.broken(tk); if (!B.length) return null;
+    return { id: 'pqbrk', auto: true, v: B.length, d: { id: 'pqbrk', label: 'Parte quebrada', color: '#b5763a', valued: true, badge: true, glyph: 'wounded', desc: 'Partes quebradas: ' + B.map(p => p.n + (!Net.player && p.ef ? ` (${p.ef})` : '')).join('; ') + '.' } };
+  },
+  /** fim da cena: Mutilar acaba (p.264, "até o fim da cena") */
+  sceneEnd() {
+    const seen = new Set(), who = [];
+    for (const t of (S.scene && S.scene.tokens) || []) {
+      const st = Actor.state(t); if (seen.has(st)) continue; seen.add(st);
+      if (!st.conds) continue; const n0 = st.conds.length;
+      st.conds = st.conds.filter(c => c.id !== 'mutilado' && !(c.d && c.d.pqm));
+      if (st.conds.length !== n0) who.push(AT.name(t));
+    }
+    if (who.length) Log.sys(`Fim da cena: o Mutilar acaba em ${who.join(', ')}.`);
+  },
+  init() {
+    /* golpes de Ruptura */
+    const rup0 = AT.rupture2;
+    AT.rupture2 = function (m, i, kind, eff) {
+      const [e0, arg] = String(eff || '').split('~');
+      if (!AtPq.on() || !['quebrar', 'partir', 'mutilar', 'executar'].includes(e0)) return rup0.apply(this, arguments);
+      return AtPq.rupture(m, i, e0, arg);
+    };
+    /* escolha da parte e do Mutilar no registro */
+    const re0 = AtUI.rowExtra;
+    AtUI.rowExtra = function (m, r, i) {
+      const h = re0.apply(this, arguments);
+      if (!AtPq.on() || !r || !r.tid) return h;
+      try { return AtPq.rowExtra(h, m, r, i); } catch (err) { console.warn('partes', err); return h; }
+    };
+    /* painel do token */
+    const hud0 = AtUI.hud;
+    AtUI.hud = function (tk) { const h = hud0.apply(this, arguments); if (!h) return h; let x = ''; try { x = AtPq.hud(tk); } catch (err) { console.warn('partes', err); } return x ? h + x : h; };
+    const hc0 = UI.hudClick;
+    UI.hudClick = function (e) {
+      const b = e && e.target && e.target.closest && e.target.closest('[data-th="atpq"]');
+      if (b && AtPq.on()) { const tk = Sel.list()[0]; if (tk) AtPq.click(tk, b); return; }
+      return hc0.apply(this, arguments);
+    };
+    /* sinal de parte quebrada no token */
+    const sts0 = AT.states;
+    AT.states = function (tk) {
+      const out = sts0.apply(this, arguments);
+      try { if (AtPq.on() && tk && Array.isArray(out) && !Actor.isPC(tk) && Array.isArray(Actor.state(tk).pq)) { const b = AtPq.badge(tk); if (b) out.push(b); } } catch (err) { /* ok */ }
+      return out;
+    };
+    /* quem levou o alvo a 0 PV (para o Executar) e o fim da cena (Mutilar) */
+    const sys = Systems.get('ateneus');
+    if (sys && sys.hooks) {
+      const ad0 = sys.hooks.afterDamage;
+      sys.hooks.afterDamage = function (api, tk, d) { try { if (tk && d && d.before > 0 && d.after <= 0) Actor.state(tk).pqHit = { src: d.src || null, before: d.before, max: Actor.hp(tk).max, t: Date.now() }; } catch (err) { /* ok */ } return ad0 ? ad0.apply(this, arguments) : undefined; };
+      const ce0 = sys.hooks.combatEnd;
+      sys.hooks.combatEnd = function () { try { AtPq.sceneEnd(); } catch (err) { console.warn('partes', err); } return ce0 ? ce0.apply(this, arguments) : undefined; };
+    }
+    /* cópia de token (Duplicar, Colar) nasce inteira */
+    const fresh = (f, name) => {
+      const f0 = Tokens[name];
+      Tokens[name] = function () {
+        const before = new Set(((S.scene && S.scene.tokens) || []).map(t => t.id)), r = f0.apply(this, arguments);
+        try { if (AtPq.on()) for (const t of S.scene.tokens) if (!before.has(t.id) && !t.link) { delete t.pq; delete t.pqHit; } } catch (err) { /* ok */ }
+        return r;
+      };
+    };
+    fresh(null, 'duplicate'); fresh(null, 'paste');
+  }
+};
+window.AtPq = AtPq;
+try { AtPq.init(); } catch (err) { console.warn('partes', err); }
+/* ATENEUS-PARTES fim */
 (function start() {
   /* ficha avulsa do OP RPG, fora da mesa: index.html#ficha */
   if (/^#ficha\b/.test(location.hash) && typeof OPAlone !== 'undefined') { try { Theme.read(); UI.initLite(); OPAlone.start(); } catch (e) { fatal(e); } return; }
@@ -31587,4 +33469,130 @@ function fatal(err) {
 })();
 </script>
 
-</body></html>
+<script id="ta-kbfix-js">
+/* teclado do celular: acompanha a área visível (visualViewport) e levanta só o painel em edição */
+(function () {
+  if (window.__taKbFix) return; window.__taKbFix = true;
+  var vv = window.visualViewport, root = document.documentElement; if (!vv || !root) return;
+  var MQ = window.matchMedia('(max-width: 760px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)');
+  var COARSE = window.matchMedia('(pointer: coarse)');
+  var PANELS = [['thud', '#thud'], ['tplpop', '#tplpop'], ['ajr', '.ajr'], ['modal', '.modal'], ['dock', '#dock']];
+  var NOKB = /^(button|submit|reset|checkbox|radio|range|color|file|image|hidden)$/;
+  var cur = '', q = 0, was = false, pre = 0, preT = 0, last = [0, 0];
+  function alone() { return root.classList.contains('alone'); }   /* ficha avulsa: ali a página rola de propósito */
+  function typing(el) {
+    if (!el || el.disabled || el.readOnly) return false;
+    if (el.isContentEditable || el.tagName === 'TEXTAREA') return true;
+    if (el.tagName !== 'INPUT') return false;
+    return !NOKB.test(String(el.type || 'text').toLowerCase()) && el.inputMode !== 'none';
+  }
+  function panelOf(el) {
+    for (var i = 0; i < PANELS.length; i++) { var p = el.closest(PANELS[i][1]); if (p) return [PANELS[i][0], p]; }
+    return null;
+  }
+  /* campo dentro de um quadro (a Ficha Ateneus embutida) */
+  function inner(ae) {
+    if (!ae || ae.tagName !== 'IFRAME') return null;
+    try { var d = ae.contentDocument, a = d && d.activeElement; return a && typing(a) ? a : null; } catch (e) { return null; }
+  }
+  function kbNow() { return Math.max(0, Math.round(root.clientHeight - vv.height - vv.offsetTop)); }
+  function land() { return window.innerWidth > root.clientHeight ? 1 : 0; }
+  /* rolagem de verdade só dentro do painel: nada de scrollIntoView, que também empurra a página */
+  function keepVisible(el, panel) {
+    var s = el.parentElement;
+    while (s && s !== document.body) {
+      var cs = getComputedStyle(s);
+      if (/(auto|scroll)/.test(cs.overflowY) && s.scrollHeight > s.clientHeight + 1) break;
+      if (s === panel) { s = null; break; }
+      s = s.parentElement;
+    }
+    if (!s || s === document.body) return;
+    var b = vv.height + vv.offsetTop, fr = el.getBoundingClientRect(), sr = s.getBoundingClientRect();
+    var bottom = Math.min(sr.bottom, b) - 8, top = Math.max(sr.top, vv.offsetTop) + 8;
+    if (fr.bottom > bottom) s.scrollTop += fr.bottom - bottom;
+    else if (fr.top < top) s.scrollTop -= top - fr.top;
+  }
+  /* na ficha embutida: rola a própria ficha até o campo ficar acima do teclado */
+  function keepVisibleFrame(f, el) {
+    try {
+      var d = f.contentDocument, se = d.scrollingElement || d.documentElement, fr = f.getBoundingClientRect(), r = el.getBoundingClientRect();
+      var bottom = fr.top + r.bottom, top = fr.top + r.top;
+      var visB = Math.min(fr.bottom, vv.offsetTop + vv.height) - 12, visT = Math.max(fr.top, vv.offsetTop) + 8;
+      if (bottom > visB) se.scrollTop += bottom - visB; else if (top < visT) se.scrollTop -= visT - top;
+    } catch (e) { /* quadro de outra origem */ }
+  }
+  function unpan() {
+    /* a página do grid nunca rola: desfaz a rolagem que o navegador faz para mostrar o campo */
+    if (alone()) return;
+    if (window.scrollY || window.scrollX) window.scrollTo(0, 0);
+    [root, document.body, document.getElementById('app'), document.getElementById('stage')].forEach(function (e) { if (e && e.scrollTop) e.scrollTop = 0; });
+  }
+  function set(key, kb, vvh) {
+    if (key) {
+      root.style.setProperty('--kb', kb + 'px');
+      root.style.setProperty('--vvh', Math.round(vvh == null ? vv.height : vvh) + 'px');
+      if (root.dataset.kb !== key) root.dataset.kb = key;
+    } else if (root.dataset.kb) delete root.dataset.kb;
+    cur = key;
+  }
+  function run() {
+    q = 0;
+    if (alone()) { set('', 0); pre = 0; return; }
+    var ae = document.activeElement, hit = MQ.matches && typing(ae) ? panelOf(ae) : null, fin = MQ.matches ? inner(ae) : null;
+    var kb = kbNow();
+    var open = Math.abs((vv.scale || 1) - 1) < 0.02 && kb > 80;
+    if (!open || !MQ.matches) {
+      if (pre && MQ.matches && Date.now() - preT < 900) return;   /* subiu antes: espera o teclado chegar */
+      pre = 0; set('', 0); if (was) unpan(); was = false; return;
+    }
+    was = true; pre = 0; last[land()] = kb;
+    if (hit) set(hit[0], kb);
+    else if (fin) { set('', 0); requestAnimationFrame(function () { if (document.activeElement === ae) keepVisibleFrame(ae, fin); }); return; }
+    else if (typing(ae)) set('', 0);      /* outro campo, fora dos painéis: o navegador cuida */
+    else if (cur) set(cur, kb);           /* tocou num botão (Dano, Cura): fica até o teclado fechar */
+    if (cur && hit) { unpan(); requestAnimationFrame(function () { kb = kbNow(); if (cur && kb > 80) root.style.setProperty('--kb', kb + 'px'); if (document.activeElement === ae) keepVisible(ae, hit[1]); }); }
+  }
+  /* sobe o painel já no toque, com a última altura de teclado medida, para o navegador não arrastar a tela */
+  function prelift(el) {
+    if (alone() || !MQ.matches || !COARSE.matches || document.activeElement !== el || !typing(el)) return;
+    var h = panelOf(el); if (!h || kbNow() > 80) return;
+    var H = root.clientHeight, L = land(), g = last[L] || Math.round(H * (L ? 0.55 : 0.42));
+    set(h[0], g, H - g); pre = 1; preT = Date.now(); setTimeout(k, 950);
+  }
+  function k() { if (!q) q = requestAnimationFrame(run); }
+  vv.addEventListener('resize', k); vv.addEventListener('scroll', k);
+  document.addEventListener('focusin', function (e) { var t = e.target; setTimeout(function () { prelift(t); }, 0); k(); setTimeout(k, 350); }, true);
+  document.addEventListener('focusout', function () { setTimeout(k, 60); }, true);
+  try { MQ.addEventListener('change', k); } catch (e) { /* navegador antigo */ }
+  /* painel do token: com o campo de quantidade em foco (Enter aplica Dano), a vida e as condições
+     se atualizam sem recriar o campo, para o teclado não fechar nem a tela pular */
+  try {
+    if (typeof UI === 'object' && UI && typeof UI.hudRender === 'function' && !UI.hudRender.__kb) {
+      var orig = UI.hudRender;
+      var wrap = function () {
+        try {
+          var el = document.getElementById('thud'), ae = document.activeElement;
+          if (el && !el.hidden && ae && ae.id === 'thAmt' && el.contains(ae) && this.hudOpen && S.tool === 'select') {
+            var list = Sel.list(), key = list.map(function (t) { return t.id; }).join(','), row = ae.closest('.amt');
+            if (list.length && el.dataset.k === key && row && row.parentElement === el) {
+              var tmp = document.createElement('div');
+              tmp.innerHTML = list.length === 1 ? this.hudOne(list[0]) : this.hudMany(list);
+              var nr = null, kids = Array.prototype.slice.call(tmp.childNodes);
+              for (var i = 0; i < kids.length; i++) if (kids[i].nodeType === 1 && kids[i].classList.contains('amt')) { nr = kids[i]; break; }
+              if (nr) {
+                var st = el.scrollTop, seen = false;
+                Array.prototype.slice.call(el.childNodes).forEach(function (n) { if (n !== row) el.removeChild(n); });
+                kids.forEach(function (n) { if (n === nr) { seen = true; return; } if (seen) el.appendChild(n); else el.insertBefore(n, row); });
+                el.scrollTop = st; this._hudDirty = false;
+                return;
+              }
+            }
+          }
+        } catch (e) { console.error(e); }
+        return orig.apply(this, arguments);
+      };
+      wrap.__kb = true; UI.hudRender = wrap;
+    }
+  } catch (e) { /* grid sem o painel do token */ }
+})();
+</script></body></html>
