@@ -1705,7 +1705,68 @@ input[type=text]:hover,input[type=number]:hover,input[type=search]:hover,select:
   html[data-kb=thud] #thud,html[data-kb=tplpop] #tplpop{right:calc(8px + env(safe-area-inset-right,0px))}
   html[data-kb=dock] #dock{max-height:calc(var(--vvh,100dvh) - var(--top-h,44px) - 6px)!important}
 }
-</style></head><body>
+</style><style id="ta-initstrip-css">
+/* INICIATIVA-RETRATOS v1: faixa com a ordem dos turnos no alto do mapa */
+#initstrip{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:7;display:flex;align-items:flex-start;gap:8px;width:max-content;max-width:calc(100% - 24px);padding:5px 4px 5px 8px;border-radius:14px;border:1px solid var(--line-2);background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.35);color:var(--fg);user-select:none;-webkit-user-select:none}
+#initstrip[hidden]{display:none}
+#initstrip .is-round{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;height:52px;line-height:1}
+#initstrip .is-round small{font:700 8.5px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#initstrip .is-round b{font:800 18px var(--font-display);margin-top:3px;font-variant-numeric:tabular-nums}
+#initstrip .is-list{list-style:none;margin:0;padding:6px 6px 0;display:flex;align-items:flex-start;gap:7px;overflow-x:auto;overflow-y:hidden;min-width:0;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#initstrip .is-list::-webkit-scrollbar{display:none}
+#initstrip .is-p{flex:none;display:flex;flex-direction:column;align-items:center;min-width:40px}
+#initstrip .is-p>button{position:relative;flex:none;width:40px;height:40px;margin:0 0 8px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+#initstrip .is-p>button:hover{transform:translateY(-2px)}
+#initstrip .is-p>button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+#initstrip .is-av{position:absolute;inset:0;border-radius:50%;background-size:cover;background-position:center;display:grid;place-items:center;overflow:hidden;color:#fff;font:800 12px var(--font-ui);box-shadow:0 0 0 2px var(--fac),0 2px 6px rgba(0,0,0,.5)}
+#initstrip .is-av svg{width:62%;height:62%}
+#initstrip .is-init{position:absolute;left:-5px;top:-4px;z-index:1;min-width:17px;height:15px;padding:0 3px;border-radius:8px;background:var(--surface);border:1px solid var(--line-2);font:700 9.5px/13px var(--font-mono);font-style:normal;color:var(--fg);text-align:center}
+#initstrip .is-slot{position:absolute;right:-6px;top:-5px;z-index:2;display:flex;gap:2px;pointer-events:none}
+#initstrip .is-slot:empty{display:none}
+#initstrip .is-hp{position:absolute;left:5px;right:5px;bottom:-7px;height:4px;border-radius:3px;background:rgba(0,0,0,.6);overflow:hidden}
+#initstrip .is-hp i{display:block;height:100%;transition:width .3s ease}
+#initstrip .is-name{margin-top:1px;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 9.5px var(--font-ui);color:var(--muted)}
+#initstrip .is-p.now{min-width:50px}
+#initstrip .is-p.now>button{width:50px;height:50px}
+#initstrip .is-p.now .is-av{box-shadow:0 0 0 2px var(--fac),0 0 0 4px var(--brass),0 0 16px color-mix(in srgb,var(--brass) 70%,transparent)}
+#initstrip .is-p.now .is-name{max-width:88px;color:var(--brass);font-size:10.5px}
+#initstrip .is-p.mine:not(.now) .is-name{color:var(--fg)}
+#initstrip .is-p.now.enter>button{animation:isin .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes isin{from{transform:scale(.55);opacity:.3}to{transform:none;opacity:1}}
+#initstrip .is-p.acted .is-av{filter:saturate(.35) brightness(.75)}
+#initstrip .is-p.dead .is-av{filter:grayscale(1) brightness(.55)}
+#initstrip .is-p.dead>button::after{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;background:linear-gradient(45deg,transparent 45%,rgba(227,101,93,.95) 45% 55%,transparent 55%)}
+#initstrip .is-p.hid{opacity:.55}
+#initstrip .is-p.hid .is-av{outline:1px dashed var(--muted);outline-offset:3px}
+#initstrip .is-sep{flex:none;align-self:flex-start;display:flex;align-items:center;height:40px;margin:2px -1px 0}
+#initstrip .is-sep span{padding:3px 0 3px 6px;border-left:1px solid var(--line-2);font:700 9px var(--font-ui);color:var(--muted);letter-spacing:.04em}
+#initstrip .is-fold{flex:none;align-self:center;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+#initstrip .is-fold:hover{color:var(--fg);background:var(--surface-2)}
+#initstrip.fold .is-name{display:none}
+#initstrip.fold .is-round{height:46px}
+body.has-is .atc-bar{top:calc(var(--is-b,62px) + 6px)}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  #initstrip{left:var(--is-l,8px);right:var(--is-r,8px);transform:none;margin:0 auto;width:fit-content;max-width:none;gap:5px;padding:4px 2px 4px 6px}
+  #initstrip .is-round{min-width:26px;height:46px}
+  #initstrip .is-round b{font-size:15px}
+  #initstrip .is-list{gap:6px}
+  #initstrip .is-p{min-width:36px}
+  #initstrip .is-p>button{width:36px;height:36px}
+  #initstrip .is-p.now{min-width:44px}
+  #initstrip .is-p.now>button{width:44px;height:44px}
+  #initstrip .is-name{max-width:56px}
+  #initstrip .is-p.now .is-name{max-width:72px}
+  #initstrip .is-fold{width:32px;height:32px}
+  body.has-is #toasts{top:calc(var(--top-h) + var(--is-b,56px) + 6px + env(safe-area-inset-top,0px));bottom:auto}
+}
+@media (prefers-reduced-motion:reduce){#initstrip .is-p.now.enter>button{animation:none}}
+</style>
+<style id="ta-intretrato-css">
+/* INTENCAO-NO-RETRATO v1 */
+#initstrip .is-int{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--ic,#d9a64e);color:#14110c;font:900 11px/1 var(--font-ui);box-shadow:0 0 0 2px var(--surface),0 1px 4px rgba(0,0,0,.5)}
+#initstrip .is-int.gm{opacity:.55;outline:1px dashed var(--ic,#d9a64e);outline-offset:1px}
+</style>
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-dice" viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z M12 7.2l4.6 7.8H7.4z M12 2.5v4.7M3.8 7.25L7.4 15M20.2 7.25L16.6 15M12 21.5L7.4 15M12 21.5l4.6-6.5"/></symbol>
 <symbol id="i-area" viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="5.5"/><path d="M13 21l8-10v10z"/></symbol>
@@ -4866,7 +4927,7 @@ const tok = id => S.scene && S.scene.tokens.find(t => t.id === id);
 const chr = id => S.camp && S.camp.chars.find(c => c.id === id);
 
 const Model = {
-  settings() { return { names: 'hover', bars: 'allies', anim: true, follow: true, autoDamage: true, autoApply: true, rxAuto: true, ecoLock: true, turnBar: true, autoInit: true, skipDead: true, sound: false, units: 'mft', wheel: true }; },
+  settings() { return { names: 'hover', bars: 'allies', anim: true, follow: true, autoDamage: true, autoApply: true, rxAuto: true, ecoLock: true, turnBar: true, initStrip: true, autoInit: true, skipDead: true, sound: false, units: 'mft', wheel: true }; },
   campaign(name, sysId) {
     return { id: uid('c'), v: 1, name, system: sysId, created: Date.now(), updated: Date.now(), scenes: [], active: null, chars: [], log: [], macros: [], journal: [], show: null, amb: null, settings: this.settings() };
   },
@@ -5920,6 +5981,7 @@ function drawOverlays(x, z, now) {
   const d = Input.down;
   const ru = S.ruler;
   Ruler.others(x, z);
+  if (typeof Intent !== 'undefined') Intent.draw(x, z, now);
   if (ru) { const pts = ru.pts.slice(); if (!ru.done && ru.cur) pts.push(ru.cur.x, ru.cur.y); Ruler.draw(x, z, pts, Theme.brass, Ruler.mode()); }
   drawWallPreviews(x, z, d);
   if (d) {
@@ -7610,6 +7672,7 @@ const UI = {
       ${showHp ? `<div class="hpline"><div class="hpbar"><i style="width:${pct * 100}%;background:${hpColor(pct)}"></i></div><span class="hpnum tabnum">${hp.v}/${hp.max}</span></div>` : ''}
       ${conds ? `<div class="th-conds">${conds}</div>` : ''}
       ${tk.note ? `<div class="th-note">${esc(tk.note)}</div>` : ''}
+      ${typeof Intent !== 'undefined' ? Intent.hudLine(tk) : ''}
       <div class="th-acts" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-th="target" aria-pressed="${S.targets.has(tk.id)}">${icon('target')}Alvo</button><button data-th="close">${icon('close')}Fechar</button></div>`;
   },
   hudOne(tk) {
@@ -7631,6 +7694,7 @@ const UI = {
     const st = Actor.state(tk); if (num(st.neg) > 0 && hp.v <= 0) pills.push(`<span class="pill bad" title="Morre ao chegar a ${hp.max}">${num(st.neg)}/${hp.max} PV negativos</span>`); if (st.ds && (st.ds.s || st.ds.f)) pills.push(`<span class="pill warn">Morte: ${st.ds.s}✓ ${st.ds.f}✗</span>`);
     h += `<div class="th-stats">${pills.join('')}</div>`;
     h += `<div class="th-conds">${conds}<button class="btn xs" data-th="conds">${icon('plus', 'sm')} Condição</button></div>`;
+    if (!P && typeof Intent !== 'undefined') h += Intent.hudGM(tk);
     h += `<div class="th-acts"><button data-th="sheet">${icon('sheet')}Ficha</button><button data-th="rolls" aria-pressed="${this.hudRolls}">${icon('bolt')}Rolar</button><button data-th="target" aria-pressed="${isT}">${icon('target')}Alvo</button>${P ? '' : `<button data-th="init" aria-pressed="${inCombat}">${icon('swords')}Combate</button>`}<button data-th="more" aria-pressed="${this.hudMore}">${icon('more')}Mais</button></div>`;
     if (this.hudRolls) h += `<div class="th-rolls">${Sheet.quickRolls(tk, ch)}</div>`;
     if (this.hudMore && P) {
@@ -7687,6 +7751,7 @@ const UI = {
     const b = e.target.closest('[data-th]'); if (!b) return;
     if (S.sys.ui && S.sys.ui.hudClick) { const tk0 = S.sel.size === 1 ? tok([...S.sel][0]) : null; if (tk0 && S.sys.ui.hudClick(b, tk0)) return; }
     const a = b.dataset.th, list = Sel.list(), ids = list.map(t => t.id), tk = list[0]; if (!tk) return;
+    if ((a === 'intent' || a === 'intclr') && typeof Intent !== 'undefined') { Intent.hudClick(a, tk); return; }
     const amt = () => { const i = $('#thAmt'); const v = Math.floor(num(i && i.value, 0)); return v; };
     if (Net.player && ['hide', 'unhide', 'lock', 'dead', 'dup', 'front', 'link', 'mksheet', 'del', 'init', 'gmctl'].includes(a)) return;
     if (Net.player && ['dmg', 'heal', 'temp', 'rmc', 'conds', 'img', 'icon'].includes(a) && !list.every(t => Net.canControl(t))) return;
@@ -8497,7 +8562,7 @@ const Panes = {
       <div class="grid2"><label class="fld">Medidas<select data-set="units">${optHTML(UNITS, st.units || 'mft')}</select></label><label class="fld">Nomes dos tokens<select data-set="names">${optHTML([['hover', 'Ao apontar ou selecionar'], ['always', 'Sempre']], st.names)}</select></label>
         <label class="fld">PV na visão do jogador<select data-set="bars">${optHTML([['allies', 'Personagens e aliados'], ['all', 'Todos'], ['none', 'Nenhum']], st.bars)}</select></label>
         <label class="fld" title="Ao usar um ataque, técnica ou habilidade de alvo, o mapa mostra o alcance e o deslocamento; tocar no alvo anda até ele (se precisar) e rola.">Escolher o alvo no mapa<select data-set="aim">${optHTML(AIM_MODES, st.aim || 'combat')}</select></label></div>
-      <div class="stack">${[['autoDamage', 'Rolar dano sozinho quando o ataque acerta'], ['autoApply', 'Tirar os PV sozinho quando o ataque acerta (dá para desfazer no registro)'], ['rxAuto', 'Avisar as reações na hora: quem pode reagir recebe um cartão para usar (ser atingido, sair do alcance, aliado atingido…)'], ['ecoLock', 'Travar ações e deslocamento no combate (o que já foi gasto fica apagado)'], ['turnBar', 'Mostrar a barra do turno no mapa'], ['wheel', 'Roda de ações: no seu turno, tocar no seu token abre as ações em volta dele'], ['autoInit', 'Rolar iniciativa ao entrar no combate'], ['follow', 'Câmera vai até o token da vez'], ['skipDead', 'Pular derrotados na iniciativa'], ['anim', 'Animações'], ['sound', 'Som dos dados']].map(([k, l]) => `<label class="chk"><input type="checkbox" data-set="${k}" ${st[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div>
+      <div class="stack">${[['autoDamage', 'Rolar dano sozinho quando o ataque acerta'], ['autoApply', 'Tirar os PV sozinho quando o ataque acerta (dá para desfazer no registro)'], ['rxAuto', 'Avisar as reações na hora: quem pode reagir recebe um cartão para usar (ser atingido, sair do alcance, aliado atingido…)'], ['ecoLock', 'Travar ações e deslocamento no combate (o que já foi gasto fica apagado)'], ['turnBar', 'Mostrar a barra do turno no mapa'], ['initStrip', 'Mostrar a ordem dos turnos com retratos no alto do mapa'], ['wheel', 'Roda de ações: no seu turno, tocar no seu token abre as ações em volta dele'], ['autoInit', 'Rolar iniciativa ao entrar no combate'], ['follow', 'Câmera vai até o token da vez'], ['skipDead', 'Pular derrotados na iniciativa'], ['anim', 'Animações'], ['sound', 'Som dos dados']].map(([k, l]) => `<label class="chk"><input type="checkbox" data-set="${k}" ${st[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div>
       <p class="hint" style="margin:0">Tudo fica salvo neste navegador, sozinho. Para levar a campanha para outro aparelho, use Exportar e depois Importar lá.</p>`;
   },
   sceneClick(e) {
@@ -9225,6 +9290,158 @@ const sceneDoc = sc => { const o = {}; for (const k of SCENE_KEYS) o[k] = sc[k] 
 /** Campos da ficha que vão pela procuração em partes (a ficha do app dos Ateneus). */
 const SUB_KEYS = new Set(['atf']);
 const PLAYER_TOK_KEYS = new Set(['x', 'y', 'rot', 'conds', 'res', 'elev', 'aura', 'vis', 'light', 'img', 'icon']);
+/* ---------- intenção do inimigo: o mestre marca o que o inimigo vai fazer no próximo turno e a mesa vê no mapa ---------- */
+const Intent = {
+  K: {
+    atk: { l: 'Atacar', c: '#ff5a4f' },
+    cast: { l: 'Poder', c: '#b48cff' },
+    move: { l: 'Mover', c: '#e3b54b' },
+    help: { l: 'Ajudar', c: '#58b780' },
+    def: { l: 'Defender', c: '#70aaea' },
+    flee: { l: 'Fugir', c: '#9aa3b5' },
+    other: { l: 'Outro', c: '#d9a64e' }
+  },
+  kind(k) { return this.K[k] || this.K.other; },
+  /** A intenção que este aparelho pode ver (o mestre vê todas; os jogadores, só as abertas de quem eles enxergam). */
+  of(tk) {
+    const it = tk && tk.intent; if (!it || typeof it !== 'object' || !it.k || tk.dead) return null;
+    if (S.pv && (it.gm || tk.hidden || !Light.tokVisible(tk))) return null;
+    return it;
+  },
+  seen(t) { return !!t && !(S.pv && (t.hidden || !Light.tokVisible(t))); },
+  targets(it) { return (Array.isArray(it.to) ? it.to : []).slice(0, 8).map(id => tok(id)).filter(Boolean); },
+  /** Ponto de encaixe para outras partes (retratos da iniciativa): cor, rótulo curto e frase, ou null. */
+  badge(tk) { const it = this.of(tk); if (!it) return null; const K = this.kind(it.k); return { k: it.k, c: K.c, label: this.short(it), text: this.text(tk, it), gm: !!it.gm }; },
+  short(it) { const K = this.kind(it.k), t = String(it.txt || '').trim().slice(0, 28); return t ? `${K.l} · ${t}` : K.l; },
+  text(tk, it = tk.intent) {
+    if (!it) return '';
+    const names = this.targets(it).map(t => this.seen(t) ? t.name : 'alguém');
+    const who = names.length > 2 ? names.slice(0, -1).join(', ') + ' e ' + names[names.length - 1] : names.join(' e ');
+    const t = String(it.txt || '').trim().slice(0, 40);
+    let s;
+    switch (it.k) {
+      case 'atk': s = who ? `Vai atacar ${who}` : 'Vai atacar'; if (t) s += ` com ${t}`; break;
+      case 'cast': s = `Vai usar ${t || 'um poder'}`; if (who) s += ` em ${who}`; break;
+      case 'move': s = who ? `Vai até ${who}` : 'Vai se mover'; if (t) s += ` (${t})`; break;
+      case 'help': s = who ? `Vai ajudar ${who}` : 'Vai ajudar um aliado'; if (t) s += ` com ${t}`; break;
+      case 'def': s = 'Vai se defender'; if (t) s += ` (${t})`; break;
+      case 'flee': s = 'Vai fugir'; if (t) s += ` (${t})`; break;
+      default: s = t || 'Tem um plano'; if (who) s += ` (${who})`;
+    }
+    if (num(it.r) > 0) s += `, numa área de ${U.fmt(num(it.r), { single: true })}`;
+    return s + '.';
+  },
+  rgba(hex, a) { const h = String(hex).replace('#', ''); const n = parseInt(h.length === 3 ? h.replace(/./g, c => c + c) : h, 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; },
+  /** Desenha por cima do mapa: área, setas até os alvos, mira nos alvos, sinal no inimigo e o rótulo. */
+  draw(x, z) {
+    const sc = S.scene; if (!sc || S.tool === 'calib') return; const gs = sc.grid.size;
+    for (const tk of sc.tokens) {
+      const it = this.of(tk); if (!it) continue;
+      const K = this.kind(it.k), col = K.c, r = tk.s * gs / 2, faint = !!it.gm || !!tk.hidden;
+      const L = this.targets(it).filter(t => this.seen(t));
+      x.save(); x.globalAlpha = faint ? 0.55 : 1; x.lineCap = 'round'; x.lineJoin = 'round';
+      if (num(it.r) > 0) {
+        const c = it.c === 'self' || !L.length ? tk : L[0], rad = (c === tk ? r : 0) + Math.max(Grid.cellsTo(num(it.r)), c === tk ? 0 : c.s * gs / 2);
+        x.fillStyle = this.rgba(col, 0.16); x.beginPath(); x.arc(c.x, c.y, rad, 0, TAU); x.fill();
+        x.strokeStyle = col; x.lineWidth = 2 / z; x.setLineDash([9 / z, 6 / z]); x.stroke(); x.setLineDash([]);
+      }
+      for (const t of L) {
+        if (t === tk) continue;
+        const dx = t.x - tk.x, dy = t.y - tk.y, d = Math.hypot(dx, dy), r2 = t.s * gs / 2; if (d < r + r2 + 4 / z) continue;
+        const ux = dx / d, uy = dy / d, sx = tk.x + ux * (r + 3 / z), sy = tk.y + uy * (r + 3 / z), ex = t.x - ux * (r2 + 9 / z), ey = t.y - uy * (r2 + 9 / z);
+        const bend = Math.min(d * 0.14, gs * 1.4), cx = (sx + ex) / 2 - uy * bend, cy = (sy + ey) / 2 + ux * bend;
+        const path = () => { x.beginPath(); x.moveTo(sx, sy); x.quadraticCurveTo(cx, cy, ex, ey); };
+        path(); x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = 6 / z; x.stroke();
+        path(); x.strokeStyle = col; x.lineWidth = 3 / z; x.setLineDash(it.k === 'move' || it.k === 'help' ? [10 / z, 7 / z] : []); x.stroke(); x.setLineDash([]);
+        const ax = ex - cx, ay = ey - cy, al = Math.hypot(ax, ay) || 1, hx = ax / al, hy = ay / al, hs = 11 / z;
+        x.beginPath(); x.moveTo(ex + hx * hs * 0.6, ey + hy * hs * 0.6); x.lineTo(ex - hx * hs - hy * hs * 0.7, ey - hy * hs + hx * hs * 0.7); x.lineTo(ex - hx * hs + hy * hs * 0.7, ey - hy * hs - hx * hs * 0.7); x.closePath();
+        x.fillStyle = col; x.strokeStyle = 'rgba(0,0,0,.6)'; x.lineWidth = 1.5 / z; x.fill(); x.stroke();
+        if (it.k !== 'move') {
+          const rr = r2 + 5 / z; x.strokeStyle = col; x.lineWidth = 2.5 / z; x.setLineDash([5 / z, 4 / z]); x.beginPath(); x.arc(t.x, t.y, rr, 0, TAU); x.stroke(); x.setLineDash([]);
+        }
+      }
+      const br = Math.min(Math.max(7 / z, r * 0.22), r * 0.45), bx = tk.x + r * 0.74, by = tk.y - r * 0.74;
+      x.fillStyle = col; x.strokeStyle = 'rgba(10,12,16,.9)'; x.lineWidth = 1.5 / z; x.beginPath(); x.arc(bx, by, br, 0, TAU); x.fill(); x.stroke();
+      x.fillStyle = '#fff'; x.font = `800 ${br * 1.35}px Barlow, system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('!', bx, by + br * 0.06); x.textAlign = 'start'; x.textBaseline = 'alphabetic';
+      tag(x, this.short(it) + (it.gm && !S.pv ? ' (só você vê)' : ''), tk.x, tk.y - r - 5 / z, z, { size: 11, anchor: 'bottom', bg: this.rgba(col, 0.9), color: '#fff' });
+      x.restore();
+    }
+    x.globalAlpha = 1;
+  },
+  /** Linha no painel do token. Mestre: resumo e botões; jogador: só a frase. */
+  hudGM(tk) {
+    if (Net.player) return '';
+    const it = tk.intent && tk.intent.k ? tk.intent : null, K = it ? this.kind(it.k) : null;
+    return `<div class="th-conds th-int">${it ? `<span class="cchip" style="padding-right:8px;border-color:${K.c}" title="${esc(this.text(tk, it))}"><i style="background:${K.c};border-radius:99px"></i>${esc(this.short(it))}${it.gm ? ' · só você' : ''}</span><button class="btn xs" data-th="intent">${icon('target', 'sm')} Mudar intenção</button><button class="btn xs" data-th="intclr">${icon('close', 'sm')} Tirar</button>` : `<button class="btn xs" data-th="intent">${icon('target', 'sm')} Intenção</button>`}</div>`;
+  },
+  hudLine(tk) {
+    const it = this.of(tk); if (!it) return '';
+    const K = this.kind(it.k);
+    return `<div class="th-note" style="border-left:3px solid ${K.c};padding-left:8px"><b style="color:${K.c}">${esc(K.l)}</b> · ${esc(this.text(tk, it))}</div>`;
+  },
+  hudClick(a, tk) {
+    if (Net.player) return;
+    if (a === 'intclr') { Tokens.patch([tk.id], t => { delete t.intent; }, 'Intenção tirada'); UI.hudRender(); return; }
+    this.open(tk);
+  },
+  open(tk) {
+    if (Net.player || !S.scene) return;
+    const sc = S.scene, it = tk.intent && tk.intent.k ? tk.intent : {}, ch = Actor.ch(tk);
+    const pre = new Set(Array.isArray(it.to) ? it.to : [...S.targets].filter(id => id !== tk.id));
+    const rank = t => t.fac === 'pc' ? 0 : t.fac === 'ally' ? 1 : t.fac === tk.fac ? 3 : 2;
+    const others = sc.tokens.filter(t => t.id !== tk.id && !t.dead && t.layer !== 'obj').sort((a, b) => rank(a) - rank(b) || String(a.name).localeCompare(String(b.name)));
+    const atks = [...new Set(((ch && ch.atk) || []).map(a => a && a.name).filter(Boolean))].slice(0, 40);
+    const kinds = Object.entries(this.K).map(([k, v]) => [k, v.l]);
+    const rows = others.length ? others.map(t => `<label class="chk" style="font-size:14px"><input type="checkbox" data-int-to="${esc(t.id)}" ${pre.has(t.id) ? 'checked' : ''}><span class="th-dot" style="background:${(FACTIONS[t.fac] || FACTIONS.neutral).color}"></span>${esc(t.name)}${t.hidden ? ' <span class="hint">(oculto)</span>' : ''}</label>`).join('') : '<p class="hint" style="margin:0">Não há outros tokens na cena.</p>';
+    const many = sc.tokens.filter(t => t.intent && t.intent.k).length;
+    const body = `<div class="grid2">
+        <label class="fld">O que vai fazer<select id="inK">${optHTML(kinds, it.k || 'atk')}</select></label>
+        <label class="fld">Golpe ou poder (opcional)<input type="text" id="inT" maxlength="40" list="inTl" value="${esc(it.txt || '')}" placeholder="Mordida, Bola de fogo…"><datalist id="inTl">${atks.map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>
+      </div>
+      <div class="fld" style="margin-top:10px"><span>Alvos</span><div style="display:grid;gap:6px;max-height:210px;overflow:auto;padding:4px 2px">${rows}</div></div>
+      <div class="grid2" style="margin-top:10px">
+        <label class="fld">Área (raio em ${esc(U.primary())}, 0 = sem área)<input type="number" id="inR" inputmode="decimal" min="0" step="${U.stepP()}" value="${U.toP(num(it.r))}"></label>
+        <label class="fld">Centro da área<select id="inC">${optHTML([['tgt', 'No primeiro alvo'], ['self', 'Em volta dele']], it.c || 'tgt')}</select></label>
+      </div>
+      <div style="display:grid;gap:8px;margin-top:12px">
+        <label class="chk"><input type="checkbox" id="inG" ${it.gm ? 'checked' : ''}> Só eu vejo (os jogadores não veem esta)</label>
+        <label class="chk"><input type="checkbox" id="inKp" ${it.keep ? 'checked' : ''}> Manter depois do turno dele</label>
+      </div>
+      <p class="hint" style="margin:10px 0 0">Sem "manter", a intenção some sozinha quando o turno de ${esc(tk.name)} acaba ou o combate termina.</p>`;
+    const read = d => {
+      const k = $('#inK', d).value, to = [...d.querySelectorAll('[data-int-to]')].filter(i => i.checked).map(i => i.dataset.intTo).slice(0, 8);
+      const o = { k: this.K[k] ? k : 'other', to };
+      const txt = $('#inT', d).value.trim().slice(0, 40); if (txt) o.txt = txt;
+      const rv = num($('#inR', d).value); if (rv > 0) { o.r = Math.round(U.fromP(rv) * 100) / 100; o.c = $('#inC', d).value === 'self' ? 'self' : 'tgt'; }
+      if ($('#inG', d).checked) o.gm = true;
+      if ($('#inKp', d).checked) o.keep = true;
+      return o;
+    };
+    const buttons = [{ label: 'Cancelar', value: null }];
+    if (it.k) buttons.push({ label: 'Tirar', value: 'clear', danger: true });
+    if (many > (it.k ? 1 : 0)) buttons.push({ label: 'Tirar todas da cena', value: 'all' });
+    buttons.push({ label: 'Mostrar', primary: true, value: d => read(d) });
+    UI.dialog({ title: `Intenção de ${tk.name}`, body, buttons }).then(v => {
+      if (!v) return;
+      if (v === 'clear') { Tokens.patch([tk.id], t => { delete t.intent; }, 'Intenção tirada'); }
+      else if (v === 'all') { const ids = sc.tokens.filter(t => t.intent).map(t => t.id); Tokens.patch(ids, t => { delete t.intent; }, `${ids.length} intenções tiradas`); }
+      else if (typeof v === 'object') Tokens.patch([tk.id], t => { t.intent = v; }, v.gm ? 'Intenção guardada só para você' : 'A mesa já vê a intenção no mapa');
+      if (!$('#thud').hidden) UI.hudRender();
+    });
+  },
+  /** O turno de quem tinha intenção acabou: ela some (a não ser que o mestre tenha pedido para manter). */
+  done(tids) {
+    let any = false;
+    for (const id of tids) { const t = tok(id); if (t && t.intent && !t.intent.keep) { delete t.intent; any = true; } }
+    if (any) { Store.mark(); R.req(); }
+    return any;
+  }
+};
+(() => {
+  const te = Combat.turnEnd, en = Combat.end;
+  Combat.turnEnd = function (...a) { const e = this.current(), r = te.apply(this, a); try { if (e && !Net.player) Intent.done([e.tid]); } catch (err) { console.warn('intenção', err); } return r; };
+  Combat.end = function (...a) { const ids = S.scene ? S.scene.combat.list.map(e => e.tid) : [], r = en.apply(this, a); try { if (!Net.player) Intent.done(ids); } catch (err) { console.warn('intenção', err); } return r; };
+})();
 const ARR = { tok: 'tokens', drw: 'draws', tpl: 'tpls' };
 
 const Net = {
@@ -9962,8 +10179,8 @@ const Net = {
   },
   /* ---------- imagens em pedaços no banco ---------- */
   /** Jogador sem escrita no banco: manda a imagem ao mestre pela procuração, em pedaços; ela já aparece aqui na hora. */
-  async sendImage(blob) {
-    const key = uid('pi').replace(/[^\w-]/g, ''), b64 = await blobToB64(blob), CH = this.p2p ? 350000 : 2400, n = Math.max(1, Math.ceil(b64.length / CH));
+  async sendImage(blob, fixedKey) {
+    const key = fixedKey || uid('pi').replace(/[^\w-]/g, ''), b64 = await blobToB64(blob), CH = this.p2p ? 350000 : 2400, n = Math.max(1, Math.ceil(b64.length / CH));
     if (n > 60) throw new Error('imagem grande demais');
     await DB.put('img', 'net:' + key, blob);
     for (let i = 0; i < n; i++) this.addOp({ t: 'img', key, i, n, type: blob.type || 'image/webp', d: b64.slice(i * CH, (i + 1) * CH) });
@@ -12270,8 +12487,10 @@ const AtUI = {
       }
       case 'atblk': {
         const tg = r && tok(r.tid); if (!tg || !ctl(tg) || r.blk || !r.dmg) return;
+        const h0 = window.AtBlk && window.AtBlk.on() ? window.AtBlk.h0() : null; /* ATENEUS-REACOES-MITIGAR v2: a foto de antes da reação, para o Ctrl+Z devolver a reação */
         if (!this.useReaction(tg)) return;
         const red = this.bloq(tg); if (!red) return;
+        if (window.AtBlk && window.AtBlk.on()) { window.AtBlk.block(m, r, tg, red, h0); break; } /* o dano entra menor, sem cura */
         const applied = r.dmg.applied && r.tid in r.dmg.applied ? r.dmg.applied[r.tid] : null;
         if (applied != null) {
           const back = Math.min(red, applied), hr = Actor.res(tg)[S.sys.hp.res];
@@ -15524,6 +15743,7 @@ const Look = {
       <div class="fld"><span>Desempenho neste aparelho</span><div class="seg wide" role="group">${[['auto', 'Automático'], ['lite', 'Leve'], ['max', 'Máximo']].map(([v, l]) => `<button type="button" data-pf="${v}" aria-pressed="${Perf.mode() === v}">${l}</button>`).join('')}</div>
         <p class="hint" style="margin:4px 0 0">${Perf.mode() === 'lite' ? 'Leve: tela em resolução normal (sem nitidez extra), neblina, nuvens, chuva e chamas com menos quadros. Para celulares e PCs mais fracos.' : Perf.mode() === 'max' ? 'Máximo: tudo no capricho, até no celular. Pode esquentar e gastar bateria.' : `Automático: ajusta os efeitos ao aparelho e liga o modo leve sozinho se o mapa começar a travar.${Perf.autoLite ? ' <b>Modo leve ligado agora.</b>' : ''}`}</p></div>
       ${typeof CastFX !== 'undefined' ? CastFX.prefHTML() : ''}
+      ${typeof Impact !== 'undefined' ? Impact.prefHTML() : ''}
       <div class="fld"><span>Roda do mouse no mapa</span><div class="seg wide" role="group">${[['zoom', 'Aproxima e afasta'], ['pan', 'Move o mapa']].map(([v, l]) => `<button type="button" data-wh="mode" data-v="${v}" aria-pressed="${Input.wheelPref().mode === v}">${l}</button>`).join('')}</div></div>
       <div class="grid2"><label class="fld">Velocidade da roda<select data-wh="speed">${optHTML([[0.5, 'Devagar'], [1, 'Normal'], [1.6, 'Rápida'], [2.4, 'Muito rápida']], Input.wheelPref().speed)}</select></label>
         <label class="chk" style="align-self:end"><input type="checkbox" data-wh="invert" ${Input.wheelPref().invert ? 'checked' : ''}> Inverter a direção</label></div>
@@ -20678,6 +20898,24 @@ const D3 = (() => {
       } else x.fillStyle = css(c, mat.a);
       x.fill();
     }
+    /* textura com imagem própria: presa à face (gira junto com o dado), com a luz e a sombra da face por cima */
+    const tex = L.tx && typeof DiceTex !== 'undefined' ? DiceTex.img(L.tx) : null;
+    if (tex) {
+      for (const { f, n } of vis) {
+        const c = mv(M, f.c), s = pz / (pz - c[2]), R2 = mv(M, f.R), D2 = mv(M, f.D), q = r * s / 100;
+        let cr = 0; for (const i of f.v) cr = Math.max(cr, Math.hypot(P.vs[i][0] - f.c[0], P.vs[i][1] - f.c[1], P.vs[i][2] - f.c[2]));
+        const z = cr * 100 * 1.06;
+        x.save(); poly(f); x.clip();
+        x.transform(R2[0] * q, R2[1] * q, D2[0] * q, D2[1] * q, cx + c[0] * r * s, cy + c[1] * r * s);
+        x.globalAlpha = A0 * (mat.a < 1 ? 0.8 : 1); x.drawImage(tex, -z, -z, z * 2, z * 2);
+        x.restore();
+        const lit = mat.amb + mat.dif * Math.max(0, dot(n, LUZ)), sp = Math.pow(Math.max(0, dot(n, MEIO)), mat.pw) * mat.sp;
+        poly(f);
+        if (lit < 1) { x.globalAlpha = A0 * Math.min(0.7, (1 - lit) * 0.75); x.fillStyle = '#000'; x.fill(); }
+        if (sp > 0.02) { x.globalAlpha = A0 * Math.min(0.5, sp * 0.55); x.fillStyle = '#fff'; x.fill(); }
+        x.globalAlpha = A0;
+      }
+    }
     /* arestas */
     x.lineJoin = 'round';
     if (L.m === 'neon') { x.save(); x.shadowColor = L.e; x.shadowBlur = r * 0.35; x.strokeStyle = css(edge, 0.95); x.lineWidth = r * 0.05; for (const { f } of vis) { poly(f); x.stroke(); } x.restore(); }
@@ -20695,12 +20933,13 @@ const D3 = (() => {
       const txt = f === front ? String(o.front) : label(k, f.idx, o.mode);
       if (pipsOn && f !== front) {
         const d = f.inr * 100 * 0.5, pr0 = f.inr * 100 * 0.15;
-        for (const [px, py] of PIPS[f.idx] || []) { x.beginPath(); x.arc(px * d, py * d, pr0, 0, TAU); x.fillStyle = 'rgba(0,0,0,.35)'; x.fill(); x.beginPath(); x.arc(px * d, py * d - pr0 * 0.12, pr0 * 0.9, 0, TAU); x.fillStyle = ink; x.fill(); }
+        for (const [px, py] of PIPS[f.idx] || []) { x.beginPath(); x.arc(px * d, py * d, pr0, 0, TAU); x.fillStyle = 'rgba(0,0,0,.35)'; x.fill(); x.beginPath(); x.arc(px * d, py * d - pr0 * 0.12, pr0 * 0.9, 0, TAU); if (tex) { x.lineWidth = pr0 * 0.4; x.strokeStyle = DiceTex.halo(ink); x.stroke(); } x.fillStyle = ink; x.fill(); }
       } else {
         const fs = f.inr * 100 * (txt.length > 2 ? 1.05 : txt.length > 1 ? (k === 10 || k === 8 || k === 4 ? 1.2 : 1.32) : (k === 6 ? 1.45 : 1.6));
         x.font = `${L.font === 'serif' ? 700 : 800} ${fs}px ${font}`; x.textAlign = 'center'; x.textBaseline = 'middle';
         if (L.m === 'neon') { x.shadowColor = ink; x.shadowBlur = fs * 0.35; }
         else { x.fillStyle = 'rgba(0,0,0,.38)'; x.fillText(txt, fs * 0.03, fs * 0.08); }
+        if (tex) { x.lineJoin = 'round'; x.lineWidth = fs * 0.16; x.strokeStyle = DiceTex.halo(ink); x.strokeText(txt, 0, fs * 0.05); }
         x.fillStyle = ink; x.fillText(txt, 0, fs * 0.05);
         if ((txt === '6' || txt === '9') && k !== 6) { x.fillRect(-fs * 0.22, fs * 0.42, fs * 0.44, fs * 0.07); }
       }
@@ -20741,7 +20980,7 @@ const DiceLook = {
   },
   get() { return this.opt || this.load(); },
   save() { Prefs.set(this.KEY, this.opt); Bus.emit('dicelook'); },
-  pack() { const o = this.get(); return { th: o.th, o: o.o, p: o.pips ? 1 : 0, f: o.font }; },
+  pack() { const o = this.get(); try { DiceTex.share(o.o); } catch { /* ok */ } return { th: o.th, o: o.o, p: o.pips ? 1 : 0, f: o.font }; },
   /** Aparência de um tipo de dado, a partir do pacote (de quem rolou) ou das minhas escolhas. */
   of(dl, s) {
     const me = this.get(), src = dl && me.theirs !== false ? dl : this.pack();
@@ -20749,10 +20988,83 @@ const DiceLook = {
     const th = DICE_THEMES[src.th] || DICE_THEMES.arco, base = th.t ? th.t[s] || th.t[20] : th.all;
     const ov = src.o && typeof src.o === 'object' ? src.o[s] : null;
     const c = Array.isArray(ov) ? ov : [];
-    return { b: okC(c[0]) ? c[0] : base[0], i: okC(c[1]) ? c[1] : base[1], e: okC(c[2]) ? c[2] : base[2], m: MAT_OK.has(c[3]) ? c[3] : th.m, pips: src.p == null ? !!src.pips : !!src.p, font: (src.f || src.font) === 'serif' ? 'serif' : 'ui' };
+    return { b: okC(c[0]) ? c[0] : base[0], i: okC(c[1]) ? c[1] : base[1], e: okC(c[2]) ? c[2] : base[2], m: MAT_OK.has(c[3]) ? c[3] : th.m, tx: typeof DiceTex !== 'undefined' && DiceTex.ok(c[4]) ? c[4] : '', pips: src.p == null ? !!src.pips : !!src.p, font: (src.f || src.font) === 'serif' ? 'serif' : 'ui' };
   }
 };
 const MAT_OK = new Set(DICE_MATS.map(m => m[0]));
+/* ---------- textura com imagem própria (Meus dados) ----------
+   A imagem é cortada em quadrado, reduzida (até 256 px, ~38 KB) e guardada no aparelho ("dtx:<marca>").
+   A rolagem leva só a marca (16 letras); na mesa online a imagem vai uma vez para a mesa com nome fixo
+   ("db:dtx<marca>") e quem vê a rolagem baixa por esse nome, como as imagens dos tokens. */
+const DiceTex = {
+  MAX: 38000, sent: new Set(), miss: new Set(), tm: 0,
+  ok(h) { return typeof h === 'string' && /^[0-9a-f]{16}$/.test(h); },
+  /** A imagem pronta para desenhar, ou null (ainda carregando, ou não existe). */
+  img(h) {
+    if (!this.ok(h) || typeof Img === 'undefined') return null;
+    const a = Img.get('dtx:' + h); if (a) return a;
+    return typeof Net !== 'undefined' && Net.db ? Img.get('db:dtx' + h) : null;
+  },
+  /** Cor do contorno que deixa o número legível sobre a imagem. */
+  halo(ink) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(ink || ''), v = m ? parseInt(m[1], 16) : 0xffffff;
+    const lum = 0.299 * ((v >> 16) & 255) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255);
+    return lum > 140 ? 'rgba(0,0,0,.8)' : 'rgba(255,255,255,.85)';
+  },
+  async bitmap(file) {
+    try { return await createImageBitmap(file); } catch { /* segue pelo <img> */ }
+    const u = URL.createObjectURL(file);
+    try { return await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('imagem')); im.src = u; }); }
+    finally { setTimeout(() => URL.revokeObjectURL(u), 1000); }
+  },
+  /** Meio da imagem em quadrado, pequeno: webp; sem webp, png (se couber, guarda a transparência) ou jpeg. */
+  async shrink(file) {
+    const bmp = await this.bitmap(file), w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight, m = Math.min(w, h);
+    if (!m) throw new Error('imagem vazia');
+    const SZ = [[256, 0.86], [224, 0.8], [192, 0.74], [160, 0.68], [128, 0.62]];
+    let out = null;
+    for (let j = 0; j < SZ.length && !out; j++) {
+      const [side, q] = SZ[j], c = document.createElement('canvas'); c.width = c.height = Math.min(side, m);
+      const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(bmp, (w - m) / 2, (h - m) / 2, m, m, 0, 0, c.width, c.height);
+      for (const t of ['image/webp', 'image/png', 'image/jpeg']) {
+        const b = await new Promise(r => c.toBlob(r, t, q));
+        if (!b || b.type !== t) continue;
+        if (b.size <= this.MAX || (j === SZ.length - 1 && t === 'image/jpeg')) { out = b; break; }
+      }
+    }
+    try { bmp.close && bmp.close(); } catch { /* ok */ }
+    if (!out) throw new Error('não deu para reduzir a imagem');
+    return out;
+  },
+  async mark(blob) {
+    const buf = new Uint8Array(blob.arrayBuffer ? await blob.arrayBuffer() : await new Response(blob).arrayBuffer());
+    try { const d = new Uint8Array(await crypto.subtle.digest('SHA-256', buf)); return [...d.slice(0, 8)].map(v => v.toString(16).padStart(2, '0')).join(''); }
+    catch { let a = 0x811c9dc5, b = 0x01000193; for (const v of buf) { a = Math.imul(a ^ v, 0x01000193) >>> 0; b = Math.imul(b ^ v, 0x5bd1e995) >>> 0; } return a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0'); }
+  },
+  /** Imagem escolhida: guarda no aparelho e, na mesa online, manda para a mesa. Devolve a marca. */
+  async fromFile(file) {
+    const b = await this.shrink(file), h = await this.mark(b);
+    await DB.put('img', 'dtx:' + h, b); await Img.load('dtx:' + h, b);
+    this.miss.delete(h); this.send(h, b);
+    return h;
+  },
+  ctx() { return [typeof P2P !== 'undefined' ? P2P.code : '', Net.gm ? 'g' : 'p', S.camp && S.camp.id || ''].join('|'); },
+  /** Manda à mesa as imagens usadas nos meus dados (uma vez por mesa). */
+  share(o) {
+    if (typeof Net === 'undefined' || !Net.live) return;
+    const hs = new Set(); for (const k in o || {}) { const v = o[k]; if (Array.isArray(v) && this.ok(v[4])) hs.add(v[4]); }
+    for (const h of hs) this.send(h);
+  },
+  async send(h, blob) {
+    if (typeof Net === 'undefined' || !Net.live || !this.ok(h) || (!blob && this.miss.has(h))) return;
+    const can = (Net.gm && Net.db) || (Net.relay && !Net.gm); if (!can) return;
+    const k = this.ctx() + '|' + h; if (this.sent.has(k)) return; this.sent.add(k);
+    try {
+      const b = blob || await DB.get('img', 'dtx:' + h); if (!b) { this.miss.add(h); this.sent.delete(k); return; }
+      if (Net.gm && Net.db) await Net.putImage(b, 'dtx' + h); else await Net.sendImage(b, 'dtx' + h);
+    } catch (e) { this.sent.delete(k); console.warn('textura dos dados', e); }
+  }
+};
 const DIE_SCALE = { 4: 0.92, 6: 0.8, 8: 0.92, 10: 0.92, 12: 0.98, 20: 1.04, '10t': 0.92 };
 /** Forma usada para um número de lados (d2, d3, d7… usam a forma mais próxima com o número escrito). */
 function dieKind(s) { if (s === 'F') return 6; if ([4, 6, 8, 10, 12, 20].includes(s)) return s; return s <= 4 ? 4 : s <= 6 ? 6 : s <= 8 ? 8 : s <= 10 ? 10 : s <= 12 ? 12 : 20; }
@@ -20939,8 +21251,8 @@ const D3fx = { cur: null };
   drawD20 = function (x, cx, cy, Rr, rot, label, look, flash) {
     const f = D3fx.cur; if (!f) return d20o(x, cx, cy, Rr, rot, label, look, flash);
     const L = Object.assign({}, DiceLook.of(f.dl, 20));
-    if (look === DIE_LOOK.crit) Object.assign(L, { b: '#e8b23a', i: '#3a2400', e: '#fff3c4', m: 'metal' });
-    else if (look === DIE_LOOK.fum) Object.assign(L, { b: '#b8231b', i: '#ffffff', e: '#ffc2b8', m: L.m === 'metal' ? 'solid' : L.m });
+    if (look === DIE_LOOK.crit) Object.assign(L, { b: '#e8b23a', i: '#3a2400', e: '#fff3c4', m: 'metal', tx: '' });
+    else if (look === DIE_LOOK.fum) Object.assign(L, { b: '#b8231b', i: '#ffffff', e: '#ffc2b8', m: L.m === 'metal' ? 'solid' : L.m, tx: '' });
     if (!f._ax) { const sd = num(f.seed, 7); f._ax = D3.nrm([Math.sin(sd * 1.7), Math.cos(sd * 2.3), 0.55 + (sd % 5) / 10]); f._th = ((sd % 9) - 4) * 0.06; }
     const v = num(label, 0), real = f.nat != null && v >= 1 && v <= 20 && String(label) === String(f.nat);
     const idx = real ? v : (f.nat != null && f.nat >= 1 && f.nat <= 20 ? f.nat : 20);
@@ -20990,6 +21302,7 @@ const DiceUI = {
         <label class="fld">Bordas<input type="color" data-dlc="2" value="${L.e}"></label>
         <label class="fld">Material<select data-dlc="3">${optHTML(DICE_MATS, L.m)}</select></label>
       </div>
+      <div class="row dl-tx" style="gap:8px;align-items:center;flex-wrap:wrap"><span class="lu-pl">Textura do d${this.sel}</span>${L.tx && Img.url('dtx:' + L.tx) ? `<img src="${esc(Img.url('dtx:' + L.tx))}" alt="" style="width:36px;height:36px;border-radius:8px;object-fit:cover;border:1px solid var(--line-2)">` : ''}<button type="button" class="btn xs" data-dltx="pick">${L.tx ? 'Trocar imagem' : 'Usar uma imagem sua'}</button>${L.tx ? `<button type="button" class="btn xs ghost" data-dltx="off">Tirar imagem</button>` : ''}</div>
       <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn xs" data-dla="all">Usar no d${this.sel} e em todos</button>${cur.length ? `<button type="button" class="btn xs ghost" data-dla="reset">Voltar ao tema (${esc(th ? th.n : '')})</button>` : ''}</div>
       <div class="lu-pl">Arremesso</div>
       <div class="grid2">
@@ -21016,9 +21329,21 @@ const DiceUI = {
           const o = DiceLook.get();
           const t = e.target.closest('[data-dlth]'); if (t) { o.th = t.dataset.dlth; o.o = {}; DiceLook.save(); re(d); return; }
           const s = e.target.closest('[data-dls]'); if (s) { this.sel = +s.dataset.dls; re(d); return; }
+          const tx = e.target.closest('[data-dltx]'); if (tx) {
+            const sel = this.sel, put = h => { const o2 = DiceLook.get(), L = DiceLook.of(null, sel), v = (o2.o[sel] || [L.b, L.i, L.e, L.m]).slice(0, 4); if (h) v[4] = h; o2.o[sel] = v;
+            if (!h) { delete o2.o[sel]; const T0 = DiceLook.of(null, sel); if (v.some((c, j) => c !== [T0.b, T0.i, T0.e, T0.m][j])) o2.o[sel] = v; }
+            DiceLook.save(); if (d.isConnected) re(d); };
+            if (tx.dataset.dltx === 'off') { put(''); return; }
+            UI.pickFile('image/*', async f => {
+              if (!/^image\//.test(f.type || 'image/')) { UI.toast('Escolha um arquivo de imagem (JPG, PNG ou WebP).', 'bad'); return; }
+              try { put(await DiceTex.fromFile(f)); UI.toast(`Imagem no d${sel}. "Usar no d${sel} e em todos" passa para os outros dados.`); }
+              catch (err) { console.warn('textura dos dados', err); UI.toast('Não consegui usar essa imagem. Tente outra (JPG ou PNG).', 'bad'); }
+            });
+            return;
+          }
           const a = e.target.closest('[data-dla]'); if (a) {
             if (a.dataset.dla === 'reset') delete o.o[this.sel];
-            else { const L = DiceLook.of(null, this.sel), v = [L.b, L.i, L.e, L.m]; for (const k of DICE_SIDES) o.o[k] = v.slice(); }
+            else { const L = DiceLook.of(null, this.sel), v = [L.b, L.i, L.e, L.m].concat(L.tx ? [L.tx] : []); for (const k of DICE_SIDES) o.o[k] = v.slice(); }
             DiceLook.save(); re(d);
           }
         });
@@ -21068,6 +21393,8 @@ const DiceUI = {
   Panes.modeHTML = function () { return mh0.apply(this, arguments) + `<button class="btn xs ghost dl-open" data-dlopen="1" title="Cores, material e arremesso dos seus dados">${icon('palette', 'sm')} Meus dados</button>`; };
   document.addEventListener('click', e => { const b = e.target.closest('[data-dlopen]'); if (b) { e.preventDefault(); DiceUI.open(); } });
   Bus.on('dicelook', () => { try { DiceUI.paintTray(); } catch { /* ok */ } });
+  Bus.on('img', id => { if (/^(dtx:|db:dtx)/.test(String(id))) try { DiceUI.paintTray(); } catch { /* ok */ } });
+  Bus.on('net', () => { clearTimeout(DiceTex.tm); DiceTex.tm = setTimeout(() => { try { DiceTex.share(DiceLook.get().o); } catch { /* ok */ } }, 1500); });
 }
 /* ============================================================
    Edição de cutscene dentro da mesa: correção de cor (CC) com
@@ -30997,6 +31324,198 @@ window.AtCura = AtCura;
   };
 }
 
+/* ===== Impacto nos golpes ===== */
+/* ============================================================
+   Impacto nos golpes: no instante em que o dano cai no token,
+   1. pausa curta: os efeitos do mapa (dado, faíscas, número, barra
+      de PV) param por 50 a 130 ms, e o token atingido treme nela;
+   2. a tela treme (só o mapa, o painel fica parado);
+   3. um clarão estoura no alvo, do lado de quem bateu.
+   Golpe que leva mais vida e crítico pesam mais. Cada tela faz o
+   seu a partir do dano que já recebe: nada novo vai pela rede.
+   Aparência → "Impacto nos golpes": Completo, Suave (clarão e um
+   tremor leve, sem pausa) ou Desligado (fica salvo no aparelho).
+   Com "Animações" desligadas na campanha, nada. Com movimento
+   reduzido no sistema: sem tremor e sem pausa, só um clarão leve.
+   Leve no celular: o tremor é um deslocamento do mapa pelo
+   navegador (sem redesenhar), o clarão é um brilho pronto.
+   ============================================================ */
+const Impact = {
+  MAXSTOP: 140, MAXAMP: 9,
+  stopUntil: 0, lastT: 0, sh: null, shRaf: 0, spr: null, _rm: null,
+
+  /* ---------- preferências ---------- */
+  pref() { const v = Prefs.get('impact', 'full'); return v === 'soft' || v === 'off' ? v : 'full'; },
+  reduced() { try { this._rm ||= matchMedia('(prefers-reduced-motion: reduce)'); return !!this._rm.matches; } catch { return false; } },
+  on() { return !!(S.camp && S.scene) && FX.animOn() && this.pref() !== 'off'; },
+  prefHTML() {
+    const v = this.pref(), opt = [['full', 'Completo'], ['soft', 'Suave'], ['off', 'Desligado']];
+    let hint = v === 'off' ? 'Desligado: o acerto fica como antes (número, token tremendo e barra de PV).'
+      : v === 'soft' ? 'Suave: clarão no alvo e um tremor leve no mapa, sem a pausa.'
+        : 'Completo: no acerto, tudo para por um instante, o mapa treme e um clarão estoura no alvo. Golpe forte e crítico pesam mais.';
+    if (v !== 'off' && this.reduced()) hint += ' Este aparelho pede menos movimento: sem tremor e sem pausa, só o clarão.';
+    return `<div class="fld" data-imp-box><span>Impacto nos golpes</span><div class="seg wide" role="group">${opt.map(([k, l]) => `<button type="button" data-imp="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div><p class="hint" style="margin:4px 0 0">${hint}</p></div>`;
+  },
+
+  /* ---------- o golpe ---------- */
+  /** Peso de 0 a 1: a parte da vida que o golpe levou (40% ou mais = cheio); crítico soma. */
+  weight(tk, n, crit) {
+    let f = 0.12;
+    try { const h = Actor.hp(tk); if (h && num(h.max) > 0) f = n / num(h.max); } catch { /* sem ficha */ }
+    let w = 0.25 + 0.75 * Math.min(1, Math.max(0, f) * 2.5);
+    if (crit) w += 0.35;
+    return clamp(w, 0, 1);
+  },
+  /** Chamado junto com o número de dano (FX.dmg). o: { n, crit, at } */
+  hit(tk, o) {
+    if (!tk || !o || num(o.heal) > 0 || !this.on()) return;
+    const n = Math.max(0, Math.floor(num(o.n))); if (n <= 0) return; /* escudo segurou tudo: sem impacto */
+    const now = performance.now(), at = Math.max(now, num(o.at, 0)), crit = !!o.crit;
+    if (R.fx.some(f => f.k === 'impact' && f.tid === tk.id && Math.abs(f.t0 - at) < 90)) return;
+    /* de onde veio: o golpe ou o projétil que chega neste alvo agora */
+    let src = null;
+    for (const f of R.fx) if ((f.k === 'cfx-swing' || f.k === 'cfx-shot') && f.tid === tk.id && f.src && Math.abs(f.t0 + f.dur - at) < 900) src = f.src;
+    R.fx.push({ k: 'impact', draw: drawImpactFx, tid: tk.id, src, w: this.weight(tk, n, crit), crit, t0: at, dur: crit ? 380 : 280, fired: false });
+    R.req();
+  },
+  /** Primeiro quadro do golpe: pausa e tremor. */
+  fire(f, now) {
+    if (this.reduced()) return;
+    const full = this.pref() === 'full', phone = isPhone();
+    if (full) this.stop(now, Math.round((f.crit ? 85 : 45) + 45 * f.w));
+    const amp = (full ? 1.5 + 5.5 * f.w : 1 + 2 * f.w) * (f.crit ? 1.3 : 1) * (phone ? 0.8 : 1);
+    this.shake(now, amp, (f.crit ? 300 : 180 + 90 * f.w));
+  },
+
+  /* ---------- pausa ---------- */
+  stop(now, ms) {
+    const end = now + Math.min(ms, this.MAXSTOP);
+    if (end <= this.stopUntil) return;
+    if (this.stopUntil <= now) this.lastT = now;
+    this.stopUntil = end;
+  },
+  /** Antes de cada quadro: durante a pausa, o relógio dos efeitos não anda (o tremor do token e o clarão andam). */
+  pre(now) {
+    if (!this.stopUntil) return;
+    const t = Math.min(now, this.stopUntil), d = t - this.lastT; this.lastT = t;
+    if (d > 0 && d < 400) {
+      for (const f of R.fx) if (f.k !== 'impact' || !f.fired) f.t0 += d;
+      for (const g of FX.ghost.values()) g.t0 += d;
+      try { for (const [k, v] of HitFX.land) HitFX.land.set(k, v + d); } catch { /* sem dado */ }
+    }
+    if (now >= this.stopUntil) this.stopUntil = 0;
+  },
+
+  /* ---------- tremor do mapa ---------- */
+  shake(now, amp, dur) {
+    if (!R.cv || !R.cv.style) return;
+    amp = Math.min(this.MAXAMP, amp);
+    const s = this.sh;
+    if (s && now < s.t0 + s.dur) {
+      const left = 1 - (now - s.t0) / s.dur;
+      s.amp = Math.min(this.MAXAMP, Math.max(s.amp * left * left, amp) + 0.25 * Math.min(s.amp * left * left, amp)); s.t0 = now; s.dur = Math.max(dur, s.dur * left);
+    } else this.sh = { t0: now, amp, dur, ph: Math.random() * 6.28 };
+    if (!this.shRaf) this.shRaf = requestAnimationFrame(t => this.step(t));
+  },
+  step(t) {
+    this.shRaf = 0; const s = this.sh; if (!s || !R.cv) return;
+    const k = (t - s.t0) / s.dur;
+    if (k >= 1 || document.hidden || Input.down || Input.pinching) { this.calm(); return; }
+    if (k >= 0) {
+      const a = s.amp * (1 - k) * (1 - k), q = (t - s.t0) / 1000 * TAU;
+      const dx = a * Math.sin(q * 23 + s.ph), dy = a * 0.75 * Math.sin(q * 31 + s.ph * 1.7);
+      R.cv.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
+    }
+    this.shRaf = requestAnimationFrame(t2 => this.step(t2));
+  },
+  calm() { this.sh = null; if (this.shRaf) { try { cancelAnimationFrame(this.shRaf); } catch { /* antigo */ } this.shRaf = 0; } if (R.cv && R.cv.style) R.cv.style.transform = ''; },
+
+  /* ---------- clarão ---------- */
+  glow() {
+    if (this.spr) return this.spr;
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,250,235,.9)'); g.addColorStop(0.55, 'rgba(255,226,170,.32)'); g.addColorStop(1, 'rgba(255,210,140,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    return (this.spr = c);
+  },
+
+  init() {
+    if (this._init) return; this._init = true;
+    const dmg0 = FX.dmg;
+    FX.dmg = function (tk, o = {}) { const r = dmg0.call(this, tk, o); try { Impact.hit(tk, o); } catch (e) { console.warn('impacto', e); } return r; };
+    const frame0 = R.frame;
+    R.frame = function (now) { try { Impact.pre(now); } catch { /* só enfeite */ } return frame0.call(this, now); };
+    document.addEventListener('click', e => {
+      const b = e.target && e.target.closest && e.target.closest('button[data-imp]'); if (!b) return;
+      Prefs.set('impact', b.dataset.imp);
+      const box = b.closest('[data-imp-box]'); if (box) box.outerHTML = Impact.prefHTML();
+      if (b.dataset.imp === 'off') this.calm(); else this.demo();
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.calm(); });
+  },
+  /** Prévia ao escolher a opção: um golpe no token selecionado (só nesta tela, sem dano). */
+  demo() {
+    try {
+      if (!this.on()) return;
+      const L = S.scene.tokens.filter(t => HitFX.vis(t)); if (!L.length) return;
+      const tk = L.find(t => S.sel && S.sel.has && S.sel.has(t.id)) || L[0], now = performance.now();
+      R.fx.push({ k: 'impact', draw: drawImpactFx, tid: tk.id, src: null, w: 0.6, crit: false, t0: now, dur: 280, fired: false });
+      FX.shake.set(tk.id, now); R.req();
+    } catch { /* prévia */ }
+  }
+};
+
+/** Clarão do golpe. No primeiro quadro, dispara a pausa e o tremor. */
+function drawImpactFx(x, f, k, z, now) {
+  if (k < 0) return;
+  const t = tok(f.tid); if (!t || !HitFX.vis(t)) { f.fired = true; return; }
+  if (!f.fired) { f.fired = true; Impact.fire(f, now); }
+  const el = now - f.t0, red = Impact.reduced(), soft = Impact.pref() === 'soft', w = f.w;
+  const r = t.s * S.scene.grid.size / 2;
+  /* ponto do contato: na borda do token, do lado de quem bateu */
+  let cx = t.x, cy = t.y;
+  const s = f.src && tok(f.src);
+  if (s && s !== t) { const dx = s.x - t.x, dy = s.y - t.y, L = Math.hypot(dx, dy) || 1; cx += dx / L * r * 0.55; cy += dy / L * r * 0.55; }
+  const pre = x.globalCompositeOperation;
+  /* tela toda: um lampejo fraco só no crítico e no golpe muito forte */
+  const scrT = f.crit ? 150 : 110;
+  if (!red && el < scrT && (f.crit || w > 0.8)) {
+    const a = (f.crit ? 0.2 : 0.09) * (soft ? 0.5 : 1) * Math.pow(1 - el / scrT, 2);
+    x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'screen'; x.globalAlpha = 1;
+    x.fillStyle = f.crit ? `rgba(255,214,140,${a.toFixed(3)})` : `rgba(255,244,228,${a.toFixed(3)})`;
+    x.fillRect(0, 0, x.canvas ? x.canvas.width : R.cv.width, x.canvas ? x.canvas.height : R.cv.height); x.restore();
+  }
+  x.globalCompositeOperation = 'lighter';
+  /* núcleo branco que estoura e some */
+  const coreT = f.crit ? 190 : 130;
+  if (el < coreT) {
+    const e = el / coreT, rr = r * (0.75 + 0.35 * w + (red ? 0 : 0.55 * e)) * (f.crit ? 1.35 : 1);
+    x.globalAlpha = Math.min(1, (0.55 + 0.45 * w) * (1 - e) * (1 - e) * (red ? 0.6 : 1));
+    x.drawImage(Impact.glow(), cx - rr, cy - rr, rr * 2, rr * 2);
+  }
+  /* brilho em cruz (quatro raios finos), e no crítico mais quatro */
+  const gT = f.crit ? 300 : 210;
+  if (!red && el < gT) {
+    const e = el / gT, L0 = r * (1.1 + 0.9 * w) * (f.crit ? 1.45 : 1) * (0.55 + 0.45 * Math.sin(Math.min(1, e * 2.2) * Math.PI / 2)), a = (1 - e) * (0.75 + 0.25 * w);
+    x.strokeStyle = f.crit ? '#ffe2a0' : '#fff6e6'; x.lineCap = 'round';
+    const rays = f.crit ? 8 : 4, rot = (f.crit ? 0.2 : 0.785) + ((f.tid.length * 37) % 10) * 0.03;
+    for (let i = 0; i < rays; i++) {
+      const an = rot + i * TAU / rays, len = i % 2 && f.crit ? L0 * 0.6 : L0;
+      x.globalAlpha = a; x.lineWidth = Math.max(0.6 / z, r * 0.07 * (1 - e));
+      x.beginPath(); x.moveTo(cx + Math.cos(an) * r * 0.12, cy + Math.sin(an) * r * 0.12); x.lineTo(cx + Math.cos(an) * len, cy + Math.sin(an) * len); x.stroke();
+    }
+  }
+  /* golpe forte: anel de choque rápido */
+  if (!red && (w > 0.55 || f.crit) && el < 240) {
+    const e = el / 240, ee = 1 - Math.pow(1 - e, 3);
+    x.globalAlpha = (1 - e) * 0.6; x.strokeStyle = f.crit ? '#ffd27a' : '#ffffff'; x.lineWidth = Math.max(0.8 / z, r * 0.06 * (1 - e));
+    x.beginPath(); x.arc(cx, cy, r * (0.5 + 1.4 * ee), 0, TAU); x.stroke();
+  }
+  x.globalCompositeOperation = pre; x.globalAlpha = 1;
+}
+window.Impact = Impact;
+Impact.init();
 /* ===== CastFX (pacote visual) ===== */
 /* ============================================================
    CastFX: animações de ataques e poderes no mapa.
@@ -33187,6 +33706,941 @@ try { AtSust.init(); } catch (err) { console.warn('sustentados', err); }
 }
 /* ATENEUS-PAINEL-TOKEN fim */
 
+/* ATENEUS-ACOES-NOVAS v1 */
+/* ============================================================
+   Ateneus: habilidades que dão ação, turno ou reação a mais, e as ações e
+   reações da ficha que só mostravam um cartão.
+   - Ações a mais: Sobrecarga (Autômato, p.55), Surto Heroico (p.148), Ódio
+     Sagrado (Orc, p.48), Fúria Lunar (Lobisomem, p.58), Corpo de Diamante,
+     Santo Ferido, Campeão da Arena, Sozinho no Mundo, Ordem Absoluta, Cruzada,
+     Guardião do Vau, As Bodas, Todas as Gerações, Pós-Humano, A Passagem,
+     Ninguém de Joelhos, Carnificina, A Guerra Florida, Voto Contra um
+     Exército, Abrir a Fera, Capitão Votado, A Epopeia, Todos os que Vieram
+     Antes; criaturas: Fúria Dourada (Bramador), Rosário partido (Oni Monge),
+     Comando Imperial (Rhazan). Viram +1 na contagem de ações do turno.
+   - Turnos extras: Instante Roubado (p.224, ninguém reage) e Parar o Tempo
+     (poder e Arquimago); o turno extra entra logo depois do turno de quem usou.
+   - Reações a mais: Reação Extra (p.144) e Elites ("Reações 2, a segunda só
+     básica": Esquivar, Bloquear ou Contra-atacar); Não Agir (Quietude 5).
+   - Roda: a habilidade gasta o que pede, respeita "1/turno", "1/cena",
+     "1/Refúgio"… (pergunta antes de passar do limite), cura o aliado marcado
+     quando o texto fala de aliado, e pede a salvaguarda (área ou alvos marcados)
+     com o dano e as condições de quem falha.
+   - Reações da ficha no cartão de reação: as que reduzem dano (mesmo caminho do
+     Bloquear, sem curar), as que fazem o ataque errar, as que devolvem dano e as
+     que seguram a queda a 0 PV (e o Médico na Porta).
+   Só no Ateneus; os outros sistemas não passam por aqui.
+   ============================================================ */
+(function () {
+  if (window.__atAcoesNovas) return; window.__atAcoesNovas = true;
+  try {
+    if (typeof AT === 'undefined' || typeof Combat === 'undefined' || typeof Eco === 'undefined' || typeof Log === 'undefined') return;
+    const on = () => { try { return !!(S.sys && S.sys.id === 'ateneus' && AT.on()); } catch (e) { return false; } };
+    const nt = s => normTxt(String(s || ''));
+    const pl = n => (n > 1 || n < -1 ? 'ações' : 'ação');
+    const cbt = () => { const c = S.scene && S.scene.combat; return c && c.on ? c : null; };
+    const ent = tk => (tk && cbt() ? Combat.entryOf(tk.id) || null : null);
+    const curE = () => (cbt() ? Combat.current() : null);
+    const myTurn = tk => { const e = curE(); return !!(e && tk && e.tid === tk.id); };
+    const side = t => (!t ? 0 : t.fac === 'pc' || t.fac === 'ally' ? 1 : t.fac === 'hostile' ? -1 : 0);
+    const meters = (a, b) => { try { return Grid.gap(a, b); } catch (e) { return 1e9; } };
+    const inFight = t => !!(t && !t.dead && cbt() && Combat.entryOf(t.id));
+    const allies = (tk, dist) => S.scene.tokens.filter(t => t !== tk && !t.dead && side(tk) !== 0 && side(t) === side(tk) && inFight(t) && (dist == null || meters(tk, t) <= dist + 1e-6));
+    const foesOf = (tk, dist) => S.scene.tokens.filter(t => t !== tk && !t.dead && side(t) !== 0 && side(tk) !== 0 && side(t) !== side(tk) && (dist == null || meters(tk, t) <= dist + 1e-6));
+    const adj = (a, b) => { const g = S.scene && S.scene.grid; return !!(a && b && g && a.id !== b.id && meters(a, b) <= num(g.step, 1.5) + 1e-6); };
+    /* nomes de talentos, habilidades, ações e reações (Ficha Ateneus e ficha simples) */
+    const names = ch => {
+      const H = (ch && ch.atH) || {}, L = [];
+      for (const f of H.feats || []) L.push(f && f.nome, f && String(f.key || '').split(':').pop());
+      for (const a of (H.acoes || []).concat(H.reacoes || [])) L.push(a && (a.nome || a.n));
+      for (const n of H.notas || []) { L.push(n && n.fonte); const m = String((n && n.txt) || '').match(/^([^(:]{3,40})[(:]/); if (m) L.push(m[1]); }
+      for (const t of (ch && ch.tal) || []) L.push(t && (t.n || t.nome));
+      return L.filter(Boolean).map(nt).map(s => s.trim());
+    };
+    const has = (ch, re) => !!ch && names(ch).some(n => re.test(n));
+    const tog = (ch, id) => !!(ch && ch.atH && ch.atH.tog && ch.atH.tog[id]);
+    const notes = ch => nt((ch && ch.notes) || '');
+    const states = tk => { try { return AT.states(tk).map(c => c.id); } catch (e) { return []; } };
+    const quebrado = tk => states(tk).includes('quebr');
+    const incap = tk => !tk || tk.dead || Conds.has(tk, 'inconsciente') || Conds.has(tk, 'paralisado');
+    const vars = tk => { try { return Actor.vars(tk); } catch (e) { return () => 0; } };
+    const cdPoder = tk => { let v = 0; try { v = tk ? Math.round(num(vars(tk)('cdpoder'), 0)) : 0; } catch (e) { v = 0; } return v > 0 ? v : 10; };
+    const roll = (expr, tk) => { try { return Dice.roll(String(expr), { vars: tk ? vars(tk) : null }); } catch (e) { return null; } };
+    const say = (tk, title, text, sub) => Log.post({ kind: 'card', who: tk ? tk.name : '', title, sub: sub || '', text: text || '' });
+
+    const X = window.AtAcoesNovas = {
+      /* ---------------- usos (1/turno, 1/cena, 1/Refúgio…) ---------------- */
+      PER: { turno: 'turno', rodada: 'rodada', combate: 'combate', cena: 'cena', refugio: 'refugio', folego: 'folego', sessao: 'sessao', arco: 'arco', dia: 'dia', acampamento: 'acampamento' },
+      limOf(t) {
+        t = nt(t);
+        let m = t.match(/(\d+)\s*(?:×|x)?\s*(?:\/|por\s+)(turno|rodada|combate|cena|refugio|folego|sessao|arco|dia|acampamento)\b/);
+        if (m) return { n: Math.max(1, +m[1]), per: m[2] };
+        m = t.match(/\buma vez por (turno|rodada|combate|cena|refugio|folego|sessao|arco|dia|acampamento)\b/);
+        if (m) return { n: 1, per: m[1] };
+        return null;
+      },
+      stamp(per) {
+        const c = cbt();
+        if (per === 'turno') return c ? `t${c.atxId || ''}:${c.round}:${c.turn}` : 'fora';
+        if (per === 'rodada') return c ? `r${c.atxId || ''}:${c.round}` : 'fora';
+        if (per === 'combate') return c ? `c${c.atxId || ''}` : 'fora';
+        return 'x';
+      },
+      uses(tk) { const st = Actor.state(tk); return (st.atxU && typeof st.atxU === 'object') ? st.atxU : (st.atxU = {}); },
+      used(tk, key, lim) { const u = this.uses(tk)[key]; return u && u.s === this.stamp(lim.per) ? num(u.n, 0) : 0; },
+      mark(tk, key, lim) { const U = this.uses(tk), s = this.stamp(lim.per), u = U[key]; U[key] = { n: (u && u.s === s ? num(u.n, 0) : 0) + 1, s, p: lim.per }; Store.mark(); },
+      perTxt(lim) { return `${lim.n}× por ${{ turno: 'turno', rodada: 'rodada', combate: 'combate', cena: 'cena', refugio: 'Refúgio', folego: 'Fôlego', sessao: 'sessão', arco: 'arco', dia: 'dia', acampamento: 'Acampamento' }[lim.per] || lim.per}`; },
+      /** Passa do limite? Pergunta (o mestre pode liberar); devolve Promise<boolean>. */
+      okLim(tk, key, lim, nome) {
+        if (!lim || this.used(tk, key, lim) < lim.n) return Promise.resolve(true);
+        const why = `${nome}: ${tk.name} já usou ${lim.n > 1 ? 'as ' + lim.n + ' vezes' : 'a vez'} (${this.perTxt(lim)}).`;
+        if (Net.player) { UI.toast(why, 'bad'); return Promise.resolve(false); }
+        return UI.confirm(`${why} Usar assim mesmo?`, 'Usar assim mesmo', false).then(ok => !!ok);
+      },
+      resetUses(st, pers) {
+        if (!st || !st.atxU) return;
+        for (const [k, u] of Object.entries(st.atxU)) if (u && pers.includes(u.p)) delete st.atxU[k];
+      },
+
+      /* ---------------- ações a mais ---------------- */
+      /** +n ações agora (se for a vez dele) ou no próximo turno. */
+      addNow(tk, n, why) {
+        const e = ent(tk); if (!e || !myTurn(tk)) return false;
+        e.eco ||= {}; e.eco.act = Math.max(0, Eco.left(e, { id: 'act', n: 1 }) + n);
+        Log.sys(`${tk.name} ganha ${n > 0 ? '+' : ''}${n} ${pl(n)} neste turno (${why}).`);
+        Eco.sync(e); Store.mark(); Bus.emit('combat'); R.req(); return true;
+      },
+      cond(tk, key, d, o = {}) {
+        const id = 'fx:atx:' + key, L = Actor.conds(tk), old = L.find(c => c.id === id);
+        const dd = Object.assign({ id, color: '#e8c27a', desc: '', fx: [], tfx: [] }, d);
+        if (old) { old.d = dd; if (o.r) { old.r = o.r; old.end = 'start'; } }
+        else { const c = { id, d: dd }; if (o.r) { c.r = o.r; c.end = 'start'; } L.push(c); }
+        Conds.changed(); return id;
+      },
+      /** +n no próximo turno dele (não soma duas vezes da mesma fonte). */
+      grantNext(tk, key, n, label) {
+        if (!tk || tk.dead) return;
+        this.cond(tk, 'n:' + key, { label: `${label}: ${n > 0 ? '+' : ''}${n} ${pl(n)} no próximo turno`, desc: label, atx: n, atx1: 1 });
+        Log.sys(`${tk.name}: ${label} (${n > 0 ? '+' : ''}${n} ${pl(n)} no próximo turno).`);
+      },
+      /** +1 por turno por `r` rodadas (1 minuto = 10), contando o turno de agora se for a vez dele. */
+      grantTimed(tk, key, label, r, now) {
+        if (!tk || tk.dead) return;
+        this.cond(tk, 't:' + key, { label: `${label}: +1 ação por turno`, desc: label, atx: 1 }, { r: r || 10 });
+        if (!(now && this.addNow(tk, 1, label))) Log.sys(`${tk.name}: ${label} (+1 ação por turno${r ? ', ' + (r >= 10 ? Math.round(r / 10) + ' min' : r + ' rodadas') : ''}).`);
+      },
+      /** Até o fim do combate (Corpo de Diamante, Fúria Dourada). */
+      grantFight(tk, key, label, now) {
+        if (!tk || tk.dead) return;
+        this.cond(tk, 'f:' + key, { label: `${label}: +1 ação por turno`, desc: label, atx: 1 });
+        if (!(now && this.addNow(tk, 1, label))) Log.sys(`${tk.name}: ${label} (+1 ação por turno até o fim do combate).`);
+      },
+      flag(tk, key, label, r) { this.cond(tk, 'g:' + key, { label, desc: label, atx: 0, flag: key }, { r: r || 10 }); },
+      hasFlag(tk, key) { return Actor.conds(tk).some(c => c.d && c.d.flag === key); },
+      /** O que as passivas e as auras dão no começo do turno. */
+      passives(tk, ch) {
+        const out = [];
+        if (has(ch, /^campeao da arena\b/) && foesOf(tk).filter(f => adj(tk, f)).length >= 2) out.push('Campeão da Arena');
+        if (has(ch, /^sozinho no mundo\b/) && !allies(tk, 9).length) out.push('Sozinho no Mundo');
+        if (has(ch, /^santo ferido\b/) && quebrado(tk)) out.push('Santo Ferido');
+        const N = notes(ch);
+        if (/rosario \(\d+ fraturas?\)[^\n]*\+1 acao por turno/.test(N) && window.AtPq && AtPq.broken(tk).some(p => /rosario/.test(nt(p.n)))) out.push('Rosário partido');
+        for (const o of S.scene.tokens) {
+          if (o === tk || o.dead || side(o) === 0 || side(o) !== side(tk)) continue;
+          const oc = Actor.ch(o); if (!oc || !/comando imperial: aliados dele a 36 m ganham \+1 acao por turno/.test(notes(oc))) continue;
+          if (meters(o, tk) > 36 + 1e-6) continue;
+          if (window.AtPq && AtPq.broken(o).some(p => /coroa/.test(nt(p.n)))) continue;
+          out.push(`Comando Imperial de ${o.name}`);
+        }
+        return out;
+      },
+      turnStart() {
+        const e = curE(), tk = e && tok(e.tid); if (!tk) return;
+        e.atxTn = num(e.atxTn, 0) + 1; e.atR2u = 0; e.atxR = 0; e.atxNoRx = 0; e.atxStop = 0;
+        const ch = Actor.ch(tk), why = [], gone = []; let n = 0;
+        for (const c of [...Actor.conds(tk)]) {
+          const d = c.d; if (!d || !String(c.id).startsWith('fx:atx:') || !num(d.atx, 0)) continue;
+          if (d.atx1) { Conds.remove(tk, c.id); if (incap(tk)) { gone.push(d.desc || d.label); continue; } }
+          n += num(d.atx, 0); why.push(d.desc || d.label);
+        }
+        if (!incap(tk)) for (const w of this.passives(tk, ch)) { n += 1; why.push(w); }
+        if (gone.length) Log.sys(`${tk.name} não pode agir: ${gone.join(', ')} se perde.`);
+        if (!n || incap(tk)) return;
+        e.eco ||= {}; e.eco.act = Math.max(0, Eco.left(e, { id: 'act', n: 1 }) + n);
+        Log.sys(`${tk.name} começa o turno com ${n > 0 ? '+' : ''}${n} ${pl(n)} (${why.join(', ')}).`);
+      },
+
+      /* ---------------- turnos extras ---------------- */
+      pushTurns(tk, k, o, why) {
+        const e = ent(tk); if (!e) return false;
+        e.atxT = (Array.isArray(e.atxT) ? e.atxT : []).concat(Array.from({ length: k }, () => Object.assign({ why }, o)));
+        Log.sys(`${tk.name}: ${why}. ${k > 1 ? `${k} turnos extras` : 'Um turno extra'} logo depois deste${o.nr ? ', e ninguém pode reagir' : ''}${o.stop ? '; afetar outra criatura faz o tempo voltar a correr' : ''}.`);
+        Store.mark(); Bus.emit('combat'); return true;
+      },
+      extraTurn(C) {
+        const cur = C.current(); if (!cur || !Array.isArray(cur.atxT) || !cur.atxT.length) return false;
+        const tk = tok(cur.tid); if (!tk || tk.dead) { cur.atxT = []; return false; }
+        const x = cur.atxT.shift();
+        C.turnEnd();
+        Log.post({ kind: 'turn', text: `Turno extra de ${tk.name}${x.why ? ' (' + x.why + ')' : ''}`, tid: tk.id, hidden: tk.hidden });
+        C.turnStart();
+        cur.atxNoRx = x.nr ? 1 : 0; cur.atxStop = x.stop ? 1 : 0;
+        Store.mark(); Bus.emit('combat'); R.req();
+        return true;
+      },
+      /** Parar o Tempo: afetar outra criatura faz o tempo voltar a correr. */
+      touch(tids, what) {
+        const e = curE(); if (!e || !e.atxStop) return;
+        const others = (tids || []).filter(id => id && id !== e.tid && tok(id)); if (!others.length) return;
+        const tk = tok(e.tid), n = Array.isArray(e.atxT) ? e.atxT.length : 0;
+        e.atxStop = 0; e.atxNoRx = 0; e.atxT = [];
+        Log.sys(`${tk ? tk.name : 'Quem parou o tempo'} afetou ${others.map(id => tok(id).name).join(', ')}${what ? ' (' + what + ')' : ''}: o tempo volta a correr${n ? ` e ${n > 1 ? 'os ' + n + ' turnos parados se perdem' : 'o turno parado que faltava se perde'}` : ''}.`);
+        Store.mark(); Bus.emit('combat');
+      },
+
+      /* ---------------- reações a mais ---------------- */
+      hasR2(tk) { const ch = Actor.ch(tk); return !!ch && (has(ch, /^reacao extra\b/) || (ch.f && ch.f.cat === 'elite') || /reacoes 2 \(a segunda so basica\)/.test(notes(ch))); },
+      noRx(tk) { const cur = curE(); return !!(cur && cur.atxNoRx && tk && cur.tid !== tk.id); },
+      basic(label) { return /^(esquivar|bloquear|contra-atacar|contra atacar)/.test(nt(label)); },
+      extraAvail(tk, e, basic) {
+        if (!tk || !e || this.noRx(tk)) return false;
+        try { if (AT.isMinion(tk)) return false; } catch (er) { /* ok */ }
+        for (const id of ['atordoado', 'estremecido', 'surpreendido', 'sonolento', 'inconsciente', 'paralisado']) if (Conds.has(tk, id)) return false;
+        if (typeof Eco !== 'undefined' && Eco.incap(tk)) return false;
+        if (num(e.atxR, 0) > 0) return true;
+        return !!(basic && this.hasR2(tk) && !num(e.atR2u, 0));
+      },
+      consume(tk, e, basic) {
+        let what;
+        if (basic && this.hasR2(tk) && !num(e.atR2u, 0)) { e.atR2u = 1; what = Actor.ch(tk) && Actor.ch(tk).f && Actor.ch(tk).f.cat === 'elite' ? 'a segunda reação' : 'a segunda reação (Reação Extra)'; }
+        else { e.atxR = Math.max(0, num(e.atxR, 0) - 1); what = 'a reação a mais (Não Agir)'; }
+        Log.sys(`${tk.name} usa ${what}.`);
+        Eco.sync(e); Store.mark(); Bus.emit('combat');
+      },
+      chip(e, tk, small) {
+        const out = [], [col, ic] = Eco.look('react'), react = Eco.def('react'); if (!react) return '';
+        const mk = (lab, used, tip) => `<button class="act-chip ${used ? 'off' : ''}${small ? ' sm' : ''}" style="--c:${col}" disabled title="${esc(tip)}">${icon(ic, 'sm')}<span>${esc(lab)}</span>${small ? '' : `<em>${used ? 'usada' : 'livre'}</em>`}</button>`;
+        if (this.hasR2(tk)) out.push(mk(small ? '2ª reação' : '2ª reação (básica)', !!num(e.atR2u, 0), 'Segunda reação da rodada: só Esquivar, Bloquear ou Contra-atacar.'));
+        if (num(e.atxR, 0) > 0) out.push(mk('Reação a mais', false, 'Não Agir: uma reação a mais até o início do próximo turno.'));
+        return out.join('');
+      }
+    };
+
+    /* ---------------- ganchos do combate ---------------- */
+    const ts0 = Combat.turnStart;
+    Combat.turnStart = function () {
+      const r = ts0.apply(this, arguments);
+      try { if (on()) X.turnStart(); } catch (err) { console.warn('ações novas: início do turno', err); }
+      return r;
+    };
+    const te0 = Combat.turnEnd;
+    Combat.turnEnd = function () {
+      try {
+        const e = on() && curE(), tk = e && tok(e.tid);
+        if (tk) {
+          const ch = Actor.ch(tk);
+          /* Não Agir (Monge da Quietude, nível 5): terminou o turno sem se mover → uma reação a mais */
+          if (has(ch, /^nao agir\b/) && !(num(e.moved, 0) > 0) && !incap(tk)) { e.atxR = 1; Log.sys(`${tk.name} termina o turno sem se mover (Não Agir): uma reação a mais até o próximo turno, e o primeiro Contra-atacar sem a desvantagem.`); }
+          /* Mil Dias: desperta no fim do próximo turno */
+          const md = Actor.conds(tk).find(c => c.d && c.d.wake != null && String(c.id).startsWith('fx:atx:'));
+          if (md && num(md.d.wakeTn, 0) < num(e.atxTn, 0)) {
+            const hr = Actor.res(tk)[S.sys.hp.res];
+            if (hr) hr.v = Math.min(Actor.hp(tk).max || 1e9, Math.max(num(hr.v), num(md.d.wake, 1)));
+            Conds.remove(tk, md.id); if (Conds.has(tk, 'paralisado')) Conds.remove(tk, 'paralisado');
+            Log.sys(`${tk.name} desperta dos Mil Dias com ${num(md.d.wake, 1)} PV.`);
+          }
+          e.atxNoRx = 0; e.atxStop = 0;
+        }
+      } catch (err) { console.warn('ações novas: fim do turno', err); }
+      return te0.apply(this, arguments);
+    };
+    const nx0 = Combat.next;
+    Combat.next = function () {
+      try { if (on() && this.c && this.c.on && X.extraTurn(this)) return; } catch (err) { console.warn('ações novas: turno extra', err); }
+      return nx0.apply(this, arguments);
+    };
+
+    /* ---------------- ganchos do sistema (dano, queda, fim do combate, descanso) ---------------- */
+    const sys = typeof Systems !== 'undefined' && Systems.get('ateneus');
+    if (sys && sys.hooks) {
+      const H = sys.hooks;
+      const ad0 = H.afterDamage;
+      H.afterDamage = function (api, tk, d) {
+        const r = ad0 ? ad0.apply(this, arguments) : undefined;
+        try {
+          if (on() && tk && d && cbt() && d.after > 0) {
+            const hp = Actor.hp(tk), half = Math.floor(hp.max / 2), q = Math.floor(hp.max / 4), ch = Actor.ch(tk), e = ent(tk);
+            if (hp.max > 0 && e && d.before > half && d.after <= half) {
+              if (has(ch, /^furia lunar\b/) && tog(ch, 'fera') && !e.atxFL) { e.atxFL = 1; X.grantNext(tk, 'furia-lunar', 1, 'Fúria Lunar'); }
+              if (/furia: ao ficar ensanguentado, entra na furia dourada/.test(notes(ch))) X.grantFight(tk, 'furia-dourada', 'Fúria Dourada', true);
+            }
+            if (hp.max > 0 && e && d.before > q && d.after <= q && has(ch, /^corpo de diamante\b/)) X.grantFight(tk, 'diamante', 'Corpo de Diamante', true);
+          }
+        } catch (err) { console.warn('ações novas: dano', err); }
+        return r;
+      };
+      const hz0 = H.hpZero;
+      H.hpZero = function (api, tk, d) {
+        const r = hz0 ? hz0.apply(this, arguments) : undefined;
+        try { if (on() && tk && cbt()) X.fell(tk, d || {}); } catch (err) { console.warn('ações novas: queda', err); }
+        return r;
+      };
+      const ce0 = H.combatEnd;
+      /* fim do combate (ou botão Limpar): tira os bônus da luta e zera os usos por turno, rodada, combate e cena */
+      X.endClean = function () {
+        try {
+          const seen = new Set();
+          for (const t of (S.scene && S.scene.tokens) || []) {
+            const st = Actor.state(t); if (seen.has(st)) continue; seen.add(st);
+            if (Array.isArray(st.conds)) st.conds = st.conds.filter(c => !String(c.id).startsWith('fx:atx:'));
+            X.resetUses(st, ['turno', 'rodada', 'combate', 'cena']);
+          }
+          const c = S.scene && S.scene.combat; if (c) delete c.atxId;
+        } catch (err) { console.warn('ações novas: fim do combate', err); }
+      };
+      H.combatEnd = function () {
+        const r = ce0 ? ce0.apply(this, arguments) : undefined;
+        X.endClean();
+        return r;
+      };
+      if (typeof Combat !== 'undefined' && typeof Combat.clear === 'function') {
+        const cl0 = Combat.clear;
+        Combat.clear = function () { const was = on() && !!(S.scene && S.scene.combat && S.scene.combat.on); const r = cl0.apply(this, arguments); if (was) X.endClean(); return r; };
+      }
+      const cs0 = H.combatStart;
+      H.combatStart = function () {
+        try { const c = S.scene && S.scene.combat; if (c) c.atxId = uid('cb'); } catch (err) { /* ok */ }
+        return cs0 ? cs0.apply(this, arguments) : undefined;
+      };
+      const rs0 = H.rest;
+      H.rest = function (api, tk, x) {
+        const r = rs0 ? rs0.apply(this, arguments) : undefined;
+        try {
+          const id = x && x.rest && x.rest.id, st = (x && x.ch) || (tk && Actor.state(tk));
+          const P = { folego: ['folego', 'cena'], acamp: ['folego', 'acampamento', 'cena', 'dia'], refugio: ['folego', 'acampamento', 'cena', 'dia', 'refugio', 'sessao'] }[id];
+          if (P) X.resetUses(st, P);
+        } catch (err) { console.warn('ações novas: descanso', err); }
+        return r;
+      };
+    }
+    /* Mil Dias: imune a dano até despertar */
+    const dmg0 = Rules.applyDamage;
+    Rules.applyDamage = function (tid) {
+      try { const tk = on() && tok(tid); if (tk && Actor.conds(tk).some(c => c.d && c.d.wake != null && String(c.id).startsWith('fx:atx:'))) { Log.sys(`${tk.name} está nos Mil Dias: imune a dano.`); return; } } catch (err) { /* ok */ }
+      return dmg0.apply(this, arguments);
+    };
+    /** Alguém caiu a 0 PV: Ódio Sagrado, Carnificina, A Guerra Florida, Voto Contra um Exército, Abrir a Fera e as reações da queda. */
+    X.fell = function (tk, d) {
+      const src = d.src && tok(d.src), c = cbt(); if (!c) return;
+      for (const o of S.scene.tokens) {
+        if (o === tk || o.dead || !inFight(o)) continue;
+        const oc = Actor.ch(o); if (!oc) continue;
+        const friend = side(o) !== 0 && side(o) === side(tk), foe = side(o) !== 0 && side(tk) !== 0 && side(o) !== side(tk);
+        if (friend && has(oc, /^odio sagrado\b/)) X.grantNext(o, 'odio-sagrado', 1, 'Ódio Sagrado');
+        const one = (key, why) => {
+          const lim = { n: 1, per: 'turno' };
+          if (X.used(o, key, lim) >= 1) return; X.mark(o, key, lim);
+          if (!X.addNow(o, 1, why)) X.grantNext(o, key, 1, why);
+        };
+        if (X.hasFlag(o, 'carnificina') && meters(o, tk) <= 9 + 1e-6) { if (!X.addNow(o, 1, 'Carnificina')) X.grantNext(o, 'carnificina-' + uid('c'), 1, 'Carnificina'); }
+        if (foe && X.hasFlag(o, 'florida') && meters(o, tk) <= 9 + 1e-6) one('florida', 'A Guerra Florida');
+        if (foe && X.hasFlag(o, 'voto') && src === o) one('voto-exercito', 'Voto Contra um Exército');
+      }
+      if (src && src !== tk && myTurn(src)) {
+        const sc = Actor.ch(src);
+        if (has(sc, /^abrir a fera\b/) && tog(sc, 'presa')) { const lim = { n: 1, per: 'turno' }; if (X.used(src, 'abrir-fera', lim) < 1) { X.mark(src, 'abrir-fera', lim); X.addNow(src, 1, 'Abrir a Fera: a presa marcada caiu'); } }
+      }
+      X.offerZero(tk, d);
+    };
+
+    /* ---------------- reações extras: trava das ações, painel e cartão de reação ---------------- */
+    const g0 = Eco.gate;
+    Eco.gate = function (tk, k0, o = {}) {
+      const R = g0.apply(this, arguments);
+      try {
+        if (!on() || !R || !R.e || !tk) return R;
+        const mine = Combat.current() === R.e;
+        if (R.ok && !mine && R.k && R.k.id === 'react' && X.noRx(tk)) return Object.assign(R, { ok: false, why: `Ninguém pode reagir durante o turno roubado de ${tok(Combat.current().tid).name}.` });
+        if (!R.ok && R.k && R.k.id === 'react' && R.e.eco && R.e.eco.react === 0 && /ja foi usada/.test(nt(R.why))) {
+          const basic = X.basic(o && o.label);
+          if (X.extraAvail(tk, R.e, basic)) { R.ok = true; delete R.why; R.atxExtra = basic ? 'b' : 'x'; }
+        }
+      } catch (err) { console.warn('ações novas: trava', err); }
+      return R;
+    };
+    const cm0 = Eco.commit;
+    Eco.commit = function (g, label, o = {}) {
+      if (g && g.atxExtra && g.e) {
+        try {
+          const tk = tok(g.e.tid); if (tk) X.consume(tk, g.e, g.atxExtra === 'b');
+          if (label) { (g.e.ul ||= []).push(['react', String(label).slice(0, 40)]); if (g.e.ul.length > 10) g.e.ul.shift(); }
+          Eco.sync(g.e); Store.mark(); Bus.emit('combat'); return;
+        } catch (err) { console.warn('ações novas: gasto', err); }
+      }
+      return cm0.apply(this, arguments);
+    };
+    if (typeof AtUI !== 'undefined') {
+      const ur0 = AtUI.useReaction;
+      AtUI.useReaction = function (tk) {
+        try {
+          if (on() && tk) {
+            const e = AT.inCombat(tk) && Combat.entryOf(tk.id);
+            if (e && X.noRx(tk)) { UI.toast(`Ninguém pode reagir durante o turno roubado de ${tok(Combat.current().tid).name}.`, 'bad'); return false; }
+            if (e && e.eco && e.eco.react === 0 && X.extraAvail(tk, e, true)) { X.consume(tk, e, true); return true; }
+          }
+        } catch (err) { console.warn('ações novas: reação', err); }
+        return ur0.apply(this, arguments);
+      };
+    }
+    if (typeof CombatUI !== 'undefined' && CombatUI.chips) {
+      const ch0 = CombatUI.chips;
+      CombatUI.chips = function (e, tk, can, small) {
+        let h = ch0.apply(this, arguments);
+        try { if (on() && e && tk) h += X.chip(e, tk, small); } catch (err) { /* ok */ }
+        return h;
+      };
+    }
+    /* o jogador manda ao mestre o que gastou das reações a mais */
+    if (typeof Net !== 'undefined') {
+      const tu0 = Net.turnUse;
+      Net.turnUse = function (en) {
+        const r = tu0.apply(this, arguments);
+        try {
+          const e = en && en.id ? en : (S.scene && Combat.current()), q = e && this._tuq && this._tuq.get(e.id);
+          if (q && on()) q.atx = { r2: num(e.atR2u, 0), x: num(e.atxR, 0), sob: num(e.atxSob, 0) };
+        } catch (err) { /* ok */ }
+        return r;
+      };
+      const ap0 = Net.applyOp;
+      Net.applyOp = function (op, p) {
+        const r = ap0.apply(this, arguments);
+        try {
+          if (op && op.t === 'turnuse' && op.atx && typeof op.atx === 'object' && on()) {
+            const en = S.scene.combat.list.find(x => x.id === op.eid), t = en && tok(en.tid), u = p && p.by || null;
+            if (t && this.ctl(u, t)) {
+              if (num(op.atx.r2, 0) > 0) en.atR2u = 1;
+              if (num(op.atx.x, 0) < num(en.atxR, 0)) en.atxR = clamp(Math.round(num(op.atx.x, 0)), 0, 3);
+              if (num(op.atx.sob, 0) > num(en.atxSob, 0) && num(op.atx.sob, 0) <= num(en.atxTn, 0)) en.atxSob = Math.round(num(op.atx.sob, 0));
+              Bus.emit('combat');
+            }
+          }
+        } catch (err) { console.warn('ações novas: turnuse', err); }
+        return r;
+      };
+    }
+
+    /* ---------------- habilidades ativadas (roda) ---------------- */
+    const foeCount = tk => foesOf(tk).filter(t => inFight(t)).length;
+    /* k: custo na economia; imp: Ímpeto; lim: limite; own: só no próprio turno */
+    X.SPECS = [
+      { id: 'sobrecarga', re: /^sobrecarga$/, sig: /\+1 acao neste turno/, k: 'livre', imp: 1, own: true,
+        pre(tk) { const e = ent(tk); if (e && num(e.atxSob, 0) && num(e.atxSob, 0) === num(e.atxTn, 0) - 1) return 'A Sobrecarga não pode ser usada em dois turnos seguidos.'; if (e && num(e.atxSob, 0) === num(e.atxTn, 0) && num(e.atxTn, 0) > 0) return 'A Sobrecarga já foi usada neste turno.'; return ''; },
+        run(tk) { const e = ent(tk); if (e) e.atxSob = num(e.atxTn, 0); X.addNow(tk, 1, 'Sobrecarga'); try { AT.addSat(tk, 1, 'Sobrecarga'); } catch (err) { /* ok */ } return 'Você ganha +1 ação neste turno e +1 Saturação. Não pode ser usada em dois turnos seguidos.'; } },
+      { id: 'surto', re: /^surto heroico$/, k: 'livre', imp: 2, own: true, lim: { n: 1, per: 'combate' },
+        run(tk) { X.addNow(tk, 1, 'Surto Heroico'); return 'Uma vez por combate, 2 Ímpeto, sem ação: você ganha +1 ação neste turno.'; } },
+      { id: 'ordem', re: /^ordem absoluta$/, k: '2 ações', lim: { n: 1, per: 'combate' }, fight: true,
+        run(tk) { const A = allies(tk); for (const t of A) X.grantNext(t, 'ordem-' + tk.id, 1, `Ordem Absoluta de ${tk.name}`); return `Todos os aliados ganham 1 ação extra no próximo turno deles${A.length ? ' (' + A.map(t => t.name).join(', ') + ')' : ''}.`; } },
+      { id: 'vieram', re: /^todos os que vieram antes$/, k: '2 ações', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { const A = allies(tk); for (const t of A) X.grantTimed(t, 'vieram-' + tk.id, `Todos os que Vieram Antes (${tk.name})`, 10, false); return `Por 1 minuto, cada aliado tem +1 ação por turno${A.length ? ' (' + A.map(t => t.name).join(', ') + ')' : ''}. Inimigos que veem fazem Assombro 2.`; } },
+      { id: 'cruzada', re: /^(?:cruzada|relicario)$/, lab: 'Cruzada', sig: /\+1 acao por turno/, when: ch => X.owns(ch, { re: /^relicario$/, sig: /\+1 acao por turno/ }) || (ch.atH && (ch.atH.notas || []).some(n => /^cruzada \(1\/refugio/.test(nt(n.txt)))), k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { X.grantTimed(tk, 'cruzada', 'Cruzada', 10, true); return 'Por 1 minuto: +1 ação por turno, Resistência a todo dano no escalão do seu patamar, e os seus golpes ignoram Resistência até Baluarte.'; } },
+      { id: 'vau', re: /^guardiao do vau$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { X.grantTimed(tk, 'vau', 'Guardião do Vau', 10, true); return 'Você declara um vau (uma ponte, um portão, um corredor) e o segura por 1 minuto: +1 ação por turno.'; } },
+      { id: 'bodas', re: /^as bodas$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { X.grantTimed(tk, 'bodas', 'As Bodas (a Noiva)', 10, true); return 'Você chama a Noiva: por 1 minuto, não cai abaixo de 1 PV e tem +1 ação por turno.'; } },
+      { id: 'geracoes', re: /^todas as geracoes$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { X.grantTimed(tk, 'geracoes', 'Todas as Gerações', 10, true); return 'Por 1 minuto, os antepassados acordam: o Casco voa com o seu deslocamento, +1 ação por turno e Resistência a todo dano no escalão do seu patamar.'; } },
+      { id: 'poshumano', re: /^pos-humano$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { const T = [tk].concat([...S.targets].map(tok).filter(t => t && t !== tk && !t.dead)); for (const t of T) X.grantTimed(t, 'poshumano-' + tk.id, `Pós-Humano (${tk.name})`, 10, t === tk); return `Por 1 minuto, todos com implantes seus ganham +1 ação por turno: ${T.map(t => t.name).join(', ')}${T.length === 1 ? ' (marque os outros como alvo antes de usar)' : ''}.`; } },
+      { id: 'passagem', re: /^a passagem$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        pre(tk) { const a = allies(tk).length + 1, f = foeCount(tk); return f > a ? '' : `confirm:A Passagem pede o grupo em menor número (${a} contra ${f}).`; },
+        run(tk) { const A = allies(tk); for (const t of A) X.grantTimed(t, 'passagem-' + tk.id, `A Passagem (${tk.name})`, 10, false); return `Por 1 minuto, cada Par tem +1 ação por turno e não cai abaixo de 1 PV enquanto você tocar a trompa (1 ação por rodada)${A.length ? ': ' + A.map(t => t.name).join(', ') : ''}. Tire quem não for Par.`; } },
+      { id: 'joelhos', re: /^ninguem de joelhos$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) {
+          const A = allies(tk, 18), ids = (typeof AtFx !== 'undefined' ? AtFx.condsIn('agarrado imovel paralisado encantado fascinado confuso atordoado').ids : ['agarrado', 'imovel', 'paralisado', 'encantado', 'fascinado', 'confuso', 'atordoado']);
+          for (const t of A) { for (const id of ids) if (Conds.has(t, id)) Conds.remove(t, id); if (!X.addNow(t, 1, 'Ninguém de Joelhos')) X.grantNext(t, 'joelhos-' + tk.id, 1, `Ninguém de Joelhos (${tk.name})`); }
+          return `Agarrado, Imóvel, Paralisado, Encantado, Fascinado, Confuso e Atordoado acabam em todos os aliados a até 18 m, e cada um ganha 1 ação${A.length ? ': ' + A.map(t => t.name).join(', ') : ''}.`;
+        } },
+      { id: 'carnificina', re: /^carnificina$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { X.flag(tk, 'carnificina', 'Carnificina (1 min): 1 ação quando alguém cai a 0 PV a até 9 m', 10); return 'Por 1 minuto: sempre que uma criatura cai a 0 PV a até 9 m de você, você ganha 1 ação na hora.'; } },
+      { id: 'florida', re: /^a guerra florida$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { X.flag(tk, 'florida', 'A Guerra Florida (1 min): 1 ação extra quando um inimigo cai a até 9 m (1/turno)', 10); return 'Por 1 minuto: todo inimigo que cai a até 9 m de você cai vivo e rendido, e cada um que cai ou se rende te dá 1 ação extra (uma vez por turno).'; } },
+      { id: 'voto', re: /^voto contra um exercito$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { X.flag(tk, 'voto', 'Voto Contra um Exército (1 min): 1 ação extra por inimigo derrubado (1/turno)', 10); return 'Por 1 minuto, o Voto vale contra um grupo inteiro, e cada inimigo que você derruba te dá 1 ação extra (uma vez por turno).'; } },
+      { id: 'capitao', re: /^capitao votado$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { const A = allies(tk); for (const t of A) X.grantNext(t, 'capitao-' + tk.id, 1, `Capitão Votado (${tk.name})`); return `O grupo te vota capitão: cada aliado que assinou os Artigos tem a sua Brecha (metade dos dados) e +1 ação no próximo turno${A.length ? ': ' + A.map(t => t.name).join(', ') : ''}.`; } },
+      { id: 'epopeia', re: /^a epopeia$/, k: '1 ação', lim: { n: 1, per: 'refugio' }, fight: true,
+        run(tk) { const A = allies(tk); for (const t of A) X.grantNext(t, 'epopeia-' + tk.id, 1, `A Epopeia (${tk.name})`); return `Cada aliado que te ouve tem +1 ação no próximo turno dele${A.length ? ' (' + A.map(t => t.name).join(', ') + ')' : ''}, e cada Crítico de vocês devolve 1 Ímpeto a quem o fez.`; } },
+      { id: 'parartempo', re: /^parar o tempo$/, creature: ch => /:arquimago$/.test(nt(ch.atn || '')), k: '2 ações', imp: 4, lim: { n: 1, per: 'cena' }, own: true, fight: true,
+        run(tk) { X.pushTurns(tk, 2, { stop: 1, nr: 1 }, 'Parar o Tempo'); return 'Ele faz mais dois turnos inteiros agora; durante eles, não pode afetar diretamente outra criatura (só se mover, preparar, invocar e mudar o campo).'; } }
+    ];
+    X.spec = (nome, txt) => { const n = nt(nome).trim(), t = nt(txt || ''); return X.SPECS.find(s => s.re.test(n) && (!s.sig || s.sig.test(t))) || null; };
+    /* a habilidade está na ficha com esse nome exato e, se a regra pede, com o texto dela (não confunde Sobrecarga do Autômato com a da Emissão) */
+    X.owns = function (ch, sp) {
+      if (!ch) return false; const H = ch.atH || {}, L = [];
+      for (const a of (H.acoes || []).concat(H.reacoes || [])) L.push([a && (a.nome || a.n), a && `${a.custo || ''} ${a.txt || ''}`]);
+      for (const f of H.feats || []) L.push([f && f.nome, f && `${f.custo || ''} ${f.txt || ''}`]);
+      for (const n of H.notas || []) { const m = String((n && n.txt) || '').match(/^([^(:]{3,40})[(:]/); L.push([n && n.fonte, n && n.txt]); if (m) L.push([m[1], n.txt]); }
+      for (const t of ch.tal || []) L.push([t && (t.n || t.nome), t && t.t]);
+      return L.some(([n, t]) => n && sp.re.test(nt(n).trim()) && (!sp.sig || sp.sig.test(nt(t || ''))));
+    };
+    /** Usa uma habilidade da lista: confere vez, limite e Ímpeto, gasta a ação e aplica. */
+    X.use = function (W, tk, ch, sp, a) {
+      const nome = (a && a.nome) || sp.lab || (a && a.n) || 'Habilidade', inC = AT.inCombat(tk);
+      if (sp.fight && !inC) { UI.toast(`${nome}: só em combate.`, 'bad'); return false; }
+      if (sp.own && inC && !myTurn(tk)) { UI.toast(`${nome}: só no turno de ${tk.name}.`, 'bad'); return false; }
+      const kTxt = sp.k || '1 ação', need = num(sp.imp, 0), key = 's:' + sp.id;
+      const go = () => {
+        if (need && !AT.spend(tk, need)) { UI.toast('Ímpeto insuficiente.', 'bad'); return false; }
+        if (sp.lim) X.mark(tk, key, sp.lim);
+        let txt = ''; try { txt = sp.run(tk, ch) || ''; } catch (err) { console.warn('habilidade', err); }
+        say(tk, nome, txt, [kTxt === 'livre' ? 'sem ação' : kTxt, need ? `−${need} Ímpeto` : '', sp.lim ? X.perTxt(sp.lim) : ''].filter(Boolean).join(' · '));
+        Store.mark(); Bus.emit('tokens'); Bus.emit('combat'); return true;
+      };
+      const start = () => (inC && kTxt !== 'livre' ? W.act(nome, go, kTxt) : go());
+      const pre = sp.pre ? sp.pre(tk, ch) : '';
+      const chain = ok => { if (!ok) return null; return X.okLim(tk, key, sp.lim, nome).then(ok2 => (ok2 ? start() : null)); };
+      if (pre && !/^confirm:/.test(pre)) { if (Net.player) { UI.toast(pre, 'bad'); return null; } return UI.confirm(`${pre} Usar assim mesmo?`, 'Usar assim mesmo', false).then(chain); }
+      if (pre) { if (Net.player) { UI.toast(pre.slice(8), 'bad'); return null; } return UI.confirm(`${pre.slice(8)} Usar assim mesmo?`, 'Usar assim mesmo', false).then(chain); }
+      if (sp.lim && X.used(tk, key, sp.lim) >= sp.lim.n) return chain(true);
+      return start();
+    };
+
+    /* ---------------- habilidades da ficha em geral (o que antes só virava cartão) ---------------- */
+    const TYPES = { fogo: 'Fogo', gelo: 'Gelo', eletrico: 'Elétrico', acido: 'Ácido', veneno: 'Veneno', brutal: 'Brutal', cirurgico: 'Cirúrgico', bestial: 'Bestial', psiquico: 'Psíquico', espirito: 'Espírito', luz: 'Luz', sombra: 'Sombra', trovao: 'Trovão', arcano: 'Arcano' };
+    const SV = { tenacidade: 'tena', reflexos: 'refl', vontade: 'vont', concentracao: 'conc' };
+    /** Quem recebe a cura ou o efeito, lido do texto. */
+    X.alcOf = function (ef) {
+      const s = nt(ef);
+      let m = s.match(/\baliados (?:a|a ate|em) (\d+(?:[.,]\d+)?) ?m\b/) || s.match(/\baliados que te (?:ouvem|veem)(?: a (\d+) ?m)?/);
+      if (m && !/\binimigos?\b[^;.]*\baliados\b/.test(s.split(/aliados/)[0] + 'aliados')) return m[1] ? `aliados a até ${m[1]} m` : 'todos os aliados';
+      if (/\baliados (?:a|a ate) (\d+)/.test(s)) return `aliados a até ${s.match(/\baliados (?:a|a ate) (\d+)/)[1]} m`;
+      if (/\btocando\b|\bquem bebe\b|\ba criatura\b/.test(s)) return 'Toque';
+      if (/\b(?:um|o) aliado\b|\baliado (?:ensanguentado|ligado|a ate|a \d)|\bum ligado\b/.test(s)) return 'Um aliado';
+      return 'Você';
+    };
+    X.singular = s => s.replace(/\b(\w{3,}?)(?:os|as)\b/g, (w, b) => (/^(?:reflex|tod|ess|ambas|dua|tre|del|nas|nos|mas|com|seus|suas|vez)$/.test(b) ? w : b + 'o')).replace(/\b(\w{3,}(?:ad|id|ont|ent))a\b/g, '$1o');
+    /** Salvaguarda com dano e/ou condição escrita no texto da habilidade. */
+    X.saveOf = function (ef, tk) {
+      const s = nt(ef).replace(/\s+/g, ' ').replace(/\(patamar [^)]*\)/g, '');
+      /* salvaguardas que não cabem numa rolagem só (morte, dano no sucesso, efeito preso a um acerto): ficam no cartão */
+      if (/\bevita\b|\bou morre\b|\bno sucesso, \d+d|\bacerto de um aliado|\bnum acerto\b|\bno acerto\b/.test(s)) return null;
+      const re = /(tenacidade|reflexos|vontade|concentracao)\b/g; let m, svw = null, at = -1;
+      while ((m = re.exec(s))) {
+        const before = s.slice(Math.max(0, m.index - 16), m.index);
+        if (/(?:vantagem|desvantagem|\+\d+) (?:em|no|na|nos|nas) $/.test(before) || /imune|resistencia a /.test(before)) continue;
+        const after = s.slice(re.lastIndex, re.lastIndex + 40);
+        if (/^\s*(?:cd\b|\(cd|,|ou\b|nega|\)|:|\.|;|$|com \d+ desvantagem|\(|e \d|e quem)/.test(after) || /\($/.test(s.slice(0, m.index).trimEnd())) { svw = m[1]; at = m.index; break; }
+      }
+      if (!svw) return null;
+      const dm = s.match(/(\d+d\d+(?:\s*\+\s*\d+)?)\s*(?:de\s+)?([a-z]+)?/);
+      let dmg = '', type = '';
+      if (dm && !/(?:cura|curam|recupera|recuperam)\s*$/.test(s.slice(0, dm.index).trimEnd().split(/[;:·]/).pop().slice(-12))) { dmg = dm[1].replace(/\s+/g, ' '); type = TYPES[dm[2]] || ''; }
+      const cdm = s.match(/\bcd (?:racial \([a-z]+\) |de [a-z]+ )?(\d+)\b/), cd = cdm ? +cdm[1] : cdPoder(tk);
+      let area = null; let a;
+      if ((a = s.match(/\bcone (?:de )?(\d+(?:[.,]\d+)?) ?m/))) area = { t: 'cone', m: a[1] };
+      else if ((a = s.match(/\b(?:linha|cortina|onda de [a-z]+) de (\d+(?:[.,]\d+)?) ?m/))) area = { t: 'line', m: a[1] };
+      else if ((a = s.match(/\b(?:raio de|area de|nuvem de|circulo de|esferas? de|em) (\d+(?:[.,]\d+)?) ?m\b(?! de altura)/))) area = { t: 'circle', m: a[1] };
+      else if ((a = s.match(/\b(?:inimigos|criaturas|todos|cada criatura|quem [a-z ]{1,24}?)(?: que [a-z ]{1,20}?)? (?:a|a ate|ate) (\d+(?:[.,]\d+)?) ?m\b/)) && !/\b(?:um inimigo|uma criatura|um aliado)\b/.test(s.slice(Math.max(0, a.index - 2), a.index + 12))) area = { t: 'circle', m: a[1], self: true };
+      /* condições de quem falha: o que vem depois da salvaguarda, sem o que acaba ou dá imunidade */
+      const c0 = Math.max(s.lastIndexOf(';', at), s.lastIndexOf('. ', at)) + 1, c1x = s.slice(at).search(/[;]|\. /), c1 = c1x < 0 ? s.length : at + c1x;
+      let tail = X.singular(s.slice(c0, c1)).replace(/(?:saem|sai) d[aeo]s? [^;.:]*/g, '').replace(/(?:encerra|encerram|imunes? a|para de|nao ficam?)[^;.:]*/g, '').replace(/\bmetade[^;.]*/g, '');
+      if (/\bsucesso\b/.test(tail) && /\bfalha\b/.test(tail)) tail = tail.slice(tail.indexOf('falha'));
+      let ids = [];
+      try { ids = AtFx.condsIn(tail).ids.filter(id => !['inspirado'].includes(id)); } catch (err) { ids = []; }
+      let dur = { r: 0 }; try { dur = AtFx.dur(tail, s); } catch (err) { /* ok */ }
+      if (!dmg && !ids.length) return null;
+      return { sv: SV[svw], cd, dmg, type, half: /\bmetade\b/.test(s), area, ids, dur, nega: /\bnega\b/.test(s) };
+    };
+    X.pend = [];
+    X.doSave = function (tk, nome, o) {
+      const atk = { name: nome, attr: o.sv, bonus: String(o.cd), damage: o.dmg || '', type: o.type || '', half: !!(o.dmg && o.half) };
+      if (o.area) { atk.areaT = o.area.t; atk.areaS = num(String(o.area.m).replace(',', '.')); if (o.area.self) atk.areaSelf = true; }
+      X.pend = X.pend.filter(p => Date.now() - p.t < 300000);
+      if (o.ids.length) X.pend.push({ label: nome, ids: o.ids, dur: o.dur, t: Date.now(), src: tk.id });
+      return Rules.saveAction(tk, atk);
+    };
+    /** Quem falhou numa salvaguarda de habilidade fica com a condição escrita. */
+    const rq0 = Rules.requestSave;
+    Rules.requestSave = function (tids, spec, dc, o = {}) {
+      try { if (on()) X.touch(tids, o && o.label); } catch (err) { /* ok */ }
+      const m = rq0.apply(this, arguments);
+      try {
+        if (on() && m && o && o.label) {
+          const i = X.pend.findIndex(p => p.label === o.label && Date.now() - p.t < 300000);
+          if (i >= 0) {
+            const p = X.pend[i]; X.pend.splice(i, 1);
+            const hit = [];
+            for (const r of m.rows || []) {
+              if (!r.out || r.out.hit !== false) continue; const t = tok(r.tid); if (!t) continue;
+              const d = p.dur || {}, rr = d.until ? 1 : num(d.r, 0);
+              for (const id of p.ids) { const c = Conds.add(t, id, undefined, rr || undefined); if (c && d.until === 'start') c.end = 'start'; }
+              hit.push(t.name);
+            }
+            if (hit.length) { const lab = p.ids.map(id => (Conds.def(id) || {}).label || id).join(' e '); Log.sys(`${o.label}: ${hit.join(', ')} ${hit.length > 1 ? 'ficam' : 'fica'} ${lab}.`); }
+          }
+        }
+      } catch (err) { console.warn('ações novas: condição da salvaguarda', err); }
+      return m;
+    };
+    if (Rules.rollAttack) {
+      const ra0 = Rules.rollAttack;
+      Rules.rollAttack = function () { try { if (on()) X.touch([...S.targets], 'ataque'); } catch (err) { /* ok */ } return ra0.apply(this, arguments); };
+    }
+    /** A ação ou reação da ficha: limite, alvo, salvaguarda; o resto segue o caminho de antes (AtFx). */
+    X.hab = function (W, tk, ch, a, kTxt, need) {
+      const txt = String(a.txt || '').replace(/[⟨⟩]/g, ''), ef = txt.replace(/^[^·]*·\s*/, ''), nome = a.nome || 'Habilidade';
+      const lim = X.limOf(txt.split('·').slice(0, 2).join('·')), key = 'h:' + nt(nome);
+      const sv = /acerto/.test(nt(txt.split('·')[0])) ? null : X.saveOf(ef, tk), alc = X.alcOf(ef), marked = [...S.targets].map(tok).filter(t => t && t !== tk);
+      const healish = /\b(?:cura|curam|recupera|recuperam)\b/.test(nt(ef));
+      if (!sv && healish && alc === 'Um aliado' && !marked.length) { UI.toast(`${nome}: marque o aliado (botão Alvo) antes de usar.`, 'bad'); return null; }
+      if (sv && !sv.area && !marked.length) { UI.toast(`${nome}: marque os alvos (botão Alvo) antes de usar.`, 'bad'); return null; }
+      const go = () => {
+        if (need && !AT.spend(tk, need)) { UI.toast('Ímpeto insuficiente.', 'bad'); return false; }
+        if (lim) X.mark(tk, key, lim);
+        const cm = { kind: 'card', who: tk.name, title: nome, sub: [kTxt, need ? `−${need} Ímpeto` : '', lim ? X.perTxt(lim) : ''].filter(Boolean).join(' · '), text: txt };
+        const p = { n: nome, alc, ef: txt };
+        if (sv) {
+          const rest = ef.split(/;/).filter(x => !/\b(?:tenacidade|reflexos|vontade|concentracao)\b/.test(nt(x))).join('; ').trim();
+          if (!(rest && AtFx.power(tk, ch, { n: nome, alc: X.alcOf(rest), ef: rest }, 0, cm, rest))) Log.post(cm);
+          X.doSave(tk, nome, sv);
+        } else if (!AtFx.power(tk, ch, p, 0, cm, ef)) Log.post(cm);
+        Store.mark(); Bus.emit('tokens'); return true;
+      };
+      const start = () => (AT.inCombat(tk) && kTxt !== 'livre' ? W.act(nome, go, kTxt) : go());
+      if (lim && X.used(tk, key, lim) >= lim.n) return X.okLim(tk, key, lim, nome).then(ok => (ok ? start() : null));
+      return start();
+    };
+    if (typeof AtWheel !== 'undefined') {
+      const rh0 = AtWheel.runHab;
+      AtWheel.runHab = function (W, tk, ch, a, kTxt, need) {
+        try {
+          if (on() && tk && a) {
+            const sp = X.spec(a.nome, `${a.custo || ''} ${a.txt || ''}`);
+            if (sp) return X.use(W, tk, ch, Object.assign({}, sp, { k: kTxt || sp.k, imp: need != null ? need : sp.imp }), a);
+            return X.hab(W, tk, ch, a, kTxt, need);
+          }
+        } catch (err) { console.warn('ações novas: habilidade', err); }
+        return rh0.apply(this, arguments);
+      };
+    }
+    /** Itens que faltavam na roda (talentos e habilidades sem custo na ficha, criaturas). */
+    X.extras = function (tk, ch) {
+      if (!ch) return [];
+      const shown = new Set(); const H = ch.atH || {};
+      for (const x of (H.acoes || []).concat(H.reacoes || [])) shown.add(nt(x.nome).trim());
+      for (const x of H.feats || []) if (x.custo) shown.add(nt(x.nome).trim());
+      const out = [];
+      for (const sp of X.SPECS) {
+        const ok = sp.creature ? sp.creature(ch) : sp.when ? sp.when(ch) : X.owns(ch, sp);
+        if (!ok) continue;
+        const lab = sp.lab || (names(ch).find(n => sp.re.test(n)) ? ((ch.tal || []).map(t => t.n).concat((H.feats || []).map(f => f.nome)).find(n => n && sp.re.test(nt(n).trim())) || sp.lab) : null) || { parartempo: 'Parar o Tempo' }[sp.id] || sp.id;
+        if ([...shown].some(s => sp.re.test(s))) continue;
+        out.push({ sp, lab });
+      }
+      return out;
+    };
+    if (typeof Wheel !== 'undefined') {
+      const wi0 = Wheel.items;
+      Wheel.items = function (level) {
+        const L = wi0.apply(this, arguments);
+        try {
+          if (!on() || !this.tk || !Array.isArray(L)) return L;
+          const tk = this.tk, ch = this.ch(), lv = level || 'root', E = X.extras(tk, ch); if (!E.length) return L;
+          if (lv === 'root' && !L.some(x => x.id === 'athab')) {
+            const at = L.findIndex(x => x.id === 'atk') + 1;
+            L.splice(Math.max(0, at), 0, { id: 'athab', ic: 'sparkles', lab: 'Habilidades', sub: 'ações especiais', c: { k: null, why: '' }, go: 'athab', kc: '#e8c27a' });
+          }
+          if (lv === 'athab') {
+            const i0 = L.findIndex(x => x.id === 'none'); if (i0 >= 0) L.splice(i0, 1);
+            const inC = AT.inCombat(tk), W = this, labs = L.map(x => nt(x.lab).trim());
+            for (const { sp, lab } of E) {
+              if (labs.some(s => sp.re.test(s))) continue;
+              const need = num(sp.imp, 0), have = AT.imp(tk), k = sp.k || '1 ação';
+              const left = sp.lim ? Math.max(0, sp.lim.n - X.used(tk, 's:' + sp.id, sp.lim)) : null;
+              L.push({ id: 'atx:' + sp.id, ic: 'sparkles', lab, sub: [k === 'livre' ? 'sem ação' : k, need ? need + ' Ímp' : '', sp.lim ? (left ? X.perTxt(sp.lim) : 'já usada') : ''].filter(Boolean).join(' · '), c: inC && k !== 'livre' ? W.cost(k) : { k: null, why: '' }, off: need > num(have.v) + num(have.t) ? `Ímpeto insuficiente (${need}).` : '', kc: '#e8c27a', run: () => X.use(W, tk, ch, sp, { nome: lab }) });
+            }
+          }
+        } catch (err) { console.warn('ações novas: roda', err); }
+        return L;
+      };
+    }
+
+    /* ---------------- poderes que dão turnos (Instante Roubado, Parar o Tempo) ---------------- */
+    const up0 = AT.usePower;
+    AT.usePower = async function (tk, ch, pi, o) {
+      const p = pi && typeof pi === 'object' ? pi : ((ch && ch.pw) || [])[pi], n = p && nt(p.n).trim();
+      const kind = !on() || !tk || !p ? '' : /^instante roubado\b/.test(n) ? 'ir' : /^parar o tempo\b/.test(n) ? 'pt' : '';
+      if (kind) try { X.touch([...S.targets].filter(id => id !== tk.id), p.n); } catch (err) { /* ok */ }
+      else if (on() && tk) try { X.touch([...S.targets].filter(id => id !== tk.id), p && p.n); } catch (err) { /* ok */ }
+      if (kind === 'ir') {
+        const e = ent(tk), c = cbt();
+        if (e && c && e.atxIR === c.atxId && c.atxId) {
+          const ok = Net.player ? false : await UI.confirm(`Instante Roubado: ${tk.name} já usou neste combate (uma vez por combate). Usar assim mesmo?`, 'Usar assim mesmo', false);
+          if (!ok) { if (Net.player) UI.toast('Instante Roubado: uma vez por combate.', 'bad'); return; }
+        }
+      }
+      const t0 = Date.now() - 1, L0 = (S.camp && S.camp.log) || [];
+      const r = await up0.apply(this, arguments);
+      try {
+        if (kind) {
+          const head = `Canalizar ${p.n} (`, L = (S.camp && S.camp.log) || L0;
+          const m = L.slice(-40).reverse().find(x => x && x.kind === 'roll' && x.src === tk.id && String(x.label || '').startsWith(head) && num(x.ts, Date.now()) >= t0);
+          if (m && m.out && num(m.out.g, 0) >= 2 && AT.inCombat(tk)) {
+            if (kind === 'ir') { const e = ent(tk), c = cbt(); if (e && c) e.atxIR = c.atxId || 'x'; X.pushTurns(tk, 1, { nr: 1 }, 'Instante Roubado'); }
+            else { const x = roll('1d4 + 1'); const k = Math.max(2, x ? Math.round(num(x.total, 2)) : 2); X.pushTurns(tk, k, { stop: 1, nr: 1 }, `Parar o Tempo (1d4 + 1 = ${k})`); }
+          }
+        }
+      } catch (err) { console.warn('ações novas: turno do poder', err); }
+      return r;
+    };
+
+    /* ---------------- reações da ficha no cartão de reação ---------------- */
+    X.rxSpec = function (a) {
+      const t = nt(a.txt || ''), head = t.split('·')[0], body = t.includes('·') ? t.slice(t.indexOf('·') + 1) : t;
+      const imp = num((head.match(/(\d+)\s*impeto/) || [])[1], 0), lim = X.limOf(t), n = nt(a.nome).trim();
+      const furia = /\bem furia\b/.test(t), noReact = /sem gastar a reacao/.test(t);
+      let m;
+      /* a redução de dano destas é da frente de reações (mitigar); aqui ficam como antes */
+      if (/^(?:bloquear|desvio|bloqueio arcano|sangue cenico|parede de escudos|ultimo bastiao|forma de pedra)\b/.test(n)) return null;
+      if ((m = body.match(/\breduz (\d+d\d+(?:\s*\+\s*\d+)?|\d+)(?: de dano| de ([a-z ,]+?(?: ou [a-z]+)?)(?=;|$))?/))) {
+        const tys = m[2] ? m[2].split(/,| ou /).map(x => x.trim()).filter(Boolean) : null;
+        return { kind: 'red', trig: 'hit', expr: m[1].replace(/\s+/g, ' '), types: tys, imp, lim, furia, next: /^forma de pedra\b/.test(n) ? -1 : 0 };
+      }
+      if (/(?:te acertaria|que te acertaria)[^;]*\berra\b|o ataque acerta o corpo|se sair do alcance, o ataque erra/.test(t)) return { kind: 'miss', trig: 'hit', imp, lim, melee: /sair do alcance|corpo a corpo/.test(t), adjBody: /corpo adjacente/.test(t) };
+      if ((m = t.match(/quem te acerta (?:em )?corpo a corpo sofre (\d+d\d+(?:\s*\+\s*\d+)?)\s*([a-z]+)?(?:\s*\((tenacidade|reflexos|vontade)[^)]*\))?/))) return { kind: 'back', trig: 'hit', melee: true, expr: m[1], type: TYPES[m[2]] || '', sv: m[3] ? SV[m[3]] : '', half: /metade/.test(t), imp, lim, furia };
+      if ((m = t.match(/ao cair a 0 pv[^·]*·\s*(?:[a-z ]*?)fica com (\d+) pv/))) return { kind: 'zero', trig: 'zero', hp: +m[1], mil: /paralisado e imune a dano/.test(t), wake: num((t.match(/desperta com (\d+) pv/) || [])[1], 0), conds: /sangrando\s*$/.test(t) || /, sangrando/.test(t) ? ['sangrando'] : [], imp, lim, furia };
+      if ((m = t.match(/um aliado a (\d+) m cai a 0 pv: estabiliza/))) return { kind: 'medic', trig: 'zeroAlly', rad: +m[1], imp, lim };
+      if (/ataca de volta/.test(t)) return { kind: 'strike', trig: 'hit', imp, lim, noReact, voto: /voto/.test(t) };
+      if (/inimigo adjacente te ataca: dispara/.test(t)) return { kind: 'revide', trig: 'hit', imp, lim, also: 'miss' };
+      return null;
+    };
+    X.rxRun = async function (tk, ch, a, sp, o) {
+      const nome = a.nome || 'Reação', key = 'h:' + nt(nome);
+      if (sp.furia && !tog(ch, 'furia')) { UI.toast(`${nome}: só em Fúria.`, 'bad'); return false; }
+      if (sp.kind === 'revide') { const att = o.other && tok(o.other); if (!att || !adj(att, tk)) { UI.toast(`${nome}: só contra inimigo adjacente.`, 'bad'); return false; } }
+      if (sp.imp) { const im = AT.imp(tk); if (sp.imp > num(im.v) + num(im.t)) { UI.toast(`${nome}: Ímpeto insuficiente (${sp.imp}).`, 'bad'); return false; } }
+      if (!(await X.okLim(tk, key, sp.lim, nome))) return false;
+      if (!sp.noReact) { const ok = await RX.spendReact(tk, nome); if (!ok) return false; }
+      else Log.sys(`${tk.name} reage: ${nome} (sem gastar a reação).`);
+      if (sp.imp && !AT.spend(tk, sp.imp)) { UI.toast('Ímpeto insuficiente.', 'bad'); return false; }
+      if (sp.lim) X.mark(tk, key, sp.lim);
+      const base = { mid: o.mid, ri: o.ri, tid: tk.id, n: nome };
+      if (sp.kind === 'red') {
+        const x = roll(sp.expr, tk), red = Math.max(0, Math.round(num(x && x.total, 0)));
+        Log.post({ kind: 'roll', who: tk.name, src: tk.id, label: `${nome}: reduz o dano`, total: red, html: x ? x.html : String(red) });
+        X.send(Object.assign({ k: 'atxred', red }, base));
+        if (sp.next) X.grantNext(tk, 'pedra', sp.next, `${nome}: 1 ação a menos`);
+      } else if (sp.kind === 'miss') X.send(Object.assign({ k: 'atxmiss' }, base));
+      else if (sp.kind === 'back') {
+        const att = o.other && tok(o.other); if (!att) return true;
+        if (sp.sv) Rules.requestSave([att.id], 'save:' + sp.sv, cdPoder(tk), { dmg: sp.expr, half: sp.half, label: nome, type: sp.type, who: tk.name });
+        else AtUI.run(Object.assign({ k: 'atxdmg', to: att.id, dmg: sp.expr, type: sp.type }, base));
+      } else if (sp.kind === 'zero') X.send(Object.assign({ k: 'atxup', hp: sp.hp, mil: sp.mil ? 1 : 0, wake: sp.wake, conds: sp.conds }, base));
+      else if (sp.kind === 'medic') X.send(Object.assign({ k: 'atxstab', who: o.other }, base));
+      else if (sp.kind === 'strike' || sp.kind === 'revide') {
+        const att = o.other && tok(o.other), w = ((ch && ch.atk) || []).find(x => (sp.kind === 'revide' ? x.kind === 'ranged' : x.kind !== 'ranged' && x.kind !== 'save'));
+        if (!att || !w) { UI.toast(`${nome}: ${w ? 'sem alvo' : 'sem arma na ficha'}.`, 'bad'); return true; }
+        const prev = new Set(S.targets), E = Eco, was = E.cur; S.targets.clear(); S.targets.add(att.id);
+        if (!was) E.cur = { g: { ok: true }, o: { label: nome } };
+        try { Rules.rollAttack(tk, w, {}); } finally { if (!was) E.cur = null; S.targets.clear(); prev.forEach(x => S.targets.add(x)); }
+        if (sp.kind === 'revide') Log.sys(`${nome}: se o disparo acertar, ${att.name} fica Desequilibrado e o ataque dele tem 1 desvantagem.`);
+      }
+      return true;
+    };
+    if (typeof RX !== 'undefined') {
+      const fa0 = RX.fromAt;
+      RX.fromAt = function (tk, ch, add0) {
+        const keys = new Set(), add = x => { if (x && x.key) keys.add(x.key); return add0(x); };
+        const r = fa0.call(this, tk, ch, add);
+        try { X.pwCards(tk, ch, add, keys); } catch (err) { console.warn('ações novas: poderes de reação', err); }
+        try {
+          if (on() && ch && ch.atH) for (const a of ch.atH.reacoes || []) {
+            const sp = X.rxSpec(a); if (!sp) continue;
+            if (sp.furia && !tog(ch, 'furia')) continue;
+            if (sp.voto && !tog(ch, 'voto')) continue;
+            const o = { key: 'atx:' + nt(a.nome), n: a.nome, d: String(a.txt || '').slice(0, 240), trig: sp.trig, melee: !!sp.melee, needDmg: sp.kind === 'red', rad: sp.rad != null ? sp.rad : null, run: (x) => X.rxRun(tk, ch, a, sp, x) };
+            add(o);
+            if (sp.also) add(Object.assign({}, o, { key: o.key + ':' + sp.also, trig: sp.also }));
+          }
+        } catch (err) { console.warn('ações novas: reações da ficha', err); }
+        return r;
+      };
+      /* opção que só vale para alguns golpes (Último Bastião: só se o aliado cairia; Parede: só área) */
+      const of0 = RX.offer;
+      RX.offer = function (reactor, opts, trig) {
+        try {
+          if (on() && Array.isArray(opts) && opts.some(o => o && o.atxIf)) opts = opts.filter(o => { if (!o || !o.atxIf) return true; try { return !!o.atxIf(trig || {}); } catch (err) { return false; } });
+        } catch (err) { /* ok */ }
+        return of0.call(this, reactor, opts, trig);
+      };
+      const rd0 = RX.ready;
+      RX.ready = function (tk) {
+        let r = rd0.apply(this, arguments);
+        try {
+          if (!on() || !tk) return r;
+          if (r && X.noRx(tk)) return false;
+          if (!r) {
+            const e = Combat.entryOf(tk.id);
+            if (e && e.eco && e.eco.react === 0 && X.extraAvail(tk, e, true)) { e.eco.react = 1; try { r = rd0.apply(this, arguments); } finally { e.eco.react = 0; } }
+          }
+        } catch (err) { /* ok */ }
+        return r;
+      };
+      const li0 = RX.list;
+      RX.list = function (tk) {
+        const L = li0.apply(this, arguments);
+        try {
+          if (on() && tk) {
+            const e = Combat.entryOf(tk.id);
+            if (e && e.eco && e.eco.react === 0 && !X.extraAvail(tk, e, false) && X.extraAvail(tk, e, true)) return L.filter(o => o.key === 'atblk' || o.key === 'atctr');
+          }
+        } catch (err) { /* ok */ }
+        return L;
+      };
+      const tt0 = RX.trigText;
+      RX.trigText = function (m) {
+        try { const t = m && m.trig; if (t && t.zero) { const tg = t.tgt && tok(t.tgt); return t.k === 'zeroAlly' ? `${tg ? tg.name : 'Um aliado'} cai a 0 PV, perto de ${m.who}` : `${m.who} cai a 0 PV`; } } catch (err) { /* ok */ }
+        return tt0.apply(this, arguments);
+      };
+      /* cai a 0 PV: as reações de quem caiu e o Médico na Porta dos aliados */
+      X.offerZero = function (tk, d) {
+        if (!RX.on() || !RX.judge()) return;
+        const src = d && d.src ? d.src : null, stamp = Date.now().toString(36);
+        const e = ent(tk);
+        if (e && Actor.isPC(tk) && !tk.dead) {
+          const okR = (e.eco && e.eco.react === 0) ? X.extraAvail(tk, e, false) : !X.noRx(tk) && !Conds.has(tk, 'sonolento');
+          if (okR) { const L = RX.list(tk).filter(o => o.trig === 'zero'); if (L.length) RX.offer(tk, L, { k: 'dmg', zero: 1, mid: 'z' + tk.id + stamp, ri: -1, src, tgt: tk.id, label: 'cai a 0 PV', other: src }); }
+        }
+        for (const al of S.scene.tokens) {
+          if (al === tk || !RX.friends(al, tk) || !RX.ready(al)) continue;
+          const L = RX.list(al).filter(o => o.trig === 'zeroAlly' && (o.rad == null || meters(al, tk) <= o.rad + 1e-6)); if (!L.length) continue;
+          RX.offer(al, L, { k: 'zeroAlly', zero: 1, mid: 'za' + tk.id + stamp, ri: -1, src, tgt: tk.id, label: 'cai a 0 PV', other: tk.id });
+        }
+      };
+    }
+    if (!X.offerZero) X.offerZero = () => {};
+    /** Poderes de reação que reduzem dano (frente de reações, AtBlk.SP) cujo texto não casa com o gatilho do cartão:
+        Desvio (aliado atingido a 9 m), Bloqueio Arcano (você; no 6 também aliado adjacente), Parede de Escudos (área),
+        Último Bastião (aliado a 18 m que cairia) e Sangue Cênico no 5 (aliado a 9 m). A conta da redução é da AtBlk. */
+    X.pwCards = function (tk, ch, add, keys) {
+      const B = window.AtBlk; if (!on() || !ch || !B || typeof B.spec !== 'function' || typeof B.within !== 'function') return;
+      const rowOf = t => { const m = t && t.mid ? Log.find(t.mid) : null, r = m && m.rows && t.ri != null && t.ri >= 0 ? m.rows[t.ri] : null; return r ? { m, r } : null; };
+      const hasDmg = t => { const x = rowOf(t); return !!(x && x.r.dmg && num(x.r.dmg.total) > 0); };
+      const wouldFall = t => {
+        const x = rowOf(t), tg = t && tok(t.tgt); if (!x || !tg || !x.r.dmg || !x.r.out || !x.r.out.hit) return false;
+        const ap = x.r.dmg.applied && tg.id in x.r.dmg.applied;
+        return ap ? Actor.hp(tg).v <= 0 && num(x.r.dmg.applied[tg.id]) > 0 : num(x.r.dmg.total) >= Actor.hp(tg).v;
+      };
+      const mt = v => RX.radius(`a ${v} m`);
+      (ch.pw || []).forEach((p, pi) => {
+        if (!p || p.acts !== 'reação') return;
+        const sp = B.spec(p); if (!sp) return;
+        const N = clamp(Math.round(num(p.deg, 1)), 0, 9), who = typeof sp.who === 'function' ? sp.who(N) : sp.who;
+        const d = String(p.ef || p.e || p.txt || p.efeito || '').slice(0, 240), k = 'pw:' + pi;
+        const run = ally => o => {
+          const x = rowOf(o), aim = ally && x ? x.r.tid : o && o.other;
+          return RX.with(aim, () => B.within({ mid: o && o.mid, ri: o && o.ri }, () => AT.usePower(tk, ch, pi))).then(v => v !== false && v !== null);
+        };
+        const put = (key, trig, ally, extra) => { if (keys.has(key)) return; add(Object.assign({ key, n: p.n, d, trig, run: run(ally) }, extra || {})); };
+        if (sp.mode === 'bastion') put(k, 'allyHit', true, { rad: mt(sp.rad || 18), atxIf: wouldFall });
+        else if (sp.save) put(k, 'dmg', false, { atxIf: t => { const m = t && t.mid ? Log.find(t.mid) : null; return !!m && m.kind === 'save' && !m.heal; } });
+        else {
+          if (who === 'ally') put(k, 'allyHit', true, { rad: mt(sp.rad || 9), atxIf: hasDmg });
+          if ((who === 'self' || who === 'selfAdj' || who === 'selfAlly') && sp.atk) put(k, 'hit', false, { needDmg: true });
+          if (who === 'selfAdj') put(k + ':adj', 'allyHit', true, { rad: mt(1.5), atxIf: hasDmg });
+          if (who === 'selfAlly') put(k + ':al', 'allyHit', true, { rad: mt(sp.rad || 9), atxIf: hasDmg });
+        }
+      });
+    };
+
+    /* ---------------- o que só o mestre faz (PV, erro do ataque) ---------------- */
+    X.closeFall = function (tk, why) {
+      const st = Actor.state(tk); st.fall = null;
+      const ask = ((S.camp && S.camp.log) || []).slice(-40).reverse().find(x => x.kind === 'ask' && x.tid === tk.id && /caiu a 0 PV/.test(x.title || '') && Date.now() - num(x.ts, 0) < 600000);
+      if (!ask) return;
+      if (ask.done === 'Sobreviver Marcado' && num(st.cicp) > 0) st.cicp = num(st.cicp) - 1;
+      if (ask.done === 'Morreu') tk.dead = false;
+      ask.done = ask.done ? `${ask.done} (desfeito: ${why})` : why; Log.upd(ask);
+    };
+    X.setHP = function (tk, v) {
+      const hr = Actor.res(tk)[S.sys.hp.res]; if (!hr) return;
+      hr.v = Math.max(num(hr.v), Math.min(Actor.hp(tk).max || 1e9, v));
+    };
+    /* com mestre na mesa, quem joga manda a reação para a tela do mestre (que aplica o dano), como a frente de reações faz */
+    X.send = function (op) {
+      if (Net.player && Net.room && (Net.relay || (typeof AutoDmg !== 'undefined' && AutoDmg.waits()))) { Net.addOp(Object.assign({ t: 'sysop' }, op)); UI.toast('Enviado à mesa'); return true; }
+      return AtUI.run(op);
+    };
+    const blk = () => { const B = window.AtBlk; return B && typeof B.cut === 'function' && typeof B.amt === 'function' && B.on() ? B : null; };
+    X.exec = function (u, op, ctl) {
+      const m = op.mid ? Log.find(op.mid) : null, r = m && m.rows && m.rows[op.ri], me = tok(op.tid), nome = String(op.n || 'Reação').slice(0, 60);
+      if (!me || !ctl(me)) return;
+      switch (op.k) {
+        case 'atxred': {
+          if (!r || r.tid !== me.id || !r.dmg || r.atxr) return;
+          const red = clamp(Math.round(num(op.red, 0)), 0, 9999); if (!red) { Log.sys(`${nome}: nada a reduzir.`); return; }
+          const B = blk(), applied = r.dmg.applied && r.tid in r.dmg.applied ? r.dmg.applied[r.tid] : null, hp0 = Actor.hp(me).v;
+          let done = red;
+          if (B) {
+            /* o golpe passa a valer menos: o dano conta, só que menor (sem cura) */
+            const full = num(B.amt(m, r, me.id).full, 0), x = B.cut(m, r, me, Math.max(0, full - red), nome);
+            if (!x || !x.ok) { Log.sys(`${nome}: ajuste os PV pelo painel do token.`); return; }
+            done = Math.max(0, num(x.from, 0) - num(x.to, 0));
+          } else if (applied != null) {
+            const back = Math.min(red, applied), hr = Actor.res(me)[S.sys.hp.res];
+            if (hr) { hr.v = Math.min(Actor.hp(me).max, num(hr.v) + back); r.dmg.applied[r.tid] = applied - back; }
+            done = back;
+            if (hp0 <= 0 && Actor.hp(me).v > 0) { if (Conds.has(me, 'inconsciente')) Conds.remove(me, 'inconsciente'); X.closeFall(me, `${nome}: não caiu`); }
+          } else r.dmg.total = Math.max(0, num(r.dmg.total) - red);
+          r.atxr = `${nome} −${done}`; Log.sys(`${AT.name(me)} reage com ${nome}: −${done} de dano.`); Log.upd(m); Store.mark(); Bus.emit('tokens'); R.req(); break;
+        }
+        case 'atxmiss': {
+          if (!r || r.tid !== me.id || !r.out || !r.out.hit) return;
+          const B = blk(), applied = r.dmg && r.dmg.applied && r.tid in r.dmg.applied ? r.dmg.applied[r.tid] : null, hp0 = Actor.hp(me).v;
+          if (B && r.dmg) { const full = num(B.amt(m, r, me.id).full, 0); if (full > 0) { const x = B.cut(m, r, me, 0, nome); if (!x || !x.ok) Log.sys(`${nome}: ajuste os PV pelo painel do token.`); } }
+          else if (applied != null && AutoDmg.undo.has(m.id + ':' + r.tid)) AutoDmg.unapply(m, r.tid);
+          else if (applied) { const hr = Actor.res(me)[S.sys.hp.res]; if (hr) hr.v = Math.min(Actor.hp(me).max, num(hr.v) + applied); r.dmg.applied[r.tid] = 0; }
+          else if (r.dmg && applied == null) r.dmg.total = 0;
+          r.out = Object.assign({}, r.out, { hit: false, crit: false, deg: 1, label: `Erra (${nome})`, cls: 'bad' }); r.rx = nome;
+          if (!B && hp0 <= 0 && Actor.hp(me).v > 0) { if (Conds.has(me, 'inconsciente')) Conds.remove(me, 'inconsciente'); X.closeFall(me, `${nome}: o golpe errou`); }
+          Log.upd(m); Log.sys(`${nome}: o ataque contra ${AT.name(me)} erra.`); Store.mark(); Bus.emit('tokens'); R.req(); break;
+        }
+        case 'atxdmg': {
+          const to = tok(op.to); if (!to) return; const x = roll(op.dmg, me); if (!x) return;
+          Rules.applyDamage(to.id, Math.max(0, Math.round(num(x.total, 0))), { label: `${nome} de ${AT.name(me)}`, src: me.id, type: op.type || '' });
+          break;
+        }
+        case 'atxup': {
+          if (Actor.hp(me).v > 0 && !op.mil) return;
+          const hp = Math.max(1, Math.round(num(op.mil ? 1 : op.hp, 1)));
+          X.setHP(me, hp); for (const id of ['inconsciente', 'caido']) if (Conds.has(me, id)) Conds.remove(me, id);
+          X.closeFall(me, `${nome}: não caiu`);
+          for (const id of Array.isArray(op.conds) ? op.conds.slice(0, 3) : []) if (/^[a-z_]{3,20}$/.test(id)) Conds.add(me, id);
+          if (op.mil) { const e = ent(me); Conds.add(me, 'paralisado'); X.cond(me, 'mildias', { label: 'Mil Dias: imune a dano', desc: 'Mil Dias', wake: Math.max(1, Math.round(num(op.wake, 1))), wakeTn: num(e && e.atxTn, 0) }); }
+          Log.sys(`${AT.name(me)} reage com ${nome}: fica com ${hp} PV${op.mil ? `, Paralisado e imune a dano até o fim do próximo turno (desperta com ${num(op.wake, 1)} PV)` : ''}.`);
+          Store.mark(); Bus.emit('tokens'); Bus.emit('combat'); R.req(); break;
+        }
+        case 'atxstab': {
+          const w = tok(op.who); if (!w || Actor.hp(w).v > 0 || w.dead) return;
+          X.setHP(w, 1); if (Conds.has(w, 'inconsciente')) Conds.remove(w, 'inconsciente');
+          X.closeFall(w, `${nome}: estabilizado`);
+          Log.sys(`${AT.name(me)} usa ${nome}: ${AT.name(w)} estabiliza na hora (1 PV, ainda Caído).`);
+          Store.mark(); Bus.emit('tokens'); R.req(); break;
+        }
+      }
+    };
+    if (typeof AtUI !== 'undefined') {
+      const ex0 = AtUI.exec;
+      AtUI.exec = function (u, op, ctl) {
+        if (op && typeof op.k === 'string' && /^atx[a-z]+$/.test(op.k)) { try { if (on()) X.exec(u, op, ctl); } catch (err) { console.warn('ações novas: mesa', err); } return; }
+        return ex0.apply(this, arguments);
+      };
+    }
+  } catch (err) { console.warn('Ateneus: ações novas', err); }
+})();
+/* ATENEUS-ACOES-NOVAS fim */
+
 /* ATENEUS-PARTES v1 */
 /* Partes quebráveis (Livro p.263-264; Mestre p.75): Quebrar marca uma fratura sem pedir o limiar de PV,
    Partir quebra a parte de uma vez, Mutilar escolhe o que o alvo perde (num personagem vira Ferimento),
@@ -33458,6 +34912,896 @@ const AtPq = {
 window.AtPq = AtPq;
 try { AtPq.init(); } catch (err) { console.warn('partes', err); }
 /* ATENEUS-PARTES fim */
+/* ATENEUS-RUPTURA-FISICA v1 */
+/* ============================================================
+   Ateneus: empurrões com física (Livro p.263, Tabela 16-6).
+   Arremessar lança o alvo 3 m por patamar de quem rompe e o deixa Caído;
+   se bater em algo sólido, sofre +1d6 por patamar. Antes o token
+   atravessava paredes e a batida não existia.
+   Agora todo empurrão do Ateneus (Arremessar, a Marca do Trovão e os
+   poderes que dizem "empurrado N m") anda casa a casa e para:
+   - na parede, na porta fechada ou na janela (a cortina deixa passar);
+   - numa criatura no caminho (corpos e objetos não seguram);
+   - na borda do mapa (sem dano).
+   Só o Arremessar dá a batida, porque só ele diz isso no livro.
+   Pés de Âncora e A Corda (talentos) e Firmeza ou Raízes de Pedra ativas
+   seguram o alvo no lugar.
+   O deslizamento é animado em todas as telas: o token guarda de onde
+   saiu (tk.fis) e cada tela desenha o caminho uma vez.
+   D&D 5e e os outros sistemas não passam por aqui.
+   ============================================================ */
+const AtFis = {
+  ctx: null,
+  seen: new Map(),
+  on() { try { return !!(S.sys && S.sys.id === 'ateneus' && S.scene); } catch (e) { return false; } },
+  nt(s) { return normTxt(String(s || '')).trim(); },
+  step() { return num(S.scene.grid.step, 1.5) || 1.5; },
+  /** "4,5" e não "4.5" */
+  fm(mt) { const v = Math.round(mt * 10) / 10; return String(v).replace('.', ','); },
+  /* ---------- quem não sai do lugar ---------- */
+  names(ch) {
+    const H = (ch && ch.atH) || {}, L = [];
+    for (const f of H.feats || []) L.push(f && f.nome, f && String(f.key || '').split(':').pop());
+    for (const a of (H.acoes || []).concat(H.reacoes || [])) L.push(a && (a.nome || a.n));
+    for (const t of (ch && ch.tal) || []) L.push(t && (t.n || t.nome));
+    return L.filter(Boolean).map(x => this.nt(x));
+  },
+  /** → { n: nome, prone: também não cai } ou null */
+  immune(tg) {
+    if (!tg) return null;
+    try {
+      for (const c of Actor.conds(tg)) {
+        const d = Conds.def(c.id, c), l = this.nt([d && d.label, c.label, c.id].filter(Boolean).join(' '));
+        if (/\bfirmeza\b/.test(l)) return { n: 'Firmeza', prone: true };
+        if (/raizes de pedra/.test(l)) return { n: 'Raízes de Pedra', prone: true };
+      }
+      const N = this.names(Actor.ch(tg));
+      if (N.some(n => /^pes de ancora\b/.test(n))) return { n: 'Pés de Âncora', prone: true };
+      if (N.some(n => n === 'a corda')) return { n: 'A Corda', prone: false };
+    } catch (e) { /* ficha sem dados */ }
+    return null;
+  },
+  /* ---------- o caminho ---------- */
+  blockers(tg, src) {
+    return S.scene.tokens.filter(t => t !== tg && t !== src && !t.dead && t.layer !== 'obj' && t.layer !== 'gm');
+  },
+  /** Anda de tg para longe de src até `cells` casas e diz onde parou e no que bateu. */
+  trace(src, tg, cells) {
+    const sc = S.scene, G = sc.grid.size, s = tg.s || 1, x0 = tg.x, y0 = tg.y;
+    const dx = tg.x - src.x, dy = tg.y - src.y, L = Math.hypot(dx, dy), dist = Math.max(0, num(cells, 0)) * G;
+    const out = { x0, y0, x: x0, y: y0, want: Math.max(0, num(cells, 0)), hit: null };
+    if (!L || !dist) return out;
+    const ux = dx / L, uy = dy / L, snap = (sc.grid.type || 'square') !== 'none';
+    /* a distância conta casas como a régua da mesa: na grade quadrada a diagonal vale 1 casa (ou 1,5 na regra alternada) */
+    const far = dist / this.metric(Math.abs(ux), Math.abs(uy)), n = Math.max(1, Math.ceil(far / (G / 4)));
+    const r = s * G / 2, W = Grid.W(), H = Grid.H(), B = this.blockers(tg, src);
+    const over = (p, t) => Math.abs(t.x - p.x) < ((t.s || 1) + s) / 2 * G - 1 && Math.abs(t.y - p.y) < ((t.s || 1) + s) / 2 * G - 1;
+    let cur = { x: x0, y: y0 };
+    for (let i = 1; i <= n; i++) {
+      const k = i / n, raw = { x: x0 + ux * far * k, y: y0 + uy * far * k };
+      const p = snap ? Grid.snapToken(raw.x, raw.y, s) : raw;
+      if (Math.abs(p.x - cur.x) < 0.5 && Math.abs(p.y - cur.y) < 0.5) continue;
+      if (p.x < r - 1 || p.y < r - 1 || p.x > W - r + 1 || p.y > H - r + 1) { out.hit = { k: 'edge', x: cur.x + ux * r, y: cur.y + uy * r }; break; }
+      const h = Walls.hitPath(cur.x, cur.y, p.x, p.y);
+      if (h) { out.hit = { k: h.w && h.w.door ? 'door' : h.w && h.w.k === 'win' ? 'win' : 'wall', x: h.x, y: h.y, w: h.w ? h.w.id : null }; break; }
+      const o = B.find(t => over(p, t));
+      if (o) { const rr = (o.s || 1) * G / 2; out.hit = { k: 'tok', x: o.x - ux * rr, y: o.y - uy * rr, t: o.id }; break; }
+      cur = p;
+    }
+    if (!snap && out.hit && out.hit.k !== 'tok' && out.hit.k !== 'edge') {
+      /* sem encaixe na grade: o corpo encosta na parede, o centro fica a meio token dela */
+      const dh = Math.max(0, Math.hypot(out.hit.x - x0, out.hit.y - y0) - r);
+      cur = { x: x0 + ux * dh, y: y0 + uy * dh };
+    }
+    out.x = clamp(cur.x, 0, W); out.y = clamp(cur.y, 0, H);
+    return out;
+  },
+  /** casas andadas (diagonal conta 1 casa na grade quadrada, como a régua do Ateneus) */
+  cellsOf(res) {
+    const G = S.scene.grid.size, ax = Math.abs(res.x - res.x0) / G, ay = Math.abs(res.y - res.y0) / G, L = Math.hypot(ax, ay);
+    if (!L) return 0;
+    return Math.round(L * this.metric(ax / L, ay / L) * 2) / 2;
+  },
+  /** quantas casas vale 1 casa de comprimento nesta direção (ux, uy ≥ 0, vetor unitário) */
+  metric(ux, uy) {
+    const g = S.scene.grid, t = g.type || 'square';
+    if (t !== 'square') return 1;
+    const hi = Math.max(ux, uy), lo = Math.min(ux, uy);
+    return g.diag === 'alt' ? hi + lo / 2 : g.diag === 'euclid' ? 1 : hi;
+  },
+  /* ---------- o empurrão ---------- */
+  push(src, tg, cells) {
+    const ctx = this.ctx, imm = this.immune(tg);
+    let res;
+    if (imm) res = { x0: tg.x, y0: tg.y, x: tg.x, y: tg.y, want: num(cells, 0), hit: null, imm };
+    else res = this.trace(src, tg, cells);
+    res.cells = this.cellsOf(res); res.m = res.cells * this.step(); res.wm = res.want * this.step();
+    if (!imm && (res.x !== tg.x || res.y !== tg.y || res.hit)) {
+      const G = S.scene.grid.size, far = Math.hypot(res.x - res.x0, res.y - res.y0) / G;
+      const ms = Math.round(clamp(140 + far * 55, 160, 560));
+      tg.fis = { id: uid('fis'), at: Date.now(), x0: res.x0, y0: res.y0, x1: res.x, y1: res.y, ms };
+      if (res.hit && res.hit.k !== 'edge') Object.assign(tg.fis, { hk: res.hit.k, hx: res.hit.x, hy: res.hit.y, hw: res.hit.w || null, ht: res.hit.t || null });
+      tg.x = res.x; tg.y = res.y;
+    }
+    if (ctx) ctx.res = res; else this.logPush(tg, res, 'empurrado');
+    try { Sprites.drop && Sprites.drop(tg.id); } catch (e) { /* ok */ }
+    Vision.bump(); Store.mark(); R.req();
+    return res;
+  },
+  hitName(h) {
+    if (!h) return '';
+    if (h.k === 'tok') { const o = tok(h.t); return o ? (o.hidden ? 'algo no caminho' : o.name) : 'outra criatura'; }
+    return { wall: 'a parede', door: 'a porta fechada', win: 'a janela' }[h.k] || 'algo sólido';
+  },
+  /** linha do registro para empurrão sem batida (Trovão, poderes) */
+  logPush(tg, res, verb) {
+    const nm = AT.name(tg);
+    if (res.imm) { Log.sys(`${nm} não sai do lugar (${res.imm.n}).`); return; }
+    if (!res.hit) return;
+    if (res.hit.k === 'edge') Log.sys(`${nm} para na borda do mapa depois de ${this.fm(res.m)} m.`);
+    else Log.sys(`${nm} é ${verb} ${this.fm(res.m)} m e para contra ${this.hitName(res.hit)}${res.m < res.wm ? ` (eram ${this.fm(res.wm)} m)` : ''}.`);
+  },
+  /** Arremessar: depois do golpe de Ruptura, a batida */
+  afterThrow(att, tg, res, wasProne) {
+    const nm = AT.name(tg);
+    if (res.imm) {
+      if (res.imm.prone && !wasProne && Conds.has(tg, 'caido')) Conds.remove(tg, 'caido');
+      Log.sys(`${nm} não sai do lugar (${res.imm.n})${res.imm.prone ? ' e continua de pé' : ''}.`);
+      return;
+    }
+    const tier = Math.max(1, AT.tier(att));
+    if (!res.hit || res.hit.k === 'edge') {
+      Log.sys(res.hit ? `${nm} voa ${this.fm(res.m)} m e para na borda do mapa, sem bater em nada.` : `${nm} voa ${this.fm(res.m)} m e cai.`);
+      return;
+    }
+    const d = Dice.roll(`${tier}d6`), n = Math.max(0, Math.floor(num(d.total, 0))), what = this.hitName(res.hit);
+    const where = res.m > 0 ? `voa ${this.fm(res.m)} m e bate n${what.startsWith('a ') ? what : 'o corpo de ' + what}` : `bate n${what.startsWith('a ') ? what : 'o corpo de ' + what} sem sair do lugar`;
+    Log.post({ kind: 'roll', who: att.name, src: att.id, label: `Batida do Arremessar (${tier}d6)`, total: n, html: d.html, out: { label: `${nm} ${where}`, cls: 'bad' } });
+    Rules.applyDamage(tg.id, n, { noHist: true, label: 'Batida (Arremessar)', src: att.id, type: 'Brutal' });
+  },
+  /* ---------- poderes que empurram ---------- */
+  /** "empurrado 6 m", "empurra 3 m", "lançado 3 m por patamar" → metros. part: 'falha' | 'sucesso' | null */
+  dists(text, part, grau, pat) {
+    let t = this.nt(text).replace(/\*\*/g, '');
+    if (!t) return [];
+    const i = t.search(/\bsucesso:/);
+    if (part === 'sucesso') { if (i < 0) return []; t = t.slice(i); if (/sem empurrao/.test(t.split(/[.;]/)[0] + '.')) return []; }
+    else if (part === 'falha' && i >= 0) t = t.slice(0, i);
+    const re = /\b(?:empurrad[oa]s?|empurra(?:m)?|lancad[oa]s?|arremessad[oa]s?)(?:\s+(?:o alvo|a criatura|inimigos|as criaturas|todos))?\s+(\d+(?:[.,]\d+)?)\s*m\b(\s+por\s+(grau|patamar))?/g;
+    const out = []; let m;
+    while ((m = re.exec(t))) {
+      let v = num(m[1].replace(',', '.'), 0); if (m[3] === 'grau') v *= Math.max(1, grau || 1); else if (m[3] === 'patamar') v *= Math.max(1, pat || 1);
+      if (v > 0 && v <= 90 && !out.includes(v)) out.push(v);
+    }
+    return out;
+  },
+  rowDists(m, r, save) {
+    if (!m || !r || !m.text || !m.src || !r.tid || r.fis) return [];
+    const src = tok(m.src), g = m.power ? num(m.power.grau, 1) : 1, pat = src ? AT.tier(src) : 1;
+    if (save) {
+      const gr = r.out ? r.out.g : null; if (gr == null) return [];
+      if (gr >= 4) return [];
+      return this.dists(m.text, gr === 3 ? 'sucesso' : 'falha', g, pat);
+    }
+    if (!(r.out && r.out.hit)) return [];
+    return this.dists(m.text, 'falha', g, pat).slice(0, 1);
+  },
+  buttons(m, r, i, save) {
+    const src = tok(m && m.src), tg = r && tok(r.tid);
+    if (!src || !tg || tg.dead || src === tg) return '';
+    if (r.fis) return `<span class="pill">${esc(r.fis)}</span>`;
+    if (Net.player && !AtUI.can(src)) return '';
+    const D = this.rowDists(m, r, save); if (!D.length) return '';
+    const nega = /\((?:tenacidade|reflexos|forca bruta)[^)]*nega\)/.test(this.nt(m.text)) ? ' O texto deixa o alvo resistir: role antes, se for o caso.' : '';
+    return D.map(v => `<button class="btn xs" data-act="atfis" data-mid="${m.id}" data-ri="${i}" data-mm="${v}" title="Empurra ${esc(tg.name)} ${this.fm(v)} m para longe de ${esc(src.name)}, parando em parede ou criatura.${nega}">${icon('next', 'sm')} Empurrar ${this.fm(v)} m</button>`).join('');
+  },
+  /** botão do registro → mesa */
+  exec(op, ctl) {
+    const m = op.mid ? Log.find(op.mid) : null, r = m && m.rows && m.rows[op.ri];
+    const src = m && tok(m.src), tg = r && tok(r.tid); if (!src || !tg || !ctl(src) || r.fis) return;
+    const save = m.kind !== 'attack', ok = this.rowDists(m, r, save), mm = num(op.mm, 0);
+    if (!ok.some(v => Math.abs(v - mm) < 1e-6)) return;
+    Hist.push();
+    const res = this.push(src, tg, mm / this.step());
+    r.fis = res.imm ? `Não saiu do lugar (${res.imm.n})` : `Empurrado ${this.fm(res.m)} m${res.hit && res.hit.k !== 'edge' ? ', bateu' : ''}`;
+    Log.upd(m); Store.mark(); Bus.emit('tokens'); R.req();
+  },
+  /* ---------- a animação ---------- */
+  pos(tk, now) {
+    const f = tk.fis; if (!f || !f.id) return null;
+    let t0 = this.seen.get(f.id);
+    if (t0 == null) {
+      if (Math.abs(Date.now() - num(f.at, 0)) > 4000 || !FX.animOn()) { this.seen.set(f.id, -1); this.trim(); return null; }
+      t0 = now; this.seen.set(f.id, t0); this.trim();
+    }
+    if (t0 < 0) return null;
+    if (Math.abs(tk.x - f.x1) > 1 || Math.abs(tk.y - f.y1) > 1) { this.seen.set(f.id, -1); return null; }   /* já foi mexido de novo */
+    const k = (now - t0) / Math.max(60, num(f.ms, 300));
+    if (k >= 1) { this.seen.set(f.id, -1); this.impact(tk, f); return null; }
+    const e = f.hk ? k * (2 - k) * 0.35 + k * 0.65 : 1 - Math.pow(1 - k, 3);   /* com batida: chega rápido; sem batida: desliza e freia */
+    return { x: f.x0 + (f.x1 - f.x0) * e, y: f.y0 + (f.y1 - f.y0) * e };
+  },
+  impact(tk, f) {
+    if (!f.hk) return;
+    try {
+      const w = f.hw && S.scene.walls.find(x => x.id === f.hw);
+      FX.bump(f.hx, f.hy, tk, w || null);
+      if (f.ht) FX.shake.set(f.ht, performance.now());
+      if (navigator.vibrate) navigator.vibrate(45);
+    } catch (e) { /* sem efeito */ }
+  },
+  trim() { if (this.seen.size > 300) { const k = this.seen.keys().next().value; this.seen.delete(k); } },
+  /* ---------- ligar ---------- */
+  init() {
+    if (typeof AT === 'undefined' || typeof Walls === 'undefined' || typeof drawTokens !== 'function') return;
+    const me = this;
+    /* todo empurrão do Ateneus passa pela física */
+    const push0 = AT.push;
+    AT.push = function (src, tg, cells) {
+      if (!me.on() || !src || !tg) return push0.apply(this, arguments);
+      try { return me.push(src, tg, cells); } catch (err) { console.warn('ruptura com física', err); me.ctx = null; return push0.apply(this, arguments); }
+    };
+    /* Arremessar: a batida vem depois da linha do golpe */
+    const rup0 = AT.rupture2;
+    AT.rupture2 = function (m, i, kind, eff) {
+      const e0 = String(eff || '').split('~')[0];
+      if (!me.on() || e0 !== 'arremessar' || kind === 'brutal') return rup0.apply(this, arguments);
+      const r = m && m.rows && m.rows[i], att = r && tok(m.src), tg = r && tok(r.tid), wasProne = !!(tg && Conds.has(tg, 'caido'));
+      const ctx = { k: 'arremessar' }; me.ctx = ctx;
+      let out; try { out = rup0.apply(this, arguments); } finally { me.ctx = null; }
+      if (ctx.res && att && tg) { try { me.afterThrow(att, tg, ctx.res, wasProne); Log.upd(m); Store.mark(); Bus.emit('tokens'); R.req(); } catch (err) { console.warn('ruptura com física', err); } }
+      return out;
+    };
+    /* Marca do Trovão: o registro diz onde parou */
+    const mk0 = AT.applyMark;
+    AT.applyMark = function (src, tg, affId) {
+      if (!me.on() || affId !== 'trovao' || !src || !tg) return mk0.apply(this, arguments);
+      const ctx = { k: 'trovao' }; me.ctx = ctx;
+      let out; try { out = mk0.apply(this, arguments); } finally { me.ctx = null; }
+      if (ctx.res) try { me.logPush(tg, ctx.res, 'empurrado'); } catch (err) { /* ok */ }
+      return out;
+    };
+    /* poderes que empurram: botão na linha do alvo */
+    if (typeof AtUI !== 'undefined') {
+      const re0 = AtUI.rowExtra;
+      AtUI.rowExtra = function (m, r, i) {
+        const h = re0.apply(this, arguments); if (!me.on()) return h;
+        let b = ''; try { b = me.buttons(m, r, i, false); } catch (err) { b = ''; }
+        return b ? h + `<div class="full row atfis" style="gap:6px">${b}</div>` : h;
+      };
+      const sre0 = AtUI.saveRowExtra;
+      AtUI.saveRowExtra = function (m, r, i) {
+        const h = sre0.apply(this, arguments); if (!me.on()) return h;
+        let b = ''; try { b = me.buttons(m, r, i, true); } catch (err) { b = ''; }
+        return b ? h + `<div class="full row atfis" style="gap:6px">${b}</div>` : h;
+      };
+      const lc0 = AtUI.logClick;
+      AtUI.logClick = function (b, m, i) {
+        if (b && b.dataset && b.dataset.act === 'atfis' && me.on()) { AtUI.run({ k: 'atfis', mid: m.id, ri: i, mm: num(b.dataset.mm, 0) }); return true; }
+        return lc0.apply(this, arguments);
+      };
+      const ex0 = AtUI.exec;
+      AtUI.exec = function (u, op, ctl) {
+        if (op && op.k === 'atfis') { if (me.on()) try { me.exec(op, ctl); } catch (err) { console.warn('ruptura com física', err); } return; }
+        return ex0.apply(this, arguments);
+      };
+    }
+    /* o deslizamento: desenha o token no meio do caminho e devolve o lugar dele depois */
+    const dt0 = drawTokens;
+    drawTokens = function (x, vb, z, now) {
+      const moved = [];
+      try {
+        if (S.scene && S.scene.tokens) for (const t of S.scene.tokens) { if (!t.fis) continue; const p = me.pos(t, now); if (p) { moved.push([t, t.x, t.y]); t.x = p.x; t.y = p.y; } }
+      } catch (err) { /* sem animação */ }
+      try { return dt0.apply(this, arguments); }
+      finally { for (const [t, a, b] of moved) { t.x = a; t.y = b; } if (moved.length) R.req(); }
+    };
+  }
+};
+window.AtFis = AtFis;
+try { AtFis.init(); } catch (err) { console.warn('Ateneus: ruptura com física', err); }
+/* ATENEUS-RUPTURA-FISICA fim */
+/* ATENEUS-REACOES-MITIGAR v2 */
+/* ============================================================
+   Ateneus: reação que reduz o dano entra como dano menor, não como cura.
+   A reação acontece antes do golpe: quem leva 300 e bloqueia 6 sofre 294.
+   O dano entra sozinho logo que o golpe é rolado; quando a reação chega
+   depois, a conta é refeita a partir dos PV e PV temporários de antes do
+   golpe (o retrato do dano automático ou o registro do último golpe abaixo).
+   Os efeitos do golpe não rodam de novo; o que a redução muda é ajustado:
+   a queda a 0 PV (caído, inconsciente, Morte Heroica ou Sobreviver Marcado
+   e a Cicatriz), Ensanguentado e Quebrado (e o Ímpeto ganho com eles).
+   Reações daqui:
+     Bloquear (p.261): Resistência + Bloquear do escudo.
+     Desvio (p.199): aliado a 9 m atingido; 1d10 + atributo (2d10 no 4,
+       4d10 no 7, e no 7 o atacante sofre o dano evitado).
+     Bloqueio Arcano (p.214): no lugar do Bloquear, Bloquear + 1d8 + atributo
+       (2d8 no 3; no 6 pode bloquear por um aliado adjacente, recebendo o golpe).
+     Sangue Cênico (Vilões p.72): metade do dano e cai parecendo morto
+       (no 5, você ou um aliado a 9 m).
+     Parede de Escudos (p.217): área em você e aliados adjacentes: metade,
+       nada para quem passou na salvaguarda (no 6, aliados não sofrem nada).
+     Último Bastião (p.223): aliado a 18 m que cairia a 0 PV fica com os PV
+       que tinha; você sofre metade do dano.
+     Forma de Pedra (talento de Construtos, p.59): golpe que te acerta;
+       1d10 por patamar + Resistência (Talhado: 1d12; Monumento: sem Ímpeto;
+       Estilhaços: atacante corpo a corpo sofre 1d6 por patamar; Muralha de
+       Pedra: aliados adjacentes no mesmo golpe sofrem metade).
+   Ctrl+Z depois da reação volta tudo: PV, reação, Ímpeto e o golpe no registro.
+   Para a frente de ações novas: AtBlk.stone(tk, {mid, ri}) usa a Forma de
+   Pedra; AtBlk.within({mid, ri}, fn) diz a um poder qual golpe reduzir.
+   Só o sistema Ateneus. Os outros sistemas não passam por aqui.
+   ============================================================ */
+const AtBlk = {
+  last: new Map(), seen: new Set(), ctx: null, recU: new Map(), recR: new Map(), askNote: null,
+  on() { return !!(S.sys && S.sys.id === 'ateneus'); },
+  hpOf(tk) { return Actor.res(tk)[S.sys.hp.res] || {}; },
+  /** O dano da linha: no ataque é da linha; na área (salvaguarda) é da mensagem, com a fração de cada um. */
+  dOf(m, r) { return !m ? null : m.kind === 'save' ? (m.heal ? null : m.dmg || null) : (r && r.dmg) || null; },
+  amt(m, r, tid) {
+    const d = this.dOf(m, r) || {}, ap = d.applied && tid in d.applied ? Math.max(0, Math.floor(num(d.applied[tid]))) : null;
+    return { applied: ap, full: ap != null ? ap : Math.max(0, Math.floor(m.kind === 'save' ? num(d.total) * (r && r.mult != null ? r.mult : 1) : num(d.total))) };
+  },
+  cics(conds) { return (conds || []).filter(c => c && String(c.id).startsWith('cic_')).map(c => c.id); },
+  entry(tk) { try { return S.scene && S.scene.combat ? Combat.entryOf(tk.id) : null; } catch (err) { return null; } },
+  friend(a, b) { return typeof RX !== 'undefined' ? RX.friends(a, b) : a.fac === b.fac; },
+  near(a, b, mt) { try { const p = Aim.parse(`${mt} m`); return !p || !p.r || Grid.gap(a, b) <= p.r + 1e-6; } catch (err) { return true; } },
+  adj(a, b) { try { return Grid.gap(a, b) <= S.scene.grid.step + 1e-6; } catch (err) { return false; } },
+  melee(m) { return !!m && (m.melee === true || m.rxm === 1); },
+  hasTal(ch, n) { return ((ch && ch.tal) || []).some(t => t && normTxt(t.n || t.nome || '') === normTxt(n)); },
+  /* ---------- Ctrl+Z ---------- */
+  h0() { try { return S.scene ? Hist.snap() : null; } catch (err) { return null; } },
+  cap(m, r, tid) {
+    const d = this.dOf(m, r) || {}, key = m.id + ':' + tid, g = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k) ? deep(o[k]) : undefined, A = typeof AutoDmg !== 'undefined';
+    return { ap: g(d.applied, tid), abs: g(d.abs, tid), rdx: g(d.rdx, tid), total: d.total, mult: r ? r.mult : undefined, blk: r ? r.blk : undefined, led: A && AutoDmg.ledger.has(key) ? AutoDmg.ledger.get(key) : undefined, und: A ? AutoDmg.undo.get(key) : undefined };
+  },
+  /** Guarda a foto de antes da reação no desfazer da mesa, com o que mudou no registro. */
+  commit(h, items, top) {
+    if (!h || typeof Hist === 'undefined') return;
+    for (const it of items) { const m = Log.find(it.mid); if (m) it.post = this.cap(m, m.rows && m.rows[it.ri], it.tid); }
+    if (top && Hist.u.length) Hist.u[Hist.u.length - 1] = h; else { Hist.u.push(h); if (Hist.u.length > Hist.max) Hist.u.shift(); }
+    Hist.r.length = 0; try { Hist.ui(); } catch (err) { /* sem barra */ }
+    if (items.length) { this.recU.set(h, items); if (this.recU.size > 80) this.recU.delete(this.recU.keys().next().value); }
+  },
+  put(items, which) {
+    const ms = new Set(), set = (o, k, v) => { if (v === undefined) delete o[k]; else o[k] = deep(v); };
+    for (const it of items.slice().reverse()) {
+      const s = it[which], m = Log.find(it.mid); if (!s || !m) continue;
+      const r = m.rows && m.rows[it.ri], d = this.dOf(m, r); if (!d) continue;
+      const key = m.id + ':' + it.tid;
+      set(d.applied ||= {}, it.tid, s.ap); set(d.abs ||= {}, it.tid, s.abs); set(d.rdx ||= {}, it.tid, s.rdx);
+      if (m.kind === 'save') { if (r) set(r, 'mult', s.mult); } else d.total = s.total;
+      if (r) set(r, 'blk', s.blk);
+      if (typeof AutoDmg !== 'undefined') {
+        if (s.led === undefined) AutoDmg.ledger.delete(key); else AutoDmg.ledger.set(key, s.led);
+        if (s.und === undefined) AutoDmg.undo.delete(key); else AutoDmg.undo.set(key, s.und);
+      }
+      if (which === 'post') (d.rdo ||= {})[it.tid] = Date.now();
+      this.mark(key + ':' + (s.rdx || []).length + ':' + ((d.rdo && d.rdo[it.tid]) || 0));
+      if (it.ask) { const a = Log.find(it.ask.id), v = it.ask[which]; if (a) { if (v == null) delete a.done; else a.done = v; Log.upd(a); } }
+      ms.add(m);
+    }
+    for (const m of ms) Log.upd(m);
+  },
+  /* ---------- o golpe antes da reação ---------- */
+  /** Os PV de antes e de depois do golpe que vai ser reduzido. */
+  before(tk, m, r, applied) {
+    const d = this.dOf(m, r) || {}, key = m.id + ':' + tk.id, A = typeof AutoDmg !== 'undefined' ? AutoDmg.undo.get(key) : null, id = S.sys.hp.res;
+    const cur = this.hpOf(tk), cv = num(cur.v), ct = num(cur.t);
+    const h = this.last.get(tk.id), hm = h && h.n === applied && (h.src || null) === (m.src || null) && Date.now() - h.t < 600000 ? h : null;
+    if (A && A.before && A.after) {
+      const B0 = A.before.res[id] || {}, B1 = A.after.res[id] || {};
+      return { b: num(B0.v), bt: num(B0.t), a: num(B1.v), at: num(B1.t), snap: A, key, fl: hm, cic: this.cics(A.before.conds) };
+    }
+    if (hm && hm.a === cv && hm.at === ct) return Object.assign({ key, fl: hm }, hm);
+    /* sem retrato: dá para refazer a conta se os PV não pararam no 0 */
+    const abs = num(d.abs && d.abs[tk.id]);
+    if (cv > 0) return { b: cv + Math.max(0, applied - abs), bt: ct + abs, a: cv, at: ct, key, fl: null, cic: null };
+    return null;
+  },
+  /** O dano dessa linha passa a ser nTo (nunca mais do que era). Devolve { ok, from, to, late, saved }. */
+  cut(m, r, tk, nTo, what, o = {}) {
+    const d = this.dOf(m, r), tid = tk.id, A = this.amt(m, r, tid), items = o.batch || [], h = o.batch ? null : this.h0();
+    items.push({ mid: m.id, ri: (m.rows || []).indexOf(r), tid, pre: this.cap(m, r, tid) });
+    const from = A.full, n = clamp(Math.floor(num(nTo)), 0, from);
+    let out = { ok: false, from, to: from };
+    if (this.on() && d) {
+      if (A.applied == null) {
+        /* o dano ainda não entrou: entra menor */
+        if (m.kind === 'save') r.mult = num(d.total) > 0 ? (n ? (n + 0.5) / num(d.total) : 0) : 0; else d.total = n;
+        out = { ok: true, from, to: n, late: false };
+      } else { this.askNote = null; out = this.late(m, r, d, tk, from, n, what); if (this.askNote) { items[items.length - 1].ask = this.askNote; this.askNote = null; } }
+      this.note(m, r, tid, what, out.ok ? from - out.to : 0);
+    }
+    if (!o.batch) this.commit(h, items, false);
+    return out;
+  },
+  /** Anota no golpe a reação usada (a mesma não entra duas vezes; as outras telas sabem que não é cura). */
+  note(m, r, tid, what, v) { const d = this.dOf(m, r); if (!d) return; const L = ((d.rdx ||= {})[tid] ||= []); L.push([what, v]); this.mark(m.id + ':' + tid + ':' + L.length + ':' + ((d.rdo && d.rdo[tid]) || 0)); },
+  /** O dano já entrou (from): refaz como n, sem passo de cura. */
+  late(m, r, d, tk, from, n, what) {
+    const P = this.before(tk, m, r, from);
+    if (!P) { Log.sys(`O dano em ${tk.name} já tinha entrado e os PV de antes do golpe não estão nesta tela: ajuste os PV pelo painel do token (o golpe passa com ${n}).`); return { ok: false, from, to: from }; }
+    const minion = tk.dead && AT.isMinion(tk) && !!(r && r.out && r.out.crit);
+    const tUse = Math.min(P.bt, n), loss = n - tUse, nv = minion ? P.a : Math.max(0, P.b - loss), nt = P.bt - tUse;
+    const cur = (Actor.res(tk)[S.sys.hp.res] ||= { v: 0, max: 0, t: 0 });
+    const saved = !minion && P.b > 0 && P.a <= 0 && nv > 0;
+    if (typeof HPWatch !== 'undefined') HPWatch.quiet++;
+    try {
+      if (saved && P.snap) {
+        AutoDmg.revert(tk, P.snap);
+        cur.v = num(cur.v) + (nv - P.b); cur.t = num(cur.t) + (nt - P.bt);
+      } else {
+        cur.v = num(cur.v) + (nv - P.a); cur.t = num(cur.t) + (nt - P.at);
+        if (saved) {
+          if (!P.inc) Conds.remove(tk, 'inconsciente');
+          if (P.cai === false) Conds.remove(tk, 'caido');
+          if (!Actor.isPC(tk) && tk.dead && !P.dead) tk.dead = false;
+        }
+      }
+      const mx = Actor.hp(tk).max; if (mx > 0 && cur.v > mx) cur.v = mx; if (cur.v < 0) cur.v = 0; if (cur.t < 0) cur.t = 0;
+      if (saved) this.unfall(tk, m, what, P);
+      /* golpe em quem já estava a 0 PV que a reação zera: golpe de 0 não dá Cicatriz */
+      else if (P.b <= 0 && n === 0 && from > 0 && Actor.isPC(tk) && !tk.dead) { const st = Actor.state(tk); if (num(st.cicp) > 0) { st.cicp = num(st.cicp) - 1; Log.sys(`${tk.name} não ganha a Cicatriz desse golpe: ${what ? 'o ' + what : 'a reação'} segurou o dano todo.`); } }
+      if (!minion && mx > 0) this.blood(tk, m, P, nv, mx, what);
+      d.applied[tk.id] = n;
+      if (tUse > 0) (d.abs ||= {})[tk.id] = tUse; else if (d.abs) delete d.abs[tk.id];
+      if (typeof AutoDmg !== 'undefined') {
+        if (AutoDmg.ledger.has(P.key)) AutoDmg.ledger.set(P.key, n);
+        if (P.snap) AutoDmg.undo.set(P.key, { before: P.snap.before, after: AutoDmg.snap(tk) });
+      }
+      /* uma segunda reação no mesmo golpe parte daqui */
+      this.last.set(tk.id, Object.assign({}, P.fl || {}, { b: P.b, bt: P.bt, cic: P.cic, a: num(cur.v), at: num(cur.t), n, src: m.src || null, t: Date.now() }));
+      Conds.changed();
+    } finally {
+      if (typeof HPWatch !== 'undefined') { HPWatch.quiet--; HPWatch.sync(); }
+    }
+    try { FX.float(tk, `${what || 'Reação'} −${from - n}`, '#9fc3e8', 14); } catch (err) { /* sem efeito na tela */ }
+    Store.mark(); Bus.emit('tokens'); Bus.emit('combat'); R.req();
+    return { ok: true, from, to: n, late: true, saved };
+  },
+  /** Ensanguentado e Quebrado pelo golpe reduzido (o que o golpe inteiro marcou ou deixou de marcar). */
+  blood(tk, m, P, nv, mx, what) {
+    const half = Math.floor(mx / 2), q = Math.floor(mx / 4), e = this.entry(tk), fl = P.fl && P.fl.fx ? P.fl : null, who = what ? 'o ' + what : 'a reação';
+    const wasB = P.b > half && P.a > 0 && P.a <= half, nowB = P.b > half && nv > 0 && nv <= half;
+    const wasQ = P.b > q && P.a > 0 && P.a <= q, nowQ = P.b > q && nv > 0 && nv <= q;
+    if (wasB && !nowB) {
+      let back = 0;
+      if (e && fl && !fl.bl && e.blooded) { e.blooded = false; if (AT.inCombat(tk)) { AT.lose(tk, 1); back++; } }
+      if (e && fl && !fl.bb && e.bloodBy) { const s = tok(e.bloodBy); delete e.bloodBy; if (s && AT.inCombat(s)) { AT.lose(s, 1); back++; } }
+      Log.sys(`${AT.name(tk)} não fica Ensanguentado: ${who} segurou o golpe${back ? ' (o Ímpeto ganho com isso volta)' : ''}.`);
+    } else if (!wasB && nowB && P.a <= 0) {
+      /* o golpe inteiro derrubava (sem Ensanguentado); o reduzido deixa Ensanguentado */
+      Log.sys(`${AT.name(tk)} está Ensanguentado: a Ruptura se abre.`);
+      const src = m.src && tok(m.src);
+      if (AT.inCombat(tk) && e && !e.blooded) { e.blooded = true; AT.gain(tk, 1, 'ficou Ensanguentado'); }
+      if (src && AT.inCombat(src) && e && !e.bloodBy) { e.bloodBy = src.id; AT.gain(src, 1, `deixou ${AT.name(tk)} Ensanguentado`); }
+    }
+    if (wasQ && !nowQ) Log.sys(`${AT.name(tk)} não fica Quebrado: ${who} segurou o golpe.`);
+    else if (!wasQ && nowQ && P.a <= 0) Log.sys(`${AT.name(tk)} está Quebrado: os golpes brutais se abrem.`);
+    Bus.emit('combat');
+  },
+  /** A redução impediu a queda a 0 PV: a escolha de Morte Heroica ou Sobreviver Marcado deixa de valer. */
+  unfall(tk, m, what, P) {
+    const st = Actor.state(tk); st.fall = null;
+    if (st.pqHit && Date.now() - num(st.pqHit.t, 0) < 600000) delete st.pqHit;
+    const t0 = num(m.ts, 0) - 1000, why = `${what ? 'O ' + what : 'A reação'} segurou o golpe: não caiu`;
+    const ask = ((S.camp && S.camp.log) || []).slice(-40).reverse().find(x => x.kind === 'ask' && x.tid === tk.id && /caiu a 0 PV/.test(x.title || '') && num(x.ts, 0) >= t0);
+    if (!ask) return;
+    if (ask.done === 'Sobreviver Marcado') {
+      if (num(st.cicp) > 0) st.cicp = num(st.cicp) - 1;
+      else if (P && P.cic) {
+        /* a Cicatriz já foi escolhida na ficha: sai a que entrou depois do golpe */
+        const add = this.cics(Actor.conds(tk)).filter(id => !P.cic.includes(id));
+        if (add.length) {
+          const id = add[add.length - 1], k = String(id).slice(4), c = (typeof AT_CIC !== 'undefined' ? AT_CIC : []).find(x => x[0] === k);
+          Conds.remove(tk, id); Log.sys(`${tk.name} perde a Cicatriz ${c ? c[1] : k} desse golpe: não caiu.`);
+        } else Log.sys(`${tk.name} não caiu: confira na ficha a Cicatriz desse golpe e tire à mão.`);
+      } else Log.sys(`${tk.name} não caiu: confira na ficha a Cicatriz desse golpe e tire à mão.`);
+    }
+    if (ask.done === 'Morreu') tk.dead = false;
+    const pre = ask.done == null ? null : ask.done;
+    ask.done = ask.done ? `${ask.done} (desfeito: ${why})` : why;
+    this.askNote = { id: ask.id, pre, post: ask.done };
+    Log.upd(ask);
+  },
+  /* ---------- Bloquear (o botão da linha do golpe) ---------- */
+  block(m, r, tk, red, h) {
+    const items = [], res = this.cut(m, r, tk, this.amt(m, r, tk.id).full - red, 'Bloquear', { batch: items });
+    r.blk = red;
+    Log.sys(`${AT.name(tk)} bloqueia: −${red} de dano${res.ok && res.late ? ` (sofre ${res.to} em vez de ${res.from})` : ''}.`);
+    this.commit(h, items, false);
+    Log.upd(m); Store.mark(); Bus.emit('tokens'); R.req();
+  },
+  /* ---------- poderes de reação ---------- */
+  SP: {
+    'desvio': { n: 'Desvio', who: 'ally', rad: 9, atk: true, mode: 'red', attr: true, dice: N => N >= 7 ? '4d10' : N >= 4 ? '2d10' : '1d10', back: N => N >= 7, miss: 'num aliado a 9 m' },
+    'bloqueio arcano': { n: 'Bloqueio Arcano', who: N => N >= 6 ? 'selfAdj' : 'self', atk: true, mode: 'red', attr: true, bloq: true, dice: N => N >= 3 ? '2d8' : '1d8', miss: 'em você' },
+    'sangue cenico': { n: 'Sangue Cênico', who: N => N >= 5 ? 'selfAlly' : 'self', rad: 9, mode: 'half', fall: true, miss: 'em você' },
+    'parede de escudos': { n: 'Parede de Escudos', who: 'self', save: true, mode: 'wall', miss: 'de área em você' },
+    'ultimo bastiao': { n: 'Último Bastião', who: 'ally', rad: 18, mode: 'bastion', miss: 'que derrube um aliado a 18 m' },
+    'forma de pedra': { n: 'Forma de Pedra', who: 'self', atk: true, mode: 'red', miss: 'em você' }
+  },
+  spec(p) { const k = normTxt(p && p.n || '').trim(); return k === 'forma de pedra' ? null : this.SP[k] || null; },
+  within(ctx, fn) { const p = this.ctx; this.ctx = ctx; try { return fn(); } finally { this.ctx = p; } },
+  /** O golpe que a reação vai reduzir: o do cartão de reação, ou o mais recente que serve. */
+  find(sp, tk, N, ctx) {
+    const who = typeof sp.who === 'function' ? sp.who(N) : sp.who;
+    const fits = (m, ri) => {
+      const r = m.rows && m.rows[ri], t = r && r.tid && tok(r.tid); if (!t) return false;
+      const d = this.dOf(m, r); if (!d) return false;
+      if (m.kind === 'attack') { if (sp.save || !(r.out && r.out.hit)) return false; } else if (m.kind === 'save') { if (sp.atk) return false; } else return false;
+      const A = this.amt(m, r, t.id);
+      if (!(A.full > 0)) return false;
+      if (((d.rdx && d.rdx[t.id]) || []).some(x => x[0] === sp.n)) return false;
+      if (sp.bloq && r.blk) return false;
+      const self = t.id === tk.id, fr = !self && this.friend(tk, t);
+      if (who === 'self' && !self) return false;
+      if (who === 'ally' && !(fr && this.near(tk, t, sp.rad))) return false;
+      if (who === 'selfAlly' && !self && !(fr && this.near(tk, t, sp.rad))) return false;
+      if (who === 'selfAdj' && !self && !(fr && this.adj(tk, t))) return false;
+      if (sp.mode === 'bastion') {
+        const hp = this.hpOf(t);
+        if (A.applied != null) { const P = this.before(t, m, r, A.applied); if (!(P ? P.b > 0 && P.a <= 0 : num(hp.v) <= 0)) return false; }
+        else if (!(num(hp.v) > 0 && A.full >= num(hp.v) + num(hp.t))) return false;
+      }
+      return true;
+    };
+    if (ctx && ctx.mid) { const m = Log.find(ctx.mid); if (m && ctx.ri != null && ctx.ri >= 0 && fits(m, ctx.ri)) return { mid: m.id, ri: ctx.ri }; }
+    const lim = Date.now() - 180000;
+    for (const m of ((S.camp && S.camp.log) || []).slice(-40).reverse()) {
+      if ((m.kind !== 'attack' && m.kind !== 'save') || num(m.ts, Date.now()) < lim) continue;
+      for (let ri = 0; ri < (m.rows || []).length; ri++) if (fits(m, ri)) return { mid: m.id, ri };
+    }
+    return null;
+  },
+  /** O poder de reação deu certo: rola a redução (aqui, à vista) e manda aplicar (na tela que aplica o dano). */
+  fire(tk, p, sp, N, job, o) {
+    const m = Log.find(job.mid), r = m && m.rows && m.rows[job.ri]; if (!r) return false;
+    const op = { k: 'atred', mode: sp.mode, mid: job.mid, ri: job.ri, by: tk.id, what: sp.n, N };
+    if (sp.dice) {
+      const expr = sp.attr ? AT.dmgOf(Object.assign({}, p, { dmg: `${sp.dice(N)} + atributo` }), AT.grau(tk), tk) : sp.dice(N);
+      let R0 = null; try { R0 = Dice.roll(expr); } catch (err) { R0 = null; }
+      const b = sp.bloq ? AtUI.bloq(tk) : 0, red = Math.max(0, Math.round(num(R0 && R0.total)) + b);
+      Log.post({ kind: 'roll', who: tk.name, src: tk.id, label: `${sp.n}: reduz o dano${b ? ` (Bloquear ${b} + ${expr})` : ` (${expr})`}`, total: red, html: R0 ? R0.html : '' });
+      op.red = red;
+    }
+    if (sp.back && sp.back(N)) op.back = 1;
+    if (sp.bloq) { op.blk = 1; if (r.tid !== tk.id) op.swap = 1; }
+    if (sp.fall) op.fall = 1;
+    if (sp.mode === 'wall' && N >= 6) op.d6 = 1;
+    return this.send(op, o);
+  },
+  send(op, o = {}) {
+    if (Net.player && Net.room && (Net.relay || (typeof AutoDmg !== 'undefined' && AutoDmg.waits()))) { Net.addOp(Object.assign({ t: 'sysop' }, op)); UI.toast('Enviado à mesa'); return true; }
+    return this.exec(Net.me, op, () => true, o);
+  },
+  /** Forma de Pedra (talento de Construtos): reação + 1 Ímpeto, reduz 1d10 por patamar + Resistência. */
+  stone(tk, ctx) {
+    if (!this.on() || !tk) return false;
+    const ch = Actor.ch(tk), has = n => this.hasTal(ch, n);
+    if (!has('Forma de Pedra')) { UI.toast(`${tk.name} não tem a Forma de Pedra.`, 'bad'); return false; }
+    const job = this.find(this.SP['forma de pedra'], tk, 0, ctx);
+    if (!job) { UI.toast(`Forma de Pedra: nenhum golpe recente em ${tk.name} para reduzir.`, 'bad'); return false; }
+    const cost = has('Monumento') ? 0 : 1, im = Actor.res(tk).imp || {};
+    if (cost && num(im.v) + num(im.t) < cost) { UI.toast(`${tk.name} não tem Ímpeto para a Forma de Pedra.`, 'bad'); return false; }
+    const h = this.h0();
+    if (!AtUI.useReaction(tk)) return false;
+    if (cost) AT.spend(tk, cost);
+    const tier = AT.tier(tk), res = Math.round(num(Actor.vars(tk)('res_mod'))), dd = `${tier}d${has('Talhado') ? 12 : 10}`, R0 = Dice.roll(dd), red = Math.max(0, num(R0.total) + res);
+    Log.post({ kind: 'roll', who: tk.name, src: tk.id, label: `Forma de Pedra: reduz o dano (${dd} + Resistência ${res})${cost ? ' · −1 Ímpeto' : ''}`, total: red, html: R0.html });
+    Log.sys(`${tk.name} vira estátua: não pode ser movido nem derrubado até o início do próximo turno${has('Talhado') ? '' : ', e nesse turno tem 1 ação a menos'}.`);
+    const op = { k: 'atred', mode: 'red', mid: job.mid, ri: job.ri, by: tk.id, what: 'Forma de Pedra', red }, m = Log.find(job.mid);
+    if (has('Estilhaços') && this.melee(m) && m.src && tok(m.src)) { const E = Dice.roll(`${tier}d6`); Log.post({ kind: 'roll', who: tk.name, src: tk.id, label: `Estilhaços: o atacante sofre (${tier}d6, Cirúrgico)`, total: E.total, html: E.html }); op.hit2 = { tid: m.src, n: E.total, label: 'Estilhaços' }; }
+    if (has('Muralha de Pedra')) op.mur = 1;
+    this.send(op, { h, top: false });
+    return true;
+  },
+  /** Aplica a redução (só a tela que aplica o dano, ou quem joga sem mestre). */
+  exec(u, op, ctl, o = {}) {
+    const user = tok(op.by), m = op.mid ? Log.find(op.mid) : null, r = m && m.rows && m.rows[op.ri], tg = r && r.tid && tok(r.tid), d = m && this.dOf(m, r);
+    if (!this.on() || !user || !m || !tg || !d || !ctl(user)) return false;
+    const what = String(op.what || 'Reação').slice(0, 40);
+    if (((d.rdx && d.rdx[tg.id]) || []).some(x => x[0] === what)) return false;
+    const h = o.h || this.h0(), items = [], B = { batch: items }, hit = (tid, n, label, src) => { const t = tok(tid); if (t && n > 0) Rules.applyDamage(t.id, n, { noHist: true, label, src }); };
+    const tell = res => res.ok ? (res.late ? `sofre ${res.to} em vez de ${res.from}` : `sofre ${res.to}`) : 'ajuste à mão';
+    switch (op.mode) {
+      case 'red': {
+        const red = Math.max(0, Math.floor(num(op.red)));
+        if (op.swap && tg !== user) {
+          if (!this.adj(user, tg) || !this.friend(user, tg)) { Log.sys(`${what}: ${tg.name} não está adjacente a ${user.name}.`); break; }
+          const res = this.cut(m, r, tg, 0, what, B), rest = Math.max(0, res.from - red);
+          if (!res.ok) break;
+          if (op.blk && !r.blk) r.blk = red;
+          Log.sys(`${user.name} recebe o golpe no lugar de ${tg.name} (${what}): −${red}, ${user.name} sofre ${rest}.`);
+          hit(user.id, rest, null, m.src);
+          break;
+        }
+        const res = this.cut(m, r, tg, this.amt(m, r, tg.id).full - red, what, B);
+        if (op.blk && !r.blk) r.blk = red;
+        Log.sys(`${user.name} usa ${what}: −${red} no golpe em ${tg.name} (${tell(res)}).`);
+        if (op.back && res.ok && res.from > res.to && m.src && tok(m.src)) hit(m.src, res.from - res.to, `${what}: o dano evitado volta`, user.id);
+        if (op.mur && tg === user) for (const x of m.rows || []) {
+          const t = x !== r && x.tid && tok(x.tid); if (!t || !this.friend(user, t) || !this.adj(user, t) || !this.dOf(m, x)) continue;
+          if (m.kind === 'attack' && !(x.out && x.out.hit)) continue;
+          const rr = this.cut(m, x, t, Math.floor(this.amt(m, x, t.id).full / 2), 'Muralha de Pedra', B);
+          Log.sys(`Muralha de Pedra: ${t.name} ${tell(rr)}.`);
+        }
+        if (op.hit2 && op.hit2.tid === m.src) hit(m.src, Math.max(0, Math.floor(num(op.hit2.n))), 'Estilhaços', user.id);
+        break;
+      }
+      case 'half': {
+        const res = this.cut(m, r, tg, Math.floor(this.amt(m, r, tg.id).full / 2), what, B);
+        Log.sys(`${tg.name}: ${what}, metade do dano (${tell(res)}).`);
+        if (op.fall) { Conds.add(tg, 'caido'); Log.sys(`${tg.name} cai parecendo morto: quem viu acredita, a menos que passe em Percepção contra CD ${Math.round(num(Actor.vars(user)('cdpoder')))}.`); }
+        break;
+      }
+      case 'bastion': {
+        if (tg === user || !this.friend(user, tg)) break;
+        const A = this.amt(m, r, tg.id), hp = this.hpOf(tg);
+        let drop;
+        if (A.applied != null) { const P = this.before(tg, m, r, A.applied); drop = P ? P.b > 0 && P.a <= 0 : num(hp.v) <= 0 && A.applied > 0; }
+        else drop = num(hp.v) > 0 && A.full >= num(hp.v) + num(hp.t);
+        if (!drop) { Log.sys(`${what}: o golpe não derruba ${tg.name}; nada muda.`); break; }
+        const res = this.cut(m, r, tg, 0, what, B);
+        if (!res.ok) break;
+        const half = Math.floor(res.from / 2);
+        Log.sys(`${user.name} chega antes do golpe (${what}): ${tg.name} fica com os PV que tinha, ${user.name} sofre ${half}.`);
+        hit(user.id, half, null, m.src);
+        break;
+      }
+      case 'wall': {
+        if (m.kind !== 'save' || tg !== user) break;
+        const parts = [];
+        for (const x of m.rows || []) {
+          const t = x.tid && tok(x.tid); if (!t || !(t === user || (this.friend(user, t) && this.adj(user, t)))) continue;
+          if (t !== user && ((d.rdx && d.rdx[t.id]) || []).some(y => y[0] === what)) continue;
+          const pass = !!(x.out && num(x.out.deg) >= 1.5), n = pass || (op.d6 && t !== user) ? 0 : Math.floor(num(d.total) / 2);
+          const res = this.cut(m, x, t, n, what, B); parts.push(`${t.name} ${res.ok ? res.to : 'ajuste à mão'}`);
+        }
+        Log.sys(`${user.name} fecha a ${what}: ${parts.join(', ')}.`);
+        break;
+      }
+    }
+    if (!items.length) return false;
+    this.commit(h, items, !!o.top);
+    Log.upd(m); Store.mark(); Bus.emit('tokens'); Bus.emit('combat'); R.req();
+    return true;
+  },
+  mark(k) { this.seen.add(k); if (this.seen.size > 400) this.seen.delete(this.seen.values().next().value); },
+  /** Nas outras telas (jogadores, outro mestre): o PV que sobe pela reação não vira número verde de cura. */
+  shown(m, live) {
+    if (!this.on() || !m || (m.kind !== 'attack' && m.kind !== 'save')) return;
+    for (const r of m.rows || []) {
+      const d = this.dOf(m, r); if (!r.tid) continue;
+      const L = (d && d.rdx && d.rdx[r.tid]) || (r.blk ? [['Bloquear', r.blk]] : []); if (!L.length) continue;
+      const k = m.id + ':' + r.tid + ':' + L.length + ':' + ((d && d.rdo && d.rdo[r.tid]) || 0); if (this.seen.has(k)) continue; this.mark(k);
+      if (!live) continue;
+      const t = tok(r.tid); if (!t) continue;
+      const [w, v] = L[L.length - 1];
+      try { FX.claim(t.id); FX.float(t, `${w}${v ? ` −${v}` : ''}`, '#9fc3e8', 14); } catch (err) { /* ok */ }
+    }
+  },
+  init() {
+    Bus.on('log:upd', m => { try { AtBlk.shown(m, true); } catch (err) { /* ok */ } });
+    Bus.on('log:all', () => { try { for (const m of (S.camp && S.camp.log) || []) AtBlk.shown(m, false); } catch (err) { /* ok */ } });
+    /* jogador na mesa com o mestre aplicando o dano: o Bloquear roda na tela do mestre, que tem os PV de antes do golpe */
+    const run0 = AtUI.run;
+    AtUI.run = function (op) {
+      if (op && op.k === 'atblk' && AtBlk.on() && Net.player && !Net.relay && Net.room && typeof AutoDmg !== 'undefined' && AutoDmg.waits()) { Net.addOp(Object.assign({ t: 'sysop' }, op)); UI.toast('Enviado à mesa'); return; }
+      return run0.apply(this, arguments);
+    };
+    /* a redução de um poder ou talento de reação que chega de outra tela */
+    const ex0 = AtUI.exec;
+    AtUI.exec = function (u, op, ctl) {
+      if (op && op.k === 'atred') { try { AtBlk.exec(u, op, ctl); } catch (err) { console.warn('Ateneus: reação que reduz o dano', err); } return; }
+      return ex0.apply(this, arguments);
+    };
+    /* poder de reação que reduz o dano: depois de canalizar com sucesso, o golpe entra menor */
+    const up0 = AT.usePower;
+    AT.usePower = async function (tk, ch, pi, o = {}) {
+      const p = pi && typeof pi === 'object' ? pi : ch && (ch.pw || [])[pi], sp = p && tk && AtBlk.on() ? AtBlk.spec(p) : null;
+      if (!sp) return up0.apply(this, arguments);
+      const base = clamp(Math.round(num(p.deg, 1)), 0, 9), N = Math.max(base, clamp(Math.round(num(o && o.deg, base)), 0, 9));
+      const job = AtBlk.find(sp, tk, N, AtBlk.ctx);
+      if (!job) { UI.toast(`${p.n}: nenhum golpe recente ${sp.miss || ''} para reduzir.`, 'bad'); return false; }
+      const t0 = Date.now(), h = AtBlk.h0(), top0 = Hist.u[Hist.u.length - 1];
+      const res = await up0.apply(this, arguments);
+      const ok = ((S.camp && S.camp.log) || []).slice(-15).some(x => x.kind === 'roll' && x.src === tk.id && num(x.ts, t0) >= t0 - 5 && String(x.label || '').startsWith(`Canalizar ${p.n} (`) && x.out && num(x.out.g) >= 2);
+      if (ok) try { AtBlk.fire(tk, p, sp, N, job, { h, top: Hist.u.length > 0 && Hist.u[Hist.u.length - 1] !== top0 && (Hist.u.length === 1 ? top0 === undefined : Hist.u[Hist.u.length - 2] === top0) }); } catch (err) { console.warn('Ateneus: reação que reduz o dano', err); }
+      return res;
+    };
+    /* cartões de reação (estilo BG3): o poder sabe qual golpe reduzir; a Forma de Pedra entra no cartão */
+    if (typeof RX !== 'undefined') {
+      const fa0 = RX.fromAt;
+      RX.fromAt = function (tk, ch, add) {
+        const add2 = x => {
+          if (x && /^pw:\d+$/.test(x.key || '')) {
+            const p = ch && (ch.pw || [])[+x.key.slice(3)];
+            if (p && AtBlk.spec(p)) { const run1 = x.run; x.run = y => AtBlk.within({ mid: y && y.mid, ri: y && y.ri }, () => run1(y)); }
+          }
+          return add(x);
+        };
+        const res = fa0.call(this, tk, ch, add2);
+        try { if (AtBlk.on() && AtBlk.hasTal(ch, 'Forma de Pedra')) add2({ key: 'tal:Forma de Pedra', n: 'Forma de Pedra', d: 'Quando um ataque te acerta, você vira estátua: reduz o dano em 1d10 por patamar + Resistência (1 Ímpeto).', trig: 'hit', needDmg: true, run: y => Promise.resolve(AtBlk.stone(tk, { mid: y && y.mid, ri: y && y.ri })) }); } catch (err) { /* ok */ }
+        return res;
+      };
+    }
+    /* Ctrl+Z e Ctrl+Shift+Z: o golpe no registro volta junto com os PV */
+    const un0 = Hist.undo, re0 = Hist.redo;
+    Hist.undo = function () {
+      const top = this.u[this.u.length - 1], rec = top && AtBlk.recU.get(top);
+      const res = un0.apply(this, arguments);
+      if (rec) { AtBlk.recU.delete(top); AtBlk.put(rec, 'pre'); const t2 = this.r[this.r.length - 1]; if (t2) { AtBlk.recR.set(t2, rec); if (AtBlk.recR.size > 80) AtBlk.recR.delete(AtBlk.recR.keys().next().value); } }
+      return res;
+    };
+    Hist.redo = function () {
+      const top = this.r[this.r.length - 1], rec = top && AtBlk.recR.get(top);
+      const res = re0.apply(this, arguments);
+      if (rec) { AtBlk.recR.delete(top); AtBlk.put(rec, 'post'); const t2 = this.u[this.u.length - 1]; if (t2) AtBlk.recU.set(t2, rec); }
+      return res;
+    };
+    /* o registro do último golpe em cada token (só nesta tela, só Ateneus) */
+    const ad = Rules.applyDamage;
+    Rules.applyDamage = function (tid, amount, o = {}) {
+      let tk = null, pre = null;
+      try {
+        if (AtBlk.on()) {
+          tk = tok(tid);
+          if (tk) { const h = AtBlk.hpOf(tk), e = AtBlk.entry(tk); pre = { b: num(h.v), bt: num(h.t), cai: Conds.has(tk, 'caido'), inc: Conds.has(tk, 'inconsciente'), dead: !!tk.dead, cic: AtBlk.cics(Actor.conds(tk)), bl: !!(e && e.blooded), bb: (e && e.bloodBy) || null, fx: true }; }
+        }
+      } catch (err) { pre = null; }
+      const res = ad.apply(this, arguments);
+      try { if (pre && tk) { const h = AtBlk.hpOf(tk); AtBlk.last.set(tk.id, Object.assign(pre, { a: num(h.v), at: num(h.t), n: Math.max(0, Math.floor(num(amount))), src: (o && o.src) || null, t: Date.now() })); if (AtBlk.last.size > 200) AtBlk.last.delete(AtBlk.last.keys().next().value); } } catch (err) { /* ok */ }
+      return res;
+    };
+  }
+};
+window.AtBlk = AtBlk;
+try { AtBlk.init(); } catch (err) { console.warn('Ateneus: reações que reduzem o dano', err); }
+/* ATENEUS-REACOES-MITIGAR fim */
+/* INICIATIVA-RETRATOS v1 */
+/* ============================================================
+   Faixa de retratos no alto do mapa com a ordem dos turnos (estilo BG3).
+   - Usa o rastreador de iniciativa da mesa (S.scene.combat): não guarda nada
+     novo. A mesa online já manda o combate para todos, então cada tela desenha
+     a mesma ordem; quem não é mestre não vê tokens ocultos.
+   - A fila começa em quem está na vez e dá a volta; o traço "R n" marca onde
+     começa a próxima rodada. Na ordem em pipoca: quem está na vez, quem ainda
+     não agiu, e depois quem já agiu (apagado).
+   - Tocar num retrato leva a câmera até o token (e seleciona, se for seu).
+   - Liga e desliga em Cena > Preferências ("Mostrar a ordem dos turnos...");
+     a setinha recolhe a faixa só neste aparelho.
+   Ponto de encaixe para outras frentes (ex.: intenção do inimigo):
+     InitStrip.badges.push((entrada, token) => '<span ...>...</span>' ou '');
+     o texto volta dentro de <span class="is-slot">, no canto de cima à
+     direita do retrato. Depois de mudar o que o ícone mostra, chame
+     InitStrip.req() para redesenhar.
+   ============================================================ */
+const InitStrip = {
+  badges: [],
+  fold: (() => { try { return !!localStorage.getItem('ta.isfold'); } catch { return false; } })(),
+  _q: 0, _h: '',
+  req() { if (this._q) return; this._q = requestAnimationFrame(() => { this._q = 0; try { this.render(); } catch (err) { console.warn('faixa de iniciativa', err); } }); },
+  on() {
+    const c = S.scene && S.scene.combat;
+    return !!(S.camp && S.camp.settings && S.camp.settings.initStrip !== false && c && c.on && c.list && c.list.length);
+  },
+  seen(tk) { return !!tk && !(S.pv && tk.hidden); },
+  /** A fila a partir de quem está na vez: [{ e, tk, now, next, acted }]. */
+  queue() {
+    const c = S.scene.combat, L = c.list, cur = Combat.current(), out = [];
+    if (Combat.popcorn()) {
+      if (cur) out.push({ e: cur, now: true });
+      for (const e of L) if (e !== cur && !e.acted) out.push({ e });
+      for (const e of L) if (e !== cur && e.acted) out.push({ e, next: true, acted: true });
+    } else {
+      const n = L.length, t0 = clamp(c.turn || 0, 0, Math.max(0, n - 1));
+      for (let k = 0; k < n; k++) { const i = (t0 + k) % n; out.push({ e: L[i], now: k === 0, next: i < t0 }); }
+    }
+    return out.map(q => Object.assign(q, { tk: tok(q.e.tid) })).filter(q => this.seen(q.tk));
+  },
+  pic(q, label, fresh) {
+    const { e, tk } = q, st = S.camp.settings;
+    const fac = (FACTIONS[tk.fac] || FACTIONS.neutral).color, url = tk.img ? Img.url(tk.img) : '';
+    const hp = Actor.hp(tk), pct = hp.max ? clamp(hp.v / hp.max, 0, 1) : 0;
+    const showHp = !S.pv || st.bars === 'all' || (st.bars === 'allies' && (tk.fac === 'pc' || tk.fac === 'ally'));
+    const mine = Net.player && Net.canControl(tk);
+    let badges = '';
+    for (const f of this.badges) { try { badges += f(e, tk) || ''; } catch (err) { console.warn('faixa de iniciativa: ícone', err); } }
+    const title = `${tk.name}${e.init != null ? ' · iniciativa ' + e.init : ''}${q.now ? ' · na vez' : ''}${q.acted ? ' · já agiu' : ''}${tk.dead ? ' · derrotado' : ''}`;
+    const name = q.now ? tk.name : mine ? 'Você' : label;
+    const cls = ['is-p', q.now && 'now', q.now && fresh && 'enter', tk.dead && 'dead', tk.hidden && 'hid', q.acted && 'acted', mine && 'mine', q.next && 'nx'].filter(Boolean).join(' ');
+    return `<li class="${cls}" style="--fac:${fac}"><button type="button" data-is="go" data-eid="${e.id}" title="${esc(title)}" aria-label="${esc(title)}"><span class="is-av" style="${url ? `background-image:url('${url}')` : `background:${tk.color}`}">${url ? '' : Icons.avatar(tk.name, tk.icon)}</span>${e.init != null ? `<i class="is-init">${esc(String(e.init))}</i>` : ''}<span class="is-slot" data-is-slot="${e.id}">${badges}</span>${showHp && hp.max ? `<span class="is-hp"><i style="width:${(pct * 100).toFixed(1)}%;background:${hpColor(pct)}"></i></span>` : ''}</button>${name ? `<span class="is-name">${esc(name)}</span>` : ''}</li>`;
+  },
+  /** O conteúdo da faixa (sem tocar na tela). */
+  html(fresh) {
+    const c = S.scene.combat, cur = Combat.current();
+    let q = this.queue();
+    if (this.fold) q = q.slice(0, 3);
+    const hasNow = q.length && q[0].now;
+    let sep = false, firstNext = true;
+    const items = q.map(x => {
+      let pre = '';
+      if (x.next && !sep) { sep = true; pre = `<li class="is-sep" aria-hidden="true"><span>R${c.round + 1}</span></li>`; }
+      let label = '';
+      if (!x.now && firstNext) { firstNext = false; label = 'A seguir'; }
+      return pre + this.pic(x, label, fresh);
+    }).join('');
+    const what = cur && hasNow ? `Vez de ${q[0].tk.name}` : 'Ordem dos turnos';
+    return `<div class="is-round" title="Rodada ${c.round}. ${esc(what)}"><small>Rodada</small><b>${c.round}</b></div><ol class="is-list" aria-label="${esc(what)}">${items}</ol><button type="button" class="is-fold" data-is="fold" title="${this.fold ? 'Mostrar a fila toda' : 'Recolher a faixa'}" aria-label="${this.fold ? 'Mostrar a fila toda' : 'Recolher a faixa'}">${icon(this.fold ? 'next' : 'prev', 'sm')}</button>`;
+  },
+  render() {
+    const st = $('#stage'); if (!st) return;
+    let el = $('#initstrip');
+    const show = this.on();
+    document.body.classList.toggle('has-is', show);
+    if (!show) { if (el && !el.hidden) { el.hidden = true; el.innerHTML = ''; this._h = ''; el.dataset.k = ''; } this.place(); return; }
+    if (!el) {
+      el = document.createElement('div'); el.id = 'initstrip'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Ordem dos turnos');
+      st.appendChild(el); el.addEventListener('click', ev => this.click(ev));
+    }
+    const c = S.scene.combat, cur = Combat.current(), key = (cur ? cur.id : '') + ':' + c.round, fresh = el.dataset.k !== key;
+    el.dataset.k = key;
+    const h = this.html(fresh);
+    el.hidden = false; el.classList.toggle('fold', this.fold);
+    if (h !== this._h || fresh) {
+      this._h = h; el.innerHTML = h;
+      if (fresh) { const L = el.querySelector('.is-list'); if (L) L.scrollLeft = 0; setTimeout(() => { const n = el.querySelector('.is-p.enter'); if (n) n.classList.remove('enter'); }, 500); }
+    }
+    this.place();
+  },
+  /** Posição: no PC fica no meio, abaixo das opções da ferramenta quando elas aparecem;
+   *  no celular fica entre o aviso da esquerda e os botões de zoom. A barra dos
+   *  relógios e os avisos descem para baixo da faixa (variável --is-b). */
+  place() {
+    const el = $('#initstrip'), root = document.documentElement;
+    if (!el || el.hidden) { root.style.removeProperty('--is-b'); return; }
+    const st = $('#stage'); if (!st) return;
+    const sr = st.getBoundingClientRect();
+    let top = 8;
+    if (isPhone()) {
+      const z = $('#zoombar'), ro = $('#readout');
+      el.style.setProperty('--is-r', ((z && z.offsetWidth ? z.offsetWidth + 16 : 8)) + 'px');
+      el.style.setProperty('--is-l', ((ro && ro.offsetWidth && ro.textContent.trim() ? ro.offsetWidth + 16 : 8)) + 'px');
+    } else {
+      const o = $('#opts');
+      if (o && !o.hidden && o.offsetHeight) { const r = o.getBoundingClientRect(); if (r.top - sr.top < 80) top = Math.max(top, Math.round(r.bottom - sr.top + 6)); }
+    }
+    el.style.top = top + 'px';
+    root.style.setProperty('--is-b', Math.round(top + el.offsetHeight) + 'px');
+  },
+  click(ev) {
+    const b = ev.target.closest('[data-is]'); if (!b) return;
+    if (b.dataset.is === 'fold') { this.fold = !this.fold; try { localStorage.setItem('ta.isfold', this.fold ? '1' : ''); } catch { /* ok */ } this._h = ''; this.render(); return; }
+    const en = S.scene.combat.list.find(x => x.id === b.dataset.eid), tk = en && tok(en.tid);
+    if (!tk || !this.seen(tk)) return;
+    R.center(tk.x, tk.y);
+    if (!Net.player || Net.canControl(tk)) Sel.only(tk.id);
+  },
+  init() {
+    Bus.on('combat tokens chars scene camp sel net img log:all', () => this.req());
+    window.addEventListener('resize', () => this.req());
+    try { PHONE_MQ.addEventListener('change', () => this.req()); } catch { /* navegador antigo */ }
+    const hook = () => { const o = document.getElementById('opts'); if (o && typeof MutationObserver !== 'undefined') new MutationObserver(() => this.req()).observe(o, { attributes: true, attributeFilter: ['hidden', 'style'], childList: true }); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
+    this.req();
+  }
+};
+window.InitStrip = InitStrip;
+try { InitStrip.init(); } catch (err) { console.warn('faixa de iniciativa', err); }
+/* INICIATIVA-RETRATOS fim */
+/* INTENCAO-NO-RETRATO v1: o "!" da intenção do inimigo no canto do retrato */
+try {
+  InitStrip.badges.push((en, tk) => {
+    const b = Intent.badge(tk); if (!b) return '';
+    const dica = (b.text || b.label || '') + (b.gm ? ' (só você vê)' : '');
+    return `<span class="is-int${b.gm ? ' gm' : ''}" style="--ic:${esc(b.c)}" title="${esc(dica)}" aria-label="${esc(dica)}">!</span>`;
+  });
+  const dn = Intent.done;
+  Intent.done = function (...a) { const r = dn.apply(this, a); if (r) InitStrip.req(); return r; };
+} catch (err) { console.warn('intenção no retrato', err); }
+/* INTENCAO-NO-RETRATO fim */
 (function start() {
   /* ficha avulsa do OP RPG, fora da mesa: index.html#ficha */
   if (/^#ficha\b/.test(location.hash) && typeof OPAlone !== 'undefined') { try { Theme.read(); UI.initLite(); OPAlone.start(); } catch (e) { fatal(e); } return; }
@@ -33594,5 +35938,122 @@ try { AtPq.init(); } catch (err) { console.warn('partes', err); }
       wrap.__kb = true; UI.hudRender = wrap;
     }
   } catch (e) { /* grid sem o painel do token */ }
+})();
+</script><style id="ta-acordado-css">
+/* botão Tela acesa (celular acordado) */
+#bAwake .aw-x{display:none}
+#bAwake[data-st="off"] .aw-r{opacity:.45}
+#bAwake[data-st="off"] .aw-x,#bAwake[data-st="na"] .aw-x{display:inline}
+#bAwake[data-st="na"]{opacity:.5}
+#bAwake[data-st="wait"] .aw-r{opacity:.6}
+#bAwake.btn.ghost[aria-pressed="true"]{background:transparent;border-color:transparent;color:var(--brass)}
+#bAwake.btn.ghost[aria-pressed="true"]:hover{background:var(--surface-2)}
+</style>
+<script id="ta-acordado-js">
+/* celular acordado: a tela não apaga enquanto o grid está aberto e à vista (Screen Wake Lock).
+   Fica só neste aparelho (nada vai pela rede). Ligado de saída em tela de toque, desligado no computador.
+   O botão de sol no alto liga e desliga; a escolha fica guardada neste aparelho. */
+(function () {
+  if (window.TAAcordado) return;
+  var KEY = 'ta.acordado', AVISO = 'ta.acordado.aviso';
+  var wl = navigator.wakeLock && typeof navigator.wakeLock.request === 'function' ? navigator.wakeLock : null;
+  var coarse = false; try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  var saved = lsGet(KEY);
+  var want = saved === '1' ? true : saved === '0' ? false : coarse;
+  var lock = null, asking = false, needTap = false, triedTap = false, warnedDeny = false, btn = null;
+  function say(t, ms) { try { if (typeof UI !== 'undefined' && UI && UI.toast) UI.toast(t, '', ms || 3200); } catch (e) { } }
+  function state() { return !wl ? 'na' : !want ? 'off' : lock ? 'on' : 'wait'; }
+  var TIT = {
+    on: 'Tela acesa: ligada. A tela não apaga enquanto o grid estiver aberto. Toque para desligar.',
+    wait: 'Tela acesa: ligada, esperando o navegador liberar (toque na tela). Toque aqui para desligar.',
+    off: 'Tela acesa: desligada. A tela apaga sozinha como de costume. Toque para ligar.',
+    na: 'Este navegador não deixa o grid manter a tela acesa.'
+  };
+  function paint() {
+    if (!btn) return;
+    var st = state();
+    btn.dataset.st = st;
+    btn.setAttribute('aria-pressed', st === 'on' || st === 'wait' ? 'true' : 'false');
+    btn.title = TIT[st]; btn.setAttribute('aria-label', TIT[st]);
+  }
+  function visible() { return document.visibilityState === 'visible'; }
+  function acquire(fromTap) {
+    if (!wl || !want || lock || asking || !visible()) { paint(); return; }
+    asking = true;
+    var p;
+    try { p = wl.request('screen'); } catch (e) { p = Promise.reject(e); }
+    Promise.resolve(p).then(function (s) {
+      asking = false;
+      if (!want || !visible()) { try { s.release(); } catch (e) { } paint(); return; }
+      lock = s; needTap = false; triedTap = false;
+      s.addEventListener('release', function () {
+        if (lock === s) lock = null;
+        /* soltou com a aba à vista (economia de bateria, por exemplo): tenta de novo no próximo toque, sem insistir em laço */
+        if (want && visible()) needTap = true;
+        paint();
+      });
+      paint();
+    }, function (err) {
+      asking = false; lock = null; needTap = true;
+      if (fromTap) {
+        triedTap = true;
+        if (!warnedDeny && want) { warnedDeny = true; say('O celular não deixou manter a tela acesa agora (modo de economia de bateria?). Tento de novo no próximo toque.', 4800); }
+      }
+      paint();
+    });
+  }
+  function release() {
+    var s = lock; lock = null; needTap = false;
+    if (s) { try { s.release(); } catch (e) { } }
+    paint();
+  }
+  function setWant(v, quiet) {
+    want = !!v; lsSet(KEY, want ? '1' : '0');
+    if (want) { warnedDeny = false; acquire(true); } else release();
+    if (!quiet) say(want ? 'Tela acesa: a tela não apaga enquanto o grid estiver aberto.' : 'Tela acesa desligada: a tela volta a apagar sozinha.');
+    paint();
+  }
+  function onTap() {
+    if (!wl) {
+      if (coarse && lsGet(AVISO) !== '1') { lsSet(AVISO, '1'); say('Este navegador não deixa o grid manter a tela acesa. Para a sessão, aumente o tempo de tela nas configurações do celular.', 6000); }
+      return;
+    }
+    if (want && !lock && needTap && !triedTap) acquire(true);
+  }
+  function onVis() {
+    if (visible()) { needTap = false; triedTap = false; acquire(false); }
+    else paint();   /* escondida: o navegador solta sozinho */
+  }
+  document.addEventListener('visibilitychange', onVis);
+  window.addEventListener('pageshow', onVis);
+  window.addEventListener('focus', function () { if (!lock) acquire(false); });
+  document.addEventListener('fullscreenchange', function () { if (!lock) acquire(false); });
+  document.addEventListener('pointerdown', onTap, { capture: true, passive: true });
+  document.addEventListener('keydown', onTap, true);
+  /* botão no alto, ao lado do som (o alto rola de lado no celular, então cabe) */
+  function mount() {
+    var top = document.getElementById('top');
+    if (!top || document.getElementById('bAwake')) return;
+    btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'bAwake'; btn.className = 'btn icon ghost';
+    btn.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path class="aw-r" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/><path class="aw-x" d="M4.5 4.5l15 15"/></svg>';
+    btn.addEventListener('click', function () {
+      if (!wl) { say(TIT.na + ' Para a sessão, aumente o tempo de tela nas configurações do celular.', 6000); return; }
+      setWant(!want);
+    });
+    var ref = document.getElementById('bSnd') || document.getElementById('bPV');
+    if (ref && ref.parentNode === top) top.insertBefore(btn, ref); else top.appendChild(btn);
+    paint();
+  }
+  mount();
+  window.TAAcordado = {
+    state: state,
+    get wanted() { return want; },
+    set: function (v) { if (wl) setWant(v, true); },
+    _tap: onTap
+  };
+  acquire(false);
 })();
 </script></body></html>
